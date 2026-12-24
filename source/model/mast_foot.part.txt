@@ -1,0 +1,14 @@
+partdown 3
+part "Mast foot" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#f3ecdc"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // Soft, so it grips the mast with no glue. One screw comes up from below
+  sketch plan on xy { foot = circle(d: 0.8 inch) }
+  foot = extrude(plan, 0.74 inch)
+  soft = chamfer(edges(foot.top, foot.sides), 0.12 inch)
+  bore = hole(foot.top, at: [0, 0], d: 0.24 inch, depth: 0.36 inch)
+  mount = hole(foot.bottom, at: [0, 0], d: 2.6 mm, depth: 0.355 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

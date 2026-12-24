@@ -1,0 +1,11 @@
+partdown 3
+part "Steam dome" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#f3ecdc"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // Half the shape, spun round
+  sketch half on xz { section = path([0, -0.35 inch], line([0.19 inch, -0.35 inch]), line([0.211 inch, -0.3 inch]), line([0.211 inch, 0.01 inch]), line([0.36 inch, 0.01 inch]), line([0.32 inch, 0.2 inch]), arc([0, 0.52 inch], center: [0, 0.2 inch], way: ccw)) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

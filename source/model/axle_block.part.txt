@@ -1,0 +1,18 @@
+partdown 3
+part "Axle block" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Hangs under a deck and holds an axle 0.35 in below it
+  sketch side on yz(-0.2 inch) {
+    foot = rect(1.1 inch, 0.38 inch, center: [0, 0.16 inch], corner: 0.06 inch)
+    ear = slot(from: [0, 0], to: [0, 0.1 inch], width: 0.46 inch)
+    bore = circle(d: 4.3 mm)
+    outline = foot + ear - bore
+  }
+  block = extrude(side, 0.4 inch)
+  // Two screws come down through the deck
+  screws = hole(xy(0.35 inch), at: [[0, -0.42 inch], [0, 0.42 inch]], d: 2.6 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

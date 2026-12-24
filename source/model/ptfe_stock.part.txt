@@ -1,0 +1,15 @@
+partdown 3
+part "PTFE tube, uncut" {
+  material "PTFE" (density: 2200 kg/m3)
+  color "#f6f8fa"
+  bought
+  designation "3D printer PTFE tube, 3 mm ID x 4 mm OD"
+  // The end of the long tube, pushed in up to the blade
+  sketch end on yz(-90 mm) {
+    outside = circle(d: 4 mm, center: [0, 9 mm])
+    inside = circle(d: 3.1 mm, center: [0, 9 mm])
+    ring = outside - inside
+  }
+  tube = extrude(end, 115 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Blade clamp" {
+  material "PLA"
+  color "#e07b28"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Two screws pull this against the blade
+  sketch plan on yz(0.3 mm) {
+    plate = rect(56 mm, 21 mm, center: [0, 25.5 mm], corner: 2 mm)
+    holes = circle(d: 3.4 mm, center: [-20 mm, 29 mm]) + circle(d: 3.4 mm, center: [20 mm, 29 mm])
+    outline = plate - holes
+  }
+  plate = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0.3 mm, 0, 25 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

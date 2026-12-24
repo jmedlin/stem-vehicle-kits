@@ -1,0 +1,24 @@
+partdown 3
+part "Solar deck" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // A wide deck for the solar cells
+  sketch plan on xy(2.8 inch) {
+    body = rect(3.8 inch, 4.1 inch, center: [0, 0.15 inch], corner: 0.2 inch)
+    opening_1 = rect(0.125 inch, 0.4 inch, center: [1.0125 inch, 0.15 inch])
+    opening_2 = rect(0.125 inch, 0.4 inch, center: [-1.0125 inch, 0.15 inch])
+    opening_3 = circle(d: 0.134 inch, center: [0, -1.4 inch])
+    opening_4 = circle(d: 0.134 inch, center: [0, 1.75 inch])
+    outline = body - opening_1 - opening_2 - opening_3 - opening_4
+  }
+  panel = extrude(plan, ply)
+  // Solar cell lines, engraved by the laser
+  sketch cell_plan on panel.top { cells = repeat(rect(0.03 inch, 2 inch, center: [0, 0.15 inch]), at: row(from: [-1.5 inch, 0], to: [1.5 inch, 0], count: 7))
+    rows = repeat(rect(3.03 inch, 0.03 inch), at: row(from: [0, -0.85 inch], to: [0, 1.15 inch], count: 5))
+    grid_lines = cells + rows }
+  cells = cut(cell_plan, depth: 0.02 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

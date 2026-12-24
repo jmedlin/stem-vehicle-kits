@@ -1,0 +1,20 @@
+partdown 3
+part "Cable car roof" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // The hanger drops through the long slot from below
+  sketch plan on xy(3.6 inch) {
+    body = rect(1.6 inch, 3.5 inch, center: [0, 0])
+    tab_1 = rect(1.85 inch, 0.45 inch, center: [0, -0.575 inch])
+    tab_2 = rect(1.85 inch, 0.45 inch, center: [0, 0.575 inch])
+    opening_1 = rect(0.125 inch, 2.72 inch, center: [-0.3475 inch, 0])
+    opening_2 = circle(d: 0.3 inch, center: [0.45 inch, 0])
+    outline = (body + tab_1 + tab_2) - opening_1 - opening_2
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame glide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

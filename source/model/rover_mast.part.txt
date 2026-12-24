@@ -1,0 +1,12 @@
+partdown 3
+part "Camera mast" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // why: printed to length, so nobody has to saw a dowel
+  sketch end on xy(-0.8 inch) { mast = circle(d: 0.25 inch) }
+  mast = extrude(end, 1.6 inch)
+  tips = chamfer(edges(mast.start + mast.end, mast.sides), 0.02 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Snap cap" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#d43f8c"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: the user wants no glue. This soft cap pushes over an arrow-shaped plywood tab and locks the panel under it
+  sketch plan on xy { outline = rect(0.32 inch, 0.58 inch, corner: 0.1 inch) }
+  cap = extrude(plan, 0.27 inch)
+  soft = fillet(edges(cap.top, cap.sides), 0.05 inch)
+  // The pocket has the tab's shape, a hair thinner, so it grips
+  sketch pocket_plan on yz(0.0595 inch) { pocket = polygon([[-0.2 inch, -0.05 inch], [0.2 inch, -0.05 inch], [0.2 inch, 0], [0.165 inch, 0.04 inch], [0.2 inch, 0.13 inch], [0.17 inch, 0.2 inch], [-0.17 inch, 0.2 inch], [-0.2 inch, 0.13 inch], [-0.165 inch, 0.04 inch], [-0.2 inch, 0]]) }
+  pocket = cut(pocket_plan, depth: 0.119 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

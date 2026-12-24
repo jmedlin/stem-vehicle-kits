@@ -1,0 +1,19 @@
+partdown 3
+part "Cord stand" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // The cord threads through the top hole
+  sketch plan on xz(0 inch) {
+    body = polygon([[-2 inch, 0.1 inch], [2 inch, 0.1 inch], [0.45 inch, 6.6 inch], [-0.45 inch, 6.6 inch]], corner: 0.12 inch)
+    opening_1 = circle(d: 0.1 inch, center: [0, 6 inch])
+    opening_2 = polygon([[-1.25 inch, 0.9 inch], [1.25 inch, 0.9 inch], [0.4 inch, 4.6 inch], [-0.4 inch, 4.6 inch]], corner: 0.2 inch)
+    opening_3 = rect(0.125 inch, 0.45 inch, center: [1.2625 inch, 0.225 inch])
+    opening_4 = rect(0.125 inch, 0.45 inch, center: [-1.2625 inch, 0.225 inch])
+    outline = body - opening_1 - opening_2 - opening_3 - opening_4
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

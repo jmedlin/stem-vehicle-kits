@@ -37,7 +37,12 @@ A folder appears once that kit's files are ready.
 
 ## Shared hardware
 
-Every screw in every kit is an **M3 x 12 mm pan head**. A longer screw would poke through the
-printed parts. Axles are 3/16 in wood dowel.
+- **Screws:** every screw in every kit is an M3 x 12 mm button head that takes a 2 mm hex driver.
+  A longer screw would poke through the printed parts.
+- **Axles:** 3 x 100 mm stainless rod, sold ready cut.
+- **Bushings:** PTFE tube, 3 mm inside and 4 mm outside, cut to 25 mm. Staff cut it with the jig in
+  `tools/ptfe-cutting-jig/`, which uses a utility knife blade. It is not a kit part.
+
+The model and the scripts that make the guides are in `source/`.
 
 Working on this repo with an AI agent? Its requirements and constraints are in `CLAUDE.md`.

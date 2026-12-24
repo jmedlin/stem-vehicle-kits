@@ -1,0 +1,22 @@
+partdown 3
+part "Syringe barrel" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#dbe7ec"
+  bought
+  designation "5 mL luer-slip syringe, no needle"
+  // The barrel points along +Y
+  sketch half on xy {
+    wall = polygon([[0.08 inch, 0.02 inch], [0.2 inch, 0.02 inch], [0.2 inch, 0.2 inch], [0.275 inch, 0.2 inch], [0.275 inch, 2.25 inch], [0.3 inch, 2.25 inch], [0.3 inch, 2.32 inch], [0.24 inch, 2.32 inch], [0.24 inch, 0.26 inch], [0.08 inch, 0.26 inch]])
+  }
+  barrel = revolve(half, axis: y)
+  // Finger wings
+  sketch wing_plan on xz(-2.25 inch) {
+    wing = slot(from: [-0.33 inch, 0], to: [0.33 inch, 0], width: 0.4 inch)
+    bore = circle(d: 0.5 inch)
+    outline = wing - bore
+  }
+  wings = extrude(wing_plan, 0.07 inch, down: true)
+  frame pivot = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

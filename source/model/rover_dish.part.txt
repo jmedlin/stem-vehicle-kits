@@ -1,0 +1,16 @@
+partdown 3
+part "Dish antenna" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // A shallow dish on a stalk
+  sketch stalk_plan on xy { stalk = circle(d: 0.45 inch) }
+  stalk = extrude(stalk_plan, 0.5 inch)
+  sketch half on xz { half = path([0, 0.42 inch], line([0.25 inch, 0.42 inch]), arc([0.8 inch, 0.75 inch], radius: 1.1 inch, way: ccw), line([0.74 inch, 0.8 inch]), arc([0, 0.55 inch], radius: 1.2 inch, way: cw)) }
+  dish = revolve(half, axis: y)
+  sketch horn_plan on xy(0.5 inch) { horn = circle(d: 0.18 inch) }
+  horn = extrude(horn_plan, 0.45 inch)
+  mount = hole(stalk.bottom, at: [0, 0], d: 2.6 mm, depth: 0.36 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

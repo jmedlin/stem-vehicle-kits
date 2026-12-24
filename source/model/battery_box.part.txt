@@ -1,0 +1,15 @@
+partdown 3
+part "2 x AA battery box" {
+  mass 60 g
+  color "#33363a"
+  bought
+  designation "2 x AA holder with screwed lid, switch and leads"
+  // rough: a typical covered holder, 2.7 x 1.4 x 0.75 in
+  sketch plan on xy { outline = rect(1.4 inch, 2.7 inch, corner: 0.08 inch) }
+  box = extrude(plan, 0.75 inch)
+  soft = fillet(edges(box.top, box.sides), 0.05 inch)
+  // The switch
+  sketch switch_plan on box.top { knob = rect(0.18 inch, 0.3 inch, center: [0, 0.8 inch]) }
+  knob = extrude(switch_plan, 0.08 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

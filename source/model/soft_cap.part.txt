@@ -1,0 +1,13 @@
+partdown 3
+part "Soft cap" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#35a0dc"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  param size = 0.7 inch in 0.3..1 inch "Ball size"
+  // why: a thin dowel end is an eye hazard, so every loose end on the mast gets a soft TPU ball
+  sketch half on xz { half = path([0, 0], line([size * 0.35, 0]), arc([0, size * 0.95], through: [size * 0.5, size * 0.45])) }
+  ball_cap = revolve(half, axis: y)
+  bore = hole(ball_cap.bottom, at: [0, 0], d: 0.178 inch, depth: size * 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

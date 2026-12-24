@@ -1,0 +1,21 @@
+partdown 3
+part "Locomotive deck" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // Tabs lock into both sides. The boiler screws on from below
+  sketch plan on xy(1.625 inch) {
+    body = rect(2.6 inch, 6.05 inch, center: [0, 0.075 inch])
+    tab_1 = rect(2.85 inch, 0.5 inch, center: [0, -2.25 inch])
+    tab_2 = rect(2.85 inch, 0.5 inch, center: [0, 0.65 inch])
+    tab_3 = rect(2.85 inch, 0.5 inch, center: [0, 2.65 inch])
+    opening_1 = circle(d: 0.134 inch, center: [0, -1.9 inch])
+    opening_2 = circle(d: 0.134 inch, center: [0, 0.6 inch])
+    opening_3 = circle(d: 0.134 inch, center: [0, 2.3 inch])
+    outline = (body + tab_1 + tab_2 + tab_3) - opening_1 - opening_2 - opening_3
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

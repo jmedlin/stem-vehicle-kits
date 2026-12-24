@@ -1,0 +1,18 @@
+partdown 3
+part "Bed hinge" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Screws under the bed and turns on a dowel through the rails
+  sketch side on yz(-0.56 inch) {
+    knuckle = circle(d: 0.49 inch, center: [2.7 inch, 1.5 inch])
+    pad = rect(0.76 inch, 0.36 inch, center: [2.53 inch, 1.57 inch])
+    bore = circle(d: 0.315 inch, center: [2.7 inch, 1.5 inch])
+    outline = knuckle + pad - bore
+  }
+  hinge = extrude(side, 1.12 inch)
+  sketch mount_plan on xy(1.8 inch) { mounts = circle(d: 2.6 mm, center: [0.35 inch, 2.34 inch]) + circle(d: 2.6 mm, center: [-0.35 inch, 2.34 inch]) }
+  mounts = cut(mount_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

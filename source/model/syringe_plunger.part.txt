@@ -1,0 +1,14 @@
+partdown 3
+part "Syringe plunger" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#f4f7f8"
+  bought
+  designation "comes with the syringe"
+  // The rod with its rubber seal and thumb plate
+  sketch half on xy {
+    rod = polygon([[0, 0.3 inch], [0.236 inch, 0.3 inch], [0.236 inch, 0.5 inch], [0.1 inch, 0.5 inch], [0.1 inch, 2.46 inch], [0.28 inch, 2.46 inch], [0.28 inch, 2.53 inch], [0, 2.53 inch]])
+  }
+  rod = revolve(half, axis: y)
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

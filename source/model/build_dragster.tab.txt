@@ -1,0 +1,654 @@
+{
+ "title": "Build dragster",
+ "about": "Make and put together the dragster kit",
+ "show": "build",
+ "format": "4.156",
+ "made": {
+  "axle_block.part": "none",
+  "axle_cap.part": "none",
+  "axle_rod.part": "none",
+  "battery_box.part": "none",
+  "battery_strap.part": "none",
+  "bed_eye.part": "none",
+  "bed_floor.part": "none",
+  "bed_front.part": "none",
+  "bed_hinge.part": "none",
+  "bed_pin.part": "none",
+  "bed_side.part": "none",
+  "bevel_gear.part": "none",
+  "boat_arm.part": "none",
+  "boat_cabin.part": "none",
+  "boat_chimney.part": "none",
+  "boat_deck.part": "none",
+  "boat_frame.part": "none",
+  "boat_paddle.part": "none",
+  "bus_back.part": "none",
+  "bus_floor.part": "none",
+  "bus_front.part": "none",
+  "bus_hood.part": "none",
+  "bus_roof.part": "none",
+  "bus_side.part": "none",
+  "bus_wheel.part": "none",
+  "cable_floor.part": "none",
+  "cable_foot.part": "none",
+  "cable_hanger.part": "none",
+  "cable_pulley.part": "none",
+  "cable_roof.part": "none",
+  "cable_side.part": "none",
+  "cable_stand.part": "none",
+  "cord.part": "none",
+  "cross_foot.part": "none",
+  "doll_cup.part": "none",
+  "dowel.part": "none",
+  "dump_cab.part": "none",
+  "dump_cab_floor.part": "none",
+  "dump_rail.part": "none",
+  "dump_rim.part": "none",
+  "dump_tire.part": "none",
+  "dump_truck_cap.part": "none",
+  "float.part": "none",
+  "gear_motor.part": "none",
+  "heli_boom.part": "none",
+  "heli_drive_gear.part": "none",
+  "heli_low.part": "none",
+  "heli_nose.part": "none",
+  "heli_rim.part": "none",
+  "heli_rotor.part": "none",
+  "heli_rotor_hub.part": "none",
+  "heli_side.part": "none",
+  "heli_tail_block.part": "none",
+  "heli_tail_rotor.part": "none",
+  "heli_tire.part": "none",
+  "heli_top.part": "none",
+  "helicopter_cap.part": "none",
+  "jig_base.part": "none",
+  "jig_clamp.part": "none",
+  "jig_gate.part": "none",
+  "jig_slider.part": "none",
+  "lamp_ring.part": "none",
+  "led_red.part": "none",
+  "led_white.part": "none",
+  "loco_boiler.part": "none",
+  "loco_catcher.part": "none",
+  "loco_chimney.part": "none",
+  "loco_deck.part": "none",
+  "loco_dome.part": "none",
+  "loco_roof.part": "none",
+  "loco_side.part": "none",
+  "loco_wall.part": "none",
+  "loco_wheel.part": "none",
+  "locomotive_cap.part": "none",
+  "m3_screw.part": "none",
+  "mast_foot.part": "none",
+  "mast_step.part": "none",
+  "moon_rover_cap.part": "none",
+  "motor_saddle.part": "none",
+  "night_bus_cap.part": "none",
+  "nozzle_block.part": "none",
+  "paddle_band.part": "none",
+  "paddle_boat_cap.part": "none",
+  "peg_doll.part": "none",
+  "pivot_pin.part": "none",
+  "plaque_1.part": "none",
+  "plaque_10.part": "none",
+  "plaque_11.part": "none",
+  "plaque_2.part": "none",
+  "plaque_3.part": "none",
+  "plaque_4.part": "none",
+  "plaque_5.part": "none",
+  "plaque_6.part": "none",
+  "plaque_7.part": "none",
+  "plaque_8.part": "none",
+  "plaque_9.part": "none",
+  "plunger_cap.part": "none",
+  "ptfe_stock.part": "none",
+  "ptfe_tube.part": "none",
+  "rover_bogie.part": "none",
+  "rover_deck.part": "none",
+  "rover_dish.part": "none",
+  "rover_head.part": "none",
+  "rover_mast.part": "none",
+  "rover_rim.part": "none",
+  "rover_rocker.part": "none",
+  "rover_side.part": "none",
+  "rover_tire.part": "none",
+  "sail.part": "none",
+  "sail_deck.part": "none",
+  "sail_front_wheel.part": "none",
+  "sail_wheel.part": "none",
+  "side_rod.part": "none",
+  "soft_cap.part": "none",
+  "spacer.part": "none",
+  "drag_post.part": "none",
+  "stop_sign.part": "none",
+  "syringe_barrel.part": "none",
+  "syringe_cradle.part": "none",
+  "syringe_plunger.part": "none",
+  "tank_cap.part": "none",
+  "tank_deck.part": "none",
+  "tank_nose.part": "none",
+  "tank_peg.part": "none",
+  "tank_side.part": "none",
+  "tank_tread.part": "none",
+  "tank_turret.part": "none",
+  "tank_wheel.part": "none",
+  "utility_blade.part": "none",
+  "yard_clip.part": "none"
+ },
+ "cut": {
+  "laser": {
+   "sheet": [
+    "11.5 in",
+    "11.5 in"
+   ],
+   "margin": "0.1 in"
+  }
+ },
+ "buy": [
+  {
+   "name": "M3 x 12 mm button head screws, 2 mm hex",
+   "count": 8,
+   "note": "The same screw fits all ten kits"
+  },
+  {
+   "name": "3 x 100 mm stainless steel rods",
+   "count": 2,
+   "note": "Sold ready cut, for RC cars. The same rod fits every kit with axles"
+  },
+  {
+   "name": "3D printer PTFE tube, 3 mm ID x 4 mm OD",
+   "count": 1,
+   "note": "125 mm for each kit, cut into five 25 mm pieces"
+  },
+  {
+   "name": "1-3/8 in wooden peg doll",
+   "count": 1,
+   "note": "With a base no wider than 5/8 in"
+  },
+  {
+   "name": "1/8 in birch plywood, 12 x 12 in",
+   "parts": [
+    "drag_rail.part",
+    "drag_floor.part",
+    "drag_wing.part"
+   ],
+   "count": "{sheets}",
+   "note": "One sheet has room to spare"
+  },
+  {
+   "name": "PLA filament, white",
+   "parts": [
+    "drag_post.part",
+    "drag_spool.part",
+    "drag_front_wheel.part",
+    "drag_rear_wheel.part"
+   ],
+   "note": "About {parts.mass as mass}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "PLA filament, red",
+   "parts": [
+    "drag_cockpit.part"
+   ],
+   "note": "About {parts.mass as mass}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "Flexible TPU 95A filament",
+   "parts": [
+    "drag_tire.part",
+    "dragster_cap.part"
+   ],
+   "note": "About {parts.mass as mass}, for the tires and caps"
+  }
+ ],
+ "tools": [
+  "2 mm hex screwdriver",
+  "PTFE tube cutter (the staff tool in this design)",
+  "Pencil or markers"
+ ],
+ "inputs": [
+  "0.115 inch <= drag_rail.ply <= 0.125 inch"
+ ],
+ "before": [
+  {
+   "title": "Order the small parts",
+   "note": "Prices seen on December 24, 2026, before shipping:\n20 steel rods, 3 x 100 mm, $9.88 (49 cents each)\n100 screws, $9.34 (9 cents each)\nAbout 200 size 33 rubber bands, $4.99 (2 to 3 cents each)\nThe doll's price wasn't listed. Similar ones cost about 32 cents.\nThat makes about $2.10 of bought parts for each kit, with tube you already have."
+  },
+  {
+   "title": "Cut five tubes",
+   "note": "Staff job. Print the tube cutter and fit a utility blade.\nPush the PTFE tube in until it touches the gate, then press down.\nSwing the gate up, and the next push drops out a 25 mm piece."
+  },
+  {
+   "title": "Test one axle first",
+   "note": "Print one front wheel. Slide a rod in a tube: it should spin freely.\nPush the wheel on the rod. It should be snug, but go on by hand.\nToo tight or too loose: print the wheel 1% larger or smaller."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "drag_rail.part",
+    "drag_floor.part",
+    "drag_wing.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Laser cut the wooden parts",
+     "note": "Red lines are outlines, and blue lines are holes. Cut the blue ones first.\nDon't offset for the beam. Its width gives the slots their room.\nWipe or sand off the soot.",
+     "do": "laser_cutter"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drag_front_wheel.part",
+    "drag_rear_wheel.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the white wheels flat",
+     "note": "Lay the flat side on the bed. No supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drag_tire.part",
+    "dragster_cap.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the tires and caps",
+     "note": "Use flexible filament, dry and slow.\nTrim any strings, so the caps slide on.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drag_spool.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the winding hook on end",
+     "note": "Standing up, its peg is strong.\nPick off the bits of support under the peg and the screw post.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drag_post.part",
+    "drag_cockpit.part"
+   ],
+   "inputs": [
+    "drag_post.method = none",
+    "drag_cockpit.method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the posts and the seat",
+     "note": "Posts stand up. The seat sits on its flat bottom.\nNo supports.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Start the screw holes",
+     "note": "Drive a screw into each post end and the seat's bottom hole, then take it out.\nNow a child can turn the screws by hand.",
+     "do": {
+      "tool": "screwdriver",
+      "on": "bore.wall",
+      "does": "nothing"
+     }
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "dragster.band",
+  "dragster.rear_axle_tire_right",
+  "dragster.rear_axle_tire_left",
+  "dragster.cap_1",
+  "dragster.cap_2"
+ ],
+ "steps": [
+  {
+   "title": "Screw the seat to the floor",
+   "note": "Turn the seat upside down. Lay the floor on it, with the edges even.\nDrive one screw through the hole.",
+   "moves": [
+    {
+     "add": "dragster.cockpit",
+     "on": "dragster.floor",
+     "from": "+z",
+     "up": "-z"
+    },
+    {
+     "add": "dragster.screw_7",
+     "on": "dragster.floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw three posts to one side",
+   "note": "Hold a white post behind each small hole.\nThe screw goes in from the other side.",
+   "moves": [
+    {
+     "add": "dragster.standoff_1",
+     "on": "dragster.side_right",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": "dragster.standoff_2",
+     "on": "dragster.side_right",
+     "from": "-x"
+    },
+    {
+     "add": "dragster.standoff_3",
+     "on": "dragster.side_right",
+     "from": "-x"
+    },
+    {
+     "add": "dragster.screw_1",
+     "on": "dragster.side_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key",
+     "up": "+x"
+    },
+    {
+     "add": "dragster.screw_3",
+     "on": "dragster.side_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "dragster.screw_5",
+     "on": "dragster.side_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Loop the rubber band on the front post",
+   "note": "The front post is the one at the thin, low end.\nLet the band hang loose for now.",
+   "moves": [
+    {
+     "add": "dragster.band",
+     "on": "dragster.standoff_1",
+     "from": "-x",
+     "up": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Push the floor into the side",
+   "note": "The floor's two tabs go in the two slots. The seat's low end faces the front.\nThe band goes under the floor.",
+   "moves": [
+    {
+     "add": "dragster.floor",
+     "on": "dragster.side_right",
+     "from": "-x",
+     "up": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Put on the other side",
+   "note": "Line up the two tabs. Press it flat, then drive three screws.",
+   "moves": [
+    {
+     "add": "dragster.side_left",
+     "on": "dragster.standoff_1",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": "dragster.screw_2",
+     "on": "dragster.side_left",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "dragster.screw_4",
+     "on": "dragster.side_left",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "dragster.screw_6",
+     "on": "dragster.side_left",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Add the hook and the back stick",
+   "note": "Start a screw in the hook, but leave it loose.\nHold the hook between the sides. Slide a silver stick through the big back holes and the hook.\nPush a white tube onto each end, through the hole, until it touches the hook.",
+   "moves": [
+    {
+     "add": "dragster.hook",
+     "on": "dragster.side_right",
+     "from": "-z",
+     "up": "-x"
+    },
+    {
+     "add": "dragster.rear_axle",
+     "on": "dragster.hook",
+     "from": "-x"
+    },
+    {
+     "add": "dragster.rear_axle_tube_1",
+     "on": "dragster.side_left",
+     "from": "-x"
+    },
+    {
+     "add": "dragster.rear_axle_tube_2",
+     "on": "dragster.side_right",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Add the front stick",
+   "note": "Slide the other silver stick through the front holes.\nPush three tubes on from one end, one after another. They fill the space between the wheels.",
+   "moves": [
+    {
+     "add": "dragster.front_axle",
+     "on": "dragster.side_right",
+     "from": "-x",
+     "up": "+z"
+    },
+    {
+     "add": "dragster.front_axle_tube_3",
+     "on": "dragster.side_right",
+     "from": "-x"
+    },
+    {
+     "add": "dragster.front_axle_tube_2",
+     "on": "dragster.side_right",
+     "from": "-x"
+    },
+    {
+     "add": "dragster.front_axle_tube_1",
+     "on": "dragster.side_right",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Stretch the tires onto the big wheels",
+   "note": "Hook one edge on first, then work around it.\nThe ridge inside the tire drops into the groove.",
+   "moves": [
+    {
+     "add": "dragster.rear_axle_tire_right",
+     "on": "dragster.rear_axle_right",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "dragster.rear_axle_tire_left",
+     "on": "dragster.rear_axle_left",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Push on the four wheels",
+   "note": "Big ones go on the back. The flat side faces the car.\nPush until the stick stops inside the hub. No stick shows.\nSpin them. They should turn freely.",
+   "moves": [
+    {
+     "add": "dragster.rear_axle_right",
+     "on": "dragster.rear_axle",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "dragster.rear_axle_left",
+     "on": "dragster.rear_axle",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "dragster.front_axle_right",
+     "on": "dragster.front_axle",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "dragster.front_axle_left",
+     "on": "dragster.front_axle",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Tighten the hook",
+   "note": "The tubes hold the hook in the middle now.\nTurn its screw until it's snug on the stick.",
+   "moves": [
+    {
+     "add": "dragster.screw_8",
+     "on": "dragster.hook",
+     "up": "-z",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Snap on the wing",
+   "note": "Set the wing over the two tall tabs.\nPush a red cap onto each tab until it clicks down.",
+   "moves": [
+    {
+     "add": "dragster.wing",
+     "on": "dragster.side_right",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "dragster.cap_1",
+     "on": "dragster.wing",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "dragster.cap_2",
+     "on": "dragster.wing",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Draw a face and drop in the driver",
+   "note": "Use a pencil or markers.",
+   "moves": [
+    {
+     "add": "dragster.driver",
+     "on": "dragster.cockpit",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Hook the band, wind it and let go",
+   "note": "Turn the big wheels until the hook's peg points up. Hold them still.\nStretch the band back, under the floor, and loop it over the peg.\nKeep your face away from the band.\nRoll the car backward until the big wheels turn 4 times.\nSet it on a smooth, clear floor, and let go.",
+   "show": [
+    "dragster.band",
+    "dragster.hook"
+   ]
+  },
+  {
+   "title": "Meet the other nine kits",
+   "note": "Your dragster is done, so stop here.\nThese, and the tube cutter, aren't part of this kit.",
+   "moves": [
+    {
+     "add": [
+      "sail_car",
+      "locomotive",
+      "helicopter",
+      "night_bus",
+      "dump_truck",
+      "tank",
+      "paddle_boat",
+      "moon_rover",
+      "cable_car",
+      "sign_1",
+      "sign_2",
+      "sign_3",
+      "sign_4",
+      "sign_5",
+      "sign_6",
+      "sign_7",
+      "sign_8",
+      "sign_9",
+      "sign_10",
+      "sign_11",
+      "tube_cutter"
+     ],
+     "on": "dragster.side_right",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  }
+ ]
+}

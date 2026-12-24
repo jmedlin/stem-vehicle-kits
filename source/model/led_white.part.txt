@@ -1,0 +1,13 @@
+partdown 3
+part "White LED" {
+  mass 0.3 g
+  color "#fff3bf"
+  bought
+  designation "5 mm LED, prewired for 3 V"
+  // The dome points along +X
+  sketch half on xy {
+    half = path([-0.2 inch, 0], line([0.24 inch, 0]), arc([0.14 inch, 0.1 inch], center: [0.14 inch, 0], way: ccw), line([-0.16 inch, 0.1 inch]), line([-0.16 inch, 0.115 inch]), line([-0.2 inch, 0.115 inch]))
+  }
+  lamp = revolve(half, axis: x)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

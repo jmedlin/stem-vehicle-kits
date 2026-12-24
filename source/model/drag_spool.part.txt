@@ -1,0 +1,21 @@
+partdown 3
+part "Winding hook" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Slides to the middle of the rear axle. The rubber band hooks over the peg and winds on
+  sketch half on xy {
+    section = polygon([[-0.472 inch, 0.063 inch], [0.472 inch, 0.063 inch], [0.472 inch, 0.2 inch], [0.3 inch, 0.2 inch], [0.3 inch, 0.34 inch], [0.22 inch, 0.34 inch], [0.16 inch, 0.2 inch], [-0.16 inch, 0.2 inch], [-0.22 inch, 0.34 inch], [-0.3 inch, 0.34 inch], [-0.3 inch, 0.2 inch], [-0.472 inch, 0.2 inch]])
+  }
+  spool = revolve(half, axis: x)
+  sketch peg_plan on xy { peg = circle(d: 0.12 inch, center: [0, 0]) }
+  peg = extrude(peg_plan, 0.24 inch, from: 0.12 inch)
+  // why: the rod is smooth steel, so one M3 x 12 screw pinches it. This post hides the whole screw
+  sketch post_plan on xy(-0.1 inch) { post = circle(d: 0.22 inch, center: [0.36 inch, 0]) }
+  post = extrude(post_plan, 0.43 inch, down: true)
+  pinch = hole(post.end, at: [0.36 inch, 0], d: 2.6 mm, depth: 0.47 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Printed standing on its end, so the peg is strong
+  frame print_bed = place(origin: [0.472 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

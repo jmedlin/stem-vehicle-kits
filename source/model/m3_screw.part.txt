@@ -1,0 +1,19 @@
+partdown 3
+part "M3 screw" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "M3 x 12 mm button head screw, 2 mm hex"
+  // why: the user wants one screw for all ten kits, so every joint is sized for this length
+  param length = 12 mm in 6..30 mm "Length"
+  // The head sits on the plywood and the shank goes in
+  sketch head_plan on xy {
+    head = circle(d: 5.6 mm)
+    socket = ngon(6, across: 2 mm)
+    outline = head - socket
+  }
+  head = extrude(head_plan, 2 mm)
+  sketch shank_plan on xy(0.5 mm) { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length + 0.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

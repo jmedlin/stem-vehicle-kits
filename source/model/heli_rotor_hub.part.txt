@@ -1,0 +1,24 @@
+partdown 3
+part "Rotor hub" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // A tall hub that hides the shaft and turns on the upper deck. The rotor screws on top
+  sketch half on xy {
+    section = polygon([[-2.173 inch, 0.0886 inch], [-1.66 inch, 0.0886 inch], [-1.66 inch, 0.063 inch], [-0.05 inch, 0.063 inch], [-0.05 inch, 0], [0, 0], [0, 0.425 inch], [-0.38 inch, 0.425 inch], [-0.8 inch, 0.22 inch], [-2.173 inch, 0.2 inch]])
+  }
+  hub_body = revolve(half, axis: x)
+  sketch plan on yz(-0.4 inch) { screw_bar = rect(0.34 inch, 1.06 inch, corner: 0.06 inch)
+    shaft_room = circle(d: 0.3 inch)
+    outline = screw_bar - shaft_room }
+  bar = extrude(plan, 0.4 inch)
+  sketch mount_plan on yz(0.01 inch) { mounts = circle(d: 2.6 mm, center: [0.28 inch, 0]) + circle(d: 2.6 mm, center: [-0.28 inch, 0]) }
+  mounts = cut(mount_plan, depth: 0.38 inch)
+  // why: a side screw bites the shaft, so the rotor stays on with no glue
+  sketch lock_plan on xy(0.6 inch) { lock = circle(d: 2.6 mm, center: [-0.22 inch, 0]) }
+  lock = cut(lock_plan, depth: 0.56 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Printed upside down, on its wide top
+  frame print_bed = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

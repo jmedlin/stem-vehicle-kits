@@ -1,0 +1,14 @@
+partdown 3
+part "Doll cup" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#f3ecdc"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // A soft cup that grips the doll. One screw comes up through the deck
+  sketch plan on xy { rim = circle(d: 0.8 inch) }
+  cup = extrude(plan, 0.62 inch)
+  soft = fillet(edges(cup.top, cup.sides), 0.05 inch)
+  socket = hole(cup.top, at: [0, 0], d: 0.59 inch, depth: 0.24 inch)
+  mount = hole(cup.bottom, at: [0, 0], d: 2.6 mm, depth: 0.37 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

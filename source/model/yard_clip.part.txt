@@ -1,0 +1,16 @@
+partdown 3
+part "Yard clip" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#35a0dc"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // Slides on the mast and grips the yard, so the sail can be set higher or lower
+  sketch plan on xy(-0.2 inch) {
+    block = rect(0.5 inch, 0.56 inch, center: [0, -0.1 inch], corner: 0.08 inch)
+    mast = circle(d: 0.178 inch)
+    outline = block - mast
+  }
+  clip = extrude(plan, 0.4 inch)
+  yard = hole(clip.right, at: [-0.22 inch, 0], d: 0.178 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

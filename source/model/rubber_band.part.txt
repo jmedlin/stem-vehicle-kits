@@ -1,0 +1,15 @@
+partdown 3
+part "Rubber band" {
+  material "Rubber" (density: 930 kg/m3)
+  color "#c98f4a"
+  bought
+  designation "#33 rubber band, 3-1/2 x 1/8 in"
+  // why: it pulls on the top of the hook, so the car drives forward. The floor sits high enough to clear it
+  sketch loop_plan on yz(-0.06 inch) {
+    outside = slot(from: [-2.7 inch, 0.66 inch], to: [2.56 inch, 1.77 inch], width: 0.44 inch, end_width: 0.12 inch)
+    inside = slot(from: [-2.7 inch, 0.66 inch], to: [2.42 inch, 1.73 inch], width: 0.34 inch, end_width: 0.04 inch)
+    loop = outside - inside
+  }
+  loop = extrude(loop_plan, 0.12 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

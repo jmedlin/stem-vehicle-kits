@@ -1,0 +1,16 @@
+partdown 3
+part "Axle tube" {
+  material "PTFE" (density: 2200 kg/m3)
+  color "#f6f8fa"
+  bought
+  designation "3D printer PTFE tube, 3 mm ID x 4 mm OD, cut to 25 mm"
+  // why: a slippery sleeve for the rod. Every one is 25 mm, so the cutting jig has a single setting
+  sketch end on yz(-12.5 mm) {
+    outside = circle(d: 4 mm)
+    // Drawn 0.1 mm over its 3 mm size, the clearance that the rod needs to spin
+    inside = circle(d: 3.1 mm)
+    ring = outside - inside
+  }
+  tube = extrude(end, 25 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

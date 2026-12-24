@@ -1,0 +1,16 @@
+partdown 3
+part "Tube cutter gate" {
+  material "PLA"
+  color "#e07b28"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Closed, it stops the tube at 25 mm. Swing it up and the next push drops the piece out
+  sketch plan on yz {
+    arm = slot(from: [0, 0], to: [-14 mm, -11 mm], width: 12 mm)
+    pivot = circle(d: 3.4 mm)
+    outline = arm - pivot
+  }
+  arm = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

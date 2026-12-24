@@ -1,0 +1,17 @@
+partdown 3
+part "Standoff" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 1 inch in 0.05..3 inch "Length"
+  // A plain tube, printed standing up
+  sketch end on yz(-length / 2) {
+    wall = circle(d: 0.32 inch)
+    bore = circle(d: 2.6 mm)
+    ring = wall - bore
+  }
+  tube = extrude(end, length)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [length / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

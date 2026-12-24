@@ -1,0 +1,14 @@
+partdown 3
+part "Drive pulley" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#a8c62f"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  param bore = 0.19 inch in 0.12..0.35 inch "Bore: 0.19 grips the motor shaft, 0.315 spins on the pin"
+  // Flexible TPU grips the cord, and the V groove keeps it on
+  sketch half on xy { section = polygon([[-0.18 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.56 inch], [0.13 inch, 0.56 inch], [0.04 inch, 0.4 inch], [-0.04 inch, 0.4 inch], [-0.13 inch, 0.56 inch], [-0.18 inch, 0.56 inch]]) }
+  pulley = revolve(half, axis: x)
+  sketch bore_plan on yz { bore = circle(d: bore) }
+  bore_hole = cut(bore_plan)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

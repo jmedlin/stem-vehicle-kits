@@ -1,0 +1,23 @@
+partdown 3
+part "Cable car side" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // Big windows. Slots take the floor and the roof
+  sketch plan on yz(0 inch) {
+    body = rect(3.7 inch, 2 inch, center: [0, 2.9 inch], corner: 0.4 inch)
+    opening_1 = rect(1.4 inch, 0.7 inch, center: [-0.8 inch, 3.1 inch], corner: 0.12 inch)
+    opening_2 = rect(1.4 inch, 0.7 inch, center: [0.8 inch, 3.1 inch], corner: 0.12 inch)
+    opening_3 = rect(0.45 inch, 0.125 inch, center: [-0.575 inch, 2.1625 inch])
+    opening_4 = rect(0.45 inch, 0.125 inch, center: [0.575 inch, 2.1625 inch])
+    opening_5 = rect(0.45 inch, 0.125 inch, center: [-0.575 inch, 3.6625 inch])
+    opening_6 = rect(0.45 inch, 0.125 inch, center: [0.575 inch, 3.6625 inch])
+    opening_7 = circle(d: 0.134 inch, center: [-1.6 inch, 2.35 inch])
+    opening_8 = circle(d: 0.134 inch, center: [1.6 inch, 2.35 inch])
+    outline = body - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

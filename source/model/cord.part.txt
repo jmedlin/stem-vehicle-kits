@@ -1,0 +1,11 @@
+partdown 3
+part "Cord" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#eceae0"
+  bought
+  designation "1/16 in braided nylon cord, 12 ft"
+  // Drawn short here. Tie the real one across the room
+  sketch end on xz(-4.3 inch) { cord = circle(d: 0.0625 inch) }
+  cord = extrude(end, 8.6 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

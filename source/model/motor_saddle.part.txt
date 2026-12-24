@@ -1,0 +1,18 @@
+partdown 3
+part "Motor saddle" {
+  material "PLA"
+  color "#a8c62f"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // why: hugs the motor with two M3 x 12 screws, so it needs no long screws and no glue
+  sketch plan on xy(-0.85 inch) {
+    outside = rect(0.84 inch, 1.06 inch, center: [-0.42 inch, 0], corner: 0.06 inch)
+    ears = rect(0.42 inch, 1.52 inch, center: [-0.21 inch, 0], corner: 0.06 inch)
+    inside = rect(0.95 inch, 0.89 inch, center: [-0.275 inch, 0])
+    outline = outside + ears - inside
+  }
+  saddle = extrude(plan, 0.5 inch)
+  sketch mount_plan on yz { mounts = circle(d: 2.6 mm, center: [-0.62 inch, -0.6 inch]) + circle(d: 2.6 mm, center: [0.62 inch, -0.6 inch]) }
+  mounts = cut(mount_plan, depth: 0.38 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Main rotor" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // Four flat blades in one piece, with round tips
+  sketch plan on yz(0 inch) {
+    body = spin(slot(from: [0, 0], to: [3.35 inch, 0], width: 0.42 inch, end_width: 0.6 inch), count: 4)
+    tab_1 = circle(d: 1.1 inch, center: [0, 0])
+    opening_1 = circle(d: 0.134 inch, center: [0.28 inch, 0])
+    opening_2 = circle(d: 0.134 inch, center: [-0.28 inch, 0])
+    outline = (body + tab_1) - opening_1 - opening_2
+  }
+  panel = extrude(plan, ply)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

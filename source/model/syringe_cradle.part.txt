@@ -1,0 +1,23 @@
+partdown 3
+part "Syringe cradle" {
+  material "PLA"
+  color "#f07f1e"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Holds the hand syringe on the table
+  sketch foot_plan on xy { foot = rect(1.3 inch, 1.9 inch, center: [0, 1.25 inch], corner: 0.15 inch) }
+  foot = extrude(foot_plan, 0.12 inch)
+  sketch arm_plan on xz(-0.5 inch) {
+    arm = rect(0.9 inch, 0.75 inch, center: [0, 0.4 inch], corner: 0.08 inch)
+    notch = circle(d: 0.57 inch, center: [0, 0.7 inch])
+    outline = arm - notch
+  }
+  arm_front = extrude(arm_plan, 0.16 inch, down: true)
+  sketch arm_plan_2 on xz(-1.85 inch) {
+    arm = rect(0.9 inch, 0.75 inch, center: [0, 0.4 inch], corner: 0.08 inch)
+    notch = circle(d: 0.57 inch, center: [0, 0.7 inch])
+    outline = arm - notch
+  }
+  arm_back = extrude(arm_plan_2, 0.16 inch, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

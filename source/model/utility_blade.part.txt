@@ -1,0 +1,11 @@
+partdown 3
+part "Utility blade" {
+  material "Steel"
+  color "#aeb6bd"
+  bought
+  designation "Standard two-notch utility knife blade, 61 x 19 x 0.6 mm"
+  // rough: the common trapezoid blade, with its edge down
+  sketch plan on yz(-0.3 mm) { blade = polygon([[-30.5 mm, 3 mm], [30.5 mm, 3 mm], [17 mm, 22 mm], [-17 mm, 22 mm]]) }
+  blade = extrude(plan, 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

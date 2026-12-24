@@ -1,0 +1,17 @@
+partdown 3
+part "Dragster wing" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // The rails poke up through the two slots
+  sketch plan on xy(3.2 inch) {
+    body = rect(3.4 inch, 1.2 inch, center: [0, 3.15 inch], corner: 0.25 inch)
+    opening_1 = rect(0.125 inch, 0.4 inch, center: [0.6125 inch, 3.25 inch])
+    opening_2 = rect(0.125 inch, 0.4 inch, center: [-0.6125 inch, 3.25 inch])
+    outline = body - opening_1 - opening_2
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

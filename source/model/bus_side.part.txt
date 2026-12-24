@@ -1,0 +1,30 @@
+partdown 3
+part "Bus side" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // Five windows a side. Slots take the floor, ends and roof
+  sketch plan on yz(0 inch) {
+    body = rect(6.8 inch, 2.75 inch, center: [0, 1.925 inch], corner: 0.15 inch)
+    tab_1 = polygon([[-0.2 inch, 3.2 inch], [0.2 inch, 3.2 inch], [0.2 inch, 3.425 inch], [0.165 inch, 3.465 inch], [0.2 inch, 3.555 inch], [0.17 inch, 3.625 inch], [-0.17 inch, 3.625 inch], [-0.2 inch, 3.555 inch], [-0.165 inch, 3.465 inch], [-0.2 inch, 3.425 inch]])
+    opening_1 = rect(0.9 inch, 0.9 inch, center: [-2.3 inch, 2.45 inch], corner: 0.14 inch)
+    opening_2 = rect(0.9 inch, 0.9 inch, center: [-1.18 inch, 2.45 inch], corner: 0.14 inch)
+    opening_3 = rect(0.9 inch, 0.9 inch, center: [-0.06 inch, 2.45 inch], corner: 0.14 inch)
+    opening_4 = rect(0.9 inch, 0.9 inch, center: [1.06 inch, 2.45 inch], corner: 0.14 inch)
+    opening_5 = rect(0.9 inch, 0.9 inch, center: [2.18 inch, 2.45 inch], corner: 0.14 inch)
+    opening_6 = circle(d: 0.1693 inch, center: [-2.1 inch, 0.65 inch])
+    opening_7 = circle(d: 0.1693 inch, center: [2.1 inch, 0.65 inch])
+    opening_8 = rect(0.5 inch, 0.125 inch, center: [-0.95 inch, 1.2125 inch])
+    opening_9 = rect(0.5 inch, 0.125 inch, center: [0.95 inch, 1.2125 inch])
+    opening_10 = rect(0.125 inch, 0.4 inch, center: [-3.2125 inch, 1.65 inch])
+    opening_11 = rect(0.125 inch, 0.4 inch, center: [3.2125 inch, 1.65 inch])
+    opening_12 = circle(d: 0.134 inch, center: [-1.6 inch, 0.85 inch])
+    opening_13 = circle(d: 0.134 inch, center: [1.6 inch, 0.85 inch])
+    opening_14 = circle(d: 0.134 inch, center: [0, 1.6 inch])
+    outline = (body + tab_1) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8 - opening_9 - opening_10 - opening_11 - opening_12 - opening_13 - opening_14
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

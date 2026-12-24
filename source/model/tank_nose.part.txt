@@ -1,0 +1,21 @@
+partdown 3
+part "Tank nose" {
+  material "PLA"
+  color "#569c48"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // The side view, made as wide as the body
+  sketch side on yz(-0.93 inch) { profile = polygon([[-2.02 inch, 0.55 inch], [-2.4 inch, 0.55 inch], [-2.9 inch, 1.1 inch], [-2.3 inch, 1.88 inch], [-2.02 inch, 1.88 inch]], corner: 0.08 inch) }
+  body = extrude(side, 1.86 inch)
+  // Soft edges for small hands
+  soft = fillet(edges(body.start + body.end, body.sides), 0.06 inch)
+  // A smile, so it reads as a cartoon
+  sketch smile_plan on xz(3.2 inch) { smile = stroke([-0.4 inch, 1.42 inch], arc([0.4 inch, 1.42 inch], through: [0, 1.18 inch]), width: 0.09 inch)
+    eyes = circle(d: 0.17 inch, center: [0.32 inch, 1.64 inch]) + circle(d: 0.17 inch, center: [-0.32 inch, 1.64 inch])
+    face = smile + eyes }
+  face = cut(smile_plan, depth: 0.82 inch)
+  mounts = hole(body.end, at: [-2.2 inch, 1.15 inch], d: 2.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the printer bed, so it prints with little or no support
+  frame print_bed = place(origin: [0, -51.31 mm, 30.9 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

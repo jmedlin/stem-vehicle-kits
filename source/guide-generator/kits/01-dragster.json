@@ -1,0 +1,1742 @@
+{
+ "assembly": "dragster",
+ "title": "Rubber-Band Dragster",
+ "tagline": "Wind it up. Watch it zoom!",
+ "color": "#d13426",
+ "pale": "#fdeeea",
+ "hero": {
+  "view": {
+   "toward": [
+    1,
+    -0.75,
+    0.6
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Side",
+   "count": 2,
+   "bodies": [
+    "side_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.15,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "Floor",
+   "count": 1,
+   "bodies": [
+    "floor"
+   ],
+   "view": "top"
+  },
+  {
+   "name": "Wing",
+   "count": 1,
+   "bodies": [
+    "wing"
+   ],
+   "view": "top"
+  },
+  {
+   "name": "Seat",
+   "count": 1,
+   "bodies": [
+    "cockpit"
+   ]
+  },
+  {
+   "name": "Hook",
+   "count": 1,
+   "bodies": [
+    "hook"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.35
+    ]
+   }
+  },
+  {
+   "name": "Big wheel",
+   "count": 2,
+   "bodies": [
+    "rear_axle_right"
+   ]
+  },
+  {
+   "name": "Tire",
+   "count": 2,
+   "bodies": [
+    "rear_axle_tire_right"
+   ]
+  },
+  {
+   "name": "Small wheel",
+   "count": 2,
+   "bodies": [
+    "front_axle_right"
+   ],
+   "size": 0.75
+  },
+  {
+   "name": "Metal stick",
+   "count": 2,
+   "bodies": [
+    "rear_axle"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "White tube",
+   "count": 5,
+   "bodies": [
+    "rear_axle_tube_2"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.7
+  },
+  {
+   "name": "White post",
+   "count": 3,
+   "bodies": [
+    "standoff_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.8
+  },
+  {
+   "name": "Screw",
+   "count": 8,
+   "bodies": [
+    "screw_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.6
+  },
+  {
+   "name": "Red cap",
+   "count": 2,
+   "bodies": [
+    "cap_1"
+   ],
+   "size": 0.7
+  },
+  {
+   "name": "Rubber band",
+   "count": 1,
+   "bodies": [
+    {
+     "points": [
+      [
+       -1.6,
+       0,
+       0
+      ],
+      [
+       -1.5,
+       0.45,
+       0
+      ],
+      [
+       0,
+       0.7,
+       0
+      ],
+      [
+       1.5,
+       0.5,
+       0
+      ],
+      [
+       1.7,
+       0,
+       0
+      ],
+      [
+       1.4,
+       -0.5,
+       0
+      ],
+      [
+       0,
+       -0.6,
+       0
+      ],
+      [
+       -1.5,
+       -0.5,
+       0
+      ]
+     ],
+     "d": 0.12,
+     "closed": true
+    }
+   ],
+   "view": {
+    "toward": [
+     0,
+     -0.5,
+     1
+    ]
+   },
+   "size": 0.9
+  },
+  {
+   "name": "Driver",
+   "count": 1,
+   "bodies": [
+    "driver"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  }
+ ],
+ "unshown": [
+  "band"
+ ],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "icon": "screwdriver"
+  },
+  {
+   "name": "Markers",
+   "icon": "marker"
+  }
+ ],
+ "steps": [
+  {
+   "need": [
+    [
+     "Seat",
+     1
+    ],
+    [
+     "Floor",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "cockpit"
+    },
+    {
+     "body": "floor",
+     "from": [
+      0,
+      0,
+      -0.7
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_7",
+     "from": [
+      0,
+      0,
+      -2
+     ],
+     "at": [
+      0,
+      0,
+      1.4
+     ],
+     "start": 0.3,
+     "end": 0.62
+    }
+   ],
+   "turns": [
+    {
+     "at": [
+      0,
+      -0.5,
+      -0.75
+     ],
+     "r": 30
+    }
+   ],
+   "say": [
+    "Turn the seat *upside down*. Lay the floor on it.",
+    "Match up the two holes.",
+    "Put in one screw. Turn it until it is snug."
+   ],
+   "check": "The floor does not wiggle.",
+   "pad": 0.12
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ],
+    [
+     "White post",
+     3
+    ],
+    [
+     "Screw",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -0.9,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "side_right"
+    },
+    {
+     "body": "standoff_1",
+     "from": [
+      -1.2,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "standoff_2",
+     "from": [
+      -1.2,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "standoff_3",
+     "from": [
+      -1.2,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      1.3,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_3",
+     "from": [
+      1.3,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_5",
+     "from": [
+      1.3,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Hold a white post behind a small hole.",
+    "Put a screw in from the other side.",
+    "Do this for all three posts."
+   ],
+   "check": "All three posts are on the *same* side.",
+   "hide": [
+    "floor",
+    "cockpit",
+    "screw_7"
+   ]
+  },
+  {
+   "need": [
+    [
+     "Rubber band",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.7,
+     0.5
+    ]
+   },
+   "extras": [
+    {
+     "points": [
+      [
+       -0.3,
+       -2.88,
+       0.7
+      ],
+      [
+       -0.3,
+       -2.7,
+       0.88
+      ],
+      [
+       -0.3,
+       -2.3,
+       0.5
+      ],
+      [
+       -0.35,
+       -1.2,
+       0.05
+      ],
+      [
+       -0.35,
+       -0.2,
+       -0.2
+      ],
+      [
+       -0.35,
+       -0.1,
+       -0.35
+      ],
+      [
+       -0.3,
+       -1.3,
+       -0.2
+      ],
+      [
+       -0.3,
+       -2.5,
+       0.2
+      ]
+     ],
+     "d": 0.11,
+     "closed": true
+    }
+   ],
+   "labels": [
+    {
+     "text": "Front post",
+     "at": [
+      -0.5,
+      -2.7,
+      0.75
+     ],
+     "move": [
+      -10,
+      -190
+     ]
+    }
+   ],
+   "say": [
+    "The *front* is the thin, low end.",
+    "Loop the rubber band on the front post.",
+    "Let it hang down for now."
+   ],
+   "hide": [
+    "floor",
+    "cockpit",
+    "screw_7"
+   ]
+  },
+  {
+   "view": {
+    "toward": [
+     -1,
+     -0.75,
+     0.75
+    ]
+   },
+   "hide": [
+    "floor",
+    "cockpit",
+    "screw_7"
+   ],
+   "add": [
+    {
+     "body": [
+      "floor",
+      "cockpit",
+      "screw_7"
+     ],
+     "from": [
+      -1.7,
+      0,
+      0
+     ],
+     "at": [
+      0.1,
+      -0.15,
+      1.55
+     ],
+     "start": 0.42,
+     "end": 0.95
+    }
+   ],
+   "extras": [
+    {
+     "points": [
+      [
+       -0.3,
+       -2.88,
+       0.7
+      ],
+      [
+       -0.3,
+       -2.7,
+       0.88
+      ],
+      [
+       -0.3,
+       -2.3,
+       0.5
+      ],
+      [
+       -0.35,
+       -1.2,
+       0.05
+      ],
+      [
+       -0.35,
+       -0.2,
+       -0.2
+      ],
+      [
+       -0.35,
+       -0.1,
+       -0.35
+      ],
+      [
+       -0.3,
+       -1.3,
+       -0.2
+      ],
+      [
+       -0.3,
+       -2.5,
+       0.2
+      ]
+     ],
+     "d": 0.11,
+     "closed": true,
+     "fade": 0.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "Low end in front",
+     "at": [
+      -1.7,
+      -0.8,
+      1.75
+     ],
+     "move": [
+      -60,
+      -170
+     ]
+    }
+   ],
+   "say": [
+    "Push the floor's tabs into the two slots.",
+    "The seat's low end faces the front.",
+    "The band stays *under* the floor."
+   ]
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.75,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": "side_left",
+     "from": [
+      -1.5,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Line up the floor's tabs with the two slots.",
+    "Press the other side on *flat*."
+   ],
+   "check": "There is no gap by the floor."
+  },
+  {
+   "need": [
+    [
+     "Screw",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.75,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": "screw_2",
+     "from": [
+      -1.4,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_4",
+     "from": [
+      -1.4,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_6",
+     "from": [
+      -1.4,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Put a screw in each small hole.",
+    "Turn all three until they are snug."
+   ],
+   "check": "Give it a wiggle. It feels strong."
+  },
+  {
+   "need": [
+    [
+     "Hook",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "with": [],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     -0.5
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "hook"
+    },
+    {
+     "body": "screw_8",
+     "from": [
+      0,
+      0,
+      -0.9
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "Peg",
+     "at": [
+      -0.02,
+      2.66,
+      1.82
+     ],
+     "move": [
+      -170,
+      30
+     ]
+    }
+   ],
+   "say": [
+    "Find the hole on the hook.",
+    "Turn a screw in just *3 times*.",
+    "Leave it loose for now."
+   ],
+   "check": "You can still see through the big hole."
+  },
+  {
+   "need": [
+    [
+     "Metal stick",
+     1
+    ],
+    [
+     "Hook",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.55,
+     1,
+     0.4
+    ]
+   },
+   "hide": [
+    "hook",
+    "screw_8"
+   ],
+   "add": [
+    {
+     "body": [
+      "hook",
+      "screw_8"
+     ]
+    },
+    {
+     "body": "rear_axle",
+     "from": [
+      3.4,
+      0,
+      0
+     ],
+     "at": [
+      0.9,
+      2.7,
+      1.5
+     ],
+     "start": 0.1,
+     "end": 0.52
+    }
+   ],
+   "say": [
+    "Hold the hook between the sides, at the back.",
+    "Slide a metal stick through the big holes.",
+    "It goes through the hook too."
+   ],
+   "check": "The stick pokes out on both sides.",
+   "focus": [
+    "side_right",
+    "side_left",
+    "rear_axle"
+   ],
+   "pad": 0.04
+  },
+  {
+   "need": [
+    [
+     "White tube",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.55,
+     1,
+     0.4
+    ]
+   },
+   "add": [
+    {
+     "body": "rear_axle_tube_1",
+     "from": [
+      -2,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "rear_axle_tube_2",
+     "from": [
+      2,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Put a white tube on each end.",
+    "Push it *through the wood*.",
+    "Stop when it touches the hook."
+   ]
+  },
+  {
+   "need": [
+    [
+     "Metal stick",
+     1
+    ],
+    [
+     "White tube",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.85,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": [
+      "front_axle",
+      "front_axle_tube_1",
+      "front_axle_tube_2",
+      "front_axle_tube_3"
+     ],
+     "from": [
+      3.3,
+      0,
+      0
+     ],
+     "at": [
+      0.8,
+      -3.3,
+      0.63
+     ],
+     "start": 0.18,
+     "end": 0.5
+    }
+   ],
+   "say": [
+    "Slide three white tubes on the other stick.",
+    "Push it all through the front holes."
+   ],
+   "check": "The same amount pokes out on each side."
+  },
+  {
+   "need": [
+    [
+     "Big wheel",
+     2
+    ],
+    [
+     "Tire",
+     2
+    ]
+   ],
+   "with": [],
+   "times": 2,
+   "also": [
+    "rear_axle_left",
+    "rear_axle_tire_left"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.45
+    ]
+   },
+   "add": [
+    {
+     "body": "rear_axle_right"
+    },
+    {
+     "body": "rear_axle_tire_right",
+     "from": [
+      1.8,
+      0,
+      0
+     ],
+     "start": 0.15,
+     "end": 0.6
+    }
+   ],
+   "say": [
+    "Hook one edge of the tire on the wheel.",
+    "Stretch it and work all the way around.",
+    "Do the other wheel too."
+   ],
+   "check": "The tire sits flat all around."
+  },
+  {
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "hide": [
+    "rear_axle_right",
+    "rear_axle_tire_right",
+    "rear_axle_left",
+    "rear_axle_tire_left"
+   ],
+   "add": [
+    {
+     "body": [
+      "rear_axle_right",
+      "rear_axle_tire_right"
+     ],
+     "from": [
+      2,
+      0,
+      0
+     ],
+     "at": [
+      1.4,
+      2.7,
+      1.5
+     ],
+     "start": 0.2,
+     "end": 0.75
+    },
+    {
+     "body": [
+      "rear_axle_left",
+      "rear_axle_tire_left"
+     ],
+     "from": [
+      -2,
+      0,
+      0
+     ],
+     "at": [
+      -1.4,
+      2.7,
+      1.5
+     ],
+     "start": 0.2,
+     "end": 0.75
+    }
+   ],
+   "say": [
+    "Put a big wheel on each end at the back.",
+    "The hole faces the car.",
+    "Push both wheels until they *stop*."
+   ],
+   "check": "The wheels spin together."
+  },
+  {
+   "need": [
+    [
+     "Small wheel",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "front_axle_right",
+     "from": [
+      1.8,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      -3.3,
+      0.63
+     ],
+     "start": 0.2,
+     "end": 0.75
+    },
+    {
+     "body": "front_axle_left",
+     "from": [
+      -1.8,
+      0,
+      0
+     ],
+     "at": [
+      -1.5,
+      -3.3,
+      0.63
+     ],
+     "start": 0.2,
+     "end": 0.75
+    }
+   ],
+   "say": [
+    "Put a small wheel on each end in front.",
+    "Push both wheels until they stop."
+   ],
+   "check": "Give them a spin. They turn easily."
+  },
+  {
+   "view": {
+    "toward": [
+     0.45,
+     1,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "turns": [
+    {
+     "at": [
+      0.36,
+      2.7,
+      0.6
+     ],
+     "r": 34
+    }
+   ],
+   "labels": [
+    {
+     "text": "This screw",
+     "at": [
+      0.36,
+      2.7,
+      0.93
+     ],
+     "move": [
+      60,
+      -170
+     ]
+    }
+   ],
+   "say": [
+    "Turn the car *upside down*.",
+    "Find the screw in the hook.",
+    "Turn it until it is snug."
+   ],
+   "check": "The hook turns when the big wheels turn.",
+   "add": [
+    {
+     "body": [
+      "hook",
+      "screw_8"
+     ]
+    }
+   ],
+   "focus": [
+    "hook",
+    "rear_axle_right",
+    "rear_axle_left"
+   ],
+   "pad": 0.05
+  },
+  {
+   "need": [
+    [
+     "Wing",
+     1
+    ],
+    [
+     "Red cap",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "wing",
+     "from": [
+      0,
+      0,
+      0.9
+     ],
+     "arrow": false
+    },
+    {
+     "body": "cap_1",
+     "from": [
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "body": "cap_2",
+     "from": [
+      0,
+      0,
+      2
+     ]
+    }
+   ],
+   "say": [
+    "Set the wing on the two tall tabs.",
+    "Push a red cap onto each tab."
+   ],
+   "check": "The wing stays on when you tap it."
+  },
+  {
+   "need": [
+    [
+     "Driver",
+     1
+    ],
+    [
+     "Markers",
+     0
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "driver",
+     "from": [
+      0,
+      0,
+      1.6
+     ]
+    }
+   ],
+   "say": [
+    "Draw a face on the driver.",
+    "Drop the driver in the seat."
+   ]
+  },
+  {
+   "view": {
+    "toward": [
+     0.3,
+     1,
+     0.35
+    ]
+   },
+   "focus": [
+    "hook",
+    "rear_axle_tube_1",
+    "rear_axle_tube_2"
+   ],
+   "add": [
+    {
+     "body": [
+      "hook",
+      "screw_8"
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "Peg",
+     "at": [
+      0,
+      2.7,
+      1.8
+     ],
+     "move": [
+      230,
+      -60
+     ]
+    }
+   ],
+   "say": [
+    "Set the car on its wheels.",
+    "Look in at the hook from behind.",
+    "Turn the big wheels until the peg points *up*."
+   ],
+   "check": "The peg points at the wing.",
+   "pad": 0.2
+  },
+  {
+   "view": {
+    "toward": [
+     1,
+     -0.12,
+     0.12
+    ]
+   },
+   "hide": [
+    "side_right",
+    "rear_axle_right",
+    "rear_axle_tire_right",
+    "screw_1",
+    "screw_3",
+    "screw_5",
+    "front_axle_right"
+   ],
+   "add": [
+    {
+     "body": "band"
+    },
+    {
+     "body": [
+      "hook",
+      "screw_8"
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "Peg",
+     "at": [
+      0,
+      2.7,
+      1.82
+     ],
+     "move": [
+      -150,
+      -130
+     ]
+    },
+    {
+     "text": "Front post",
+     "at": [
+      0,
+      -2.7,
+      0.8
+     ],
+     "move": [
+      -20,
+      -150
+     ]
+    }
+   ],
+   "say": [
+    "Pull the band back, *under* the floor.",
+    "Loop it over the peg."
+   ],
+   "check": "The band goes from the front post to the peg.",
+   "note": "One side is hidden here, so you can see in."
+  }
+ ],
+ "go": {
+  "title": "Wind it up and go!",
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      2.6,
+      -0.6,
+      0.1
+     ],
+     "to": [
+      2.6,
+      2.4,
+      0.1
+     ],
+     "color": "#2f59b8"
+    },
+    {
+     "from": [
+      2.6,
+      -1.2,
+      0.1
+     ],
+     "to": [
+      2.6,
+      -4,
+      0.1
+     ],
+     "color": "#2c7a3f"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Wind: roll back",
+     "at": [
+      2.6,
+      1.4,
+      0.1
+     ],
+     "move": [
+      60,
+      70
+     ]
+    },
+    {
+     "text": "Go!",
+     "at": [
+      2.6,
+      -3,
+      0.1
+     ],
+     "move": [
+      110,
+      55
+     ]
+    }
+   ],
+   "pad": 0.13
+  },
+  "say": [
+   "Set the car on a smooth, clear floor.",
+   "Press down a little and roll it *backward*.",
+   "Stop when the big wheels turn *4 times*.",
+   "Point the front where you want it to go.",
+   "Let go!"
+  ],
+  "safe": [
+   "*Stay safe:* Keep your face away from the band.",
+   "Keep fingers and hair away from the wheels.",
+   "Never wind it more than 5 turns."
+  ]
+ },
+ "why": {
+  "title": "Why does it go?",
+  "say": [
+   "When you roll the car back, the band *stretches*.",
+   "A stretched band has *energy* stored in it.",
+   "Let go, and the band pulls the hook around.",
+   "The hook turns the wheels. The wheels push on the floor. Zoom!"
+  ]
+ },
+ "test": {
+  "head": [
+   "Turns",
+   "My guess",
+   "How far it went"
+  ],
+  "rows": [
+   [
+    "2",
+    "",
+    ""
+   ],
+   [
+    "3",
+    "",
+    ""
+   ],
+   [
+    "4",
+    "",
+    ""
+   ]
+  ],
+  "ask": "What happens when you wind it more?"
+ },
+ "fix": [
+  [
+   "It goes backward.",
+   "Take the band off. Turn the peg to the wing side. Hook the band again."
+  ],
+  [
+   "The wheels turn, but the hook does not.",
+   "Turn the hook's screw a bit more."
+  ],
+  [
+   "The wheels spin in place.",
+   "Wind it less. Try a floor that is less slick."
+  ],
+  [
+   "It stops too soon.",
+   "Check that no wheel rubs on the wood."
+  ],
+  [
+   "The band falls off when it stops.",
+   "That is okay! Hook it on again."
+  ]
+ ],
+ "buy": [
+  {
+   "name": "Metal stick",
+   "spec": "Steel rod, 3 x 100 mm, 304 stainless, sold ready cut",
+   "price": "$9.88 for 20 (49¢ each)"
+  },
+  {
+   "name": "White tube",
+   "spec": "PTFE tube for 3D printers, 3 mm inside, 4 mm outside, cut to 25 mm",
+   "price": "Tube you have, 125 mm per kit",
+   "way": "Buy, then cut"
+  },
+  {
+   "name": "Screw",
+   "spec": "M3 x 12 mm button head, takes a 2 mm hex driver",
+   "price": "$9.34 for 100 (9¢ each)"
+  },
+  {
+   "name": "Rubber band",
+   "spec": "Size 33, 3-1/2 x 1/8 in",
+   "price": "$4.99 for about 200 (3¢ each)"
+  },
+  {
+   "name": "Driver",
+   "spec": "Wooden peg doll, up to 5/8 in wide",
+   "price": "About 32¢ (similar doll)"
+  }
+ ],
+ "cost": "Bought parts come to about *$2.10* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver and markers.",
+ "grownups": {
+  "ready": [
+   "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Laser cut *laser/sheet-1* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "Print the PLA plate and the TPU plate. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Cut five 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
+   "Start every screw hole for the kids: drive a screw into each post end, the seat and the hook, then take it out.",
+   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
+   "Pack the parts in a bag, using the counts on page 2."
+  ],
+  "watch": [
+   "*Small parts.* Screws, caps, tubes and the driver are choking hazards. Keep the kit away from children under 3.",
+   "*The rubber band.* It can snap. Look for cracks before each class. Glasses are a good idea.",
+   "*Stick ends.* The wheels cover them. Until step 13, the ends are bare, so check them for burrs before you pack.",
+   "*Strong hands.* Tires, wheels and the first turns of a screw can be hard for small hands. Steps 2, 11 and 12 are the hardest.",
+   "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
+  ]
+ },
+ "instructor": {
+  "facts": [
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
+   "*Time:* plan 60 minutes. This is a guess until your first class",
+   "*Groups:* one kit for each child or pair",
+   "*Room:* 10 ft of smooth, clear floor"
+  ],
+  "idea": "Winding the wheels stretches the rubber band and stores energy in it. When the car is let go, the band pulls the hook, the hook turns the axle, and the tires push back on the floor. Stored energy becomes motion.",
+  "goals": [
+   "Explain where the car's energy comes from, and where it goes.",
+   "Predict how far the car will roll, then measure it.",
+   "Run a fair test: change one thing and keep the rest the same.",
+   "Use results from a table to choose the best setup.",
+   "Follow a picture guide, and use a screwdriver."
+  ],
+  "words": [
+   [
+    "Energy",
+    "What makes things move or change"
+   ],
+   [
+    "Potential energy",
+    "Energy that is stored, like in a stretched band"
+   ],
+   [
+    "Kinetic energy",
+    "Energy of moving things"
+   ],
+   [
+    "Force",
+    "A push or a pull"
+   ],
+   [
+    "Friction",
+    "A rubbing force that slows sliding. It also lets the tires grip"
+   ],
+   [
+    "Axle",
+    "The stick that a wheel turns on, or turns with"
+   ],
+   [
+    "Bushing",
+    "A slippery sleeve that lets an axle spin easily. Here, the white tubes"
+   ]
+  ],
+  "standards": [
+   "*3-PS2-1:* test how balanced and unbalanced forces change motion",
+   "*3-PS2-2:* measure motion and use the pattern to predict",
+   "*4-PS3-1:* link an object's speed to its energy",
+   "*4-PS3-4:* design, test and improve a device that changes energy from one form to another",
+   "*3-5-ETS1-3:* run fair tests to find what to improve"
+  ],
+  "lesson": [
+   [
+    "5 min",
+    "Hook",
+    "Let a stretched band go slack in your hands. Ask what made it move."
+   ],
+   [
+    "5 min",
+    "Sort",
+    "Kids match their parts to page 2."
+   ],
+   [
+    "25 min",
+    "Build",
+    "Kids follow the guide. Check each hook screw at step 14."
+   ],
+   [
+    "15 min",
+    "Test",
+    "Try 2, 3 and 4 turns. Mark each stop with tape, and measure."
+   ],
+   [
+    "10 min",
+    "Share",
+    "Compare tables. Pick one change to try next, and say why."
+   ]
+  ],
+  "ask": [
+   [
+    "Where is the energy before you let go?",
+    "In the stretched band"
+   ],
+   [
+    "What pushes the car forward?",
+    "The floor pushes on the tires, because the tires push back on it"
+   ],
+   [
+    "Why does it keep rolling after the band is slack?",
+    "It is already moving. Friction slows it down"
+   ],
+   [
+    "What do the white tubes do?",
+    "They are slippery, so the axle spins with less friction"
+   ],
+   [
+    "Why are the back wheels bigger?",
+    "Each turn of the axle moves the car farther"
+   ]
+  ],
+  "levels": [
+   "*Easier:* hand out the posts already screwed to one side, and the tires already on.",
+   "*Easier:* only compare 2 turns with 4 turns.",
+   "*Harder:* run each test three times, and find the middle result.",
+   "*Harder:* graph turns against distance. Predict 5 turns before trying it."
+  ],
+  "fair": "Change one thing at a time. Use the same start line, the same floor and the same number of turns. Run each setup three times, since no two rolls match.",
+  "labels": [
+   {
+    "text": "Wing on or off",
+    "at": [
+     1.2,
+     3.2,
+     3.3
+    ],
+    "move": [
+     150,
+     -10
+    ]
+   },
+   {
+    "text": "Tires on or off",
+    "at": [
+     2,
+     2.7,
+     3.0
+    ],
+    "move": [
+     160,
+     20
+    ]
+   },
+   {
+    "text": "Driver in or out",
+    "at": [
+     0,
+     0.1,
+     3.15
+    ],
+    "move": [
+     -210,
+     -60
+    ]
+   },
+   {
+    "text": "Turns of the band",
+    "at": [
+     0.0,
+     -1.6,
+     0.95
+    ],
+    "move": [
+     -260,
+     -60
+    ]
+   }
+  ],
+  "experiments": [
+   [
+    "Turns",
+    "Wind 2, 3, then 4 turns. Stop at 5",
+    "Distance",
+    "More turns store more energy, so it should go farther. Too many can spin the tires"
+   ],
+   [
+    "Tires",
+    "Pull off both tires",
+    "Distance, and marks where it slips",
+    "Bare plastic grips less and the wheel is smaller, so it should go less far"
+   ],
+   [
+    "Floor",
+    "Try tile, wood and carpet",
+    "Distance",
+    "Soft carpet takes more energy, so the car should stop sooner"
+   ],
+   [
+    "Weight",
+    "Take the driver out",
+    "Distance, and time over 3 ft",
+    "A lighter car should start faster. Less weight on the tires can also mean less grip"
+   ],
+   [
+    "Wing",
+    "Lift off the caps and the wing",
+    "Distance",
+    "Little change is likely. The car is too slow for air to matter much. That is a useful result!"
+   ]
+  ],
+  "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
+  "extra": [
+   [
+    "Other rubber bands",
+    "A thicker or shorter band, for example size 64 or 32. Try it yourself first",
+    "A stiffer band stores more energy, but it can spin the tires"
+   ],
+   [
+    "Other back wheels",
+    "A second pair, printed smaller or larger. A larger one needs a check that it clears the wing",
+    "Gearing: big wheels go farther for each turn, but start slower"
+   ],
+   [
+    "Smooth tires",
+    "A pair printed with no tread, or in PLA",
+    "How grip changes the start"
+   ],
+   [
+    "Plain axle",
+    "A 3 mm rod with no white tubes would wobble in the 4.3 mm holes. It needs new sides with smaller holes",
+    "What the bushings do"
+   ]
+  ],
+  "record": {
+   "note": "Copy this table to the board, one row for each car.",
+   "head": [
+    "Name",
+    "What I changed",
+    "Run 1",
+    "Run 2",
+    "Run 3",
+    "Middle"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "help": [
+   "*Step 2, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
+   "*Step 5, second side:* two tabs have to line up at once. A partner can hold the car.",
+   "*Step 11, tires:* stretching TPU takes strong fingers.",
+   "*Steps 12 and 13, wheels:* a snug wheel may need a push against the table."
+  ],
+  "before": [
+   "Build one kit yourself. Nobody has built or tested this design yet.",
+   "Have someone qualified check the design before children use it.",
+   "Screws, caps, tubes and the driver are small parts. They are choking hazards for children under 3.",
+   "Check each rubber band for cracks. Keep faces away from the band and fingers away from the wheels."
+  ],
+  "picture": {
+   "pad": 0.13
+  }
+ }
+}

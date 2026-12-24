@@ -1,0 +1,16 @@
+partdown 3
+part "Pivot pin" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 0.3 inch in 0.1..1 inch "Shaft length"
+  param head = 0.1 inch in 0.06..0.3 inch "Head thickness"
+  // why: a printed pin lets the same M3 x 12 screw hold everything that spins, with no long screws or lock nuts
+  sketch shaft_plan on yz { shaft = circle(d: 0.3 inch) }
+  shaft = extrude(shaft_plan, length + 0.01 inch)
+  sketch head_plan on yz(length) { head_disc = circle(d: 0.46 inch) }
+  head_disc = extrude(head_plan, head)
+  bore = hole(shaft.left, at: [0, 0], d: 2.6 mm, depth: 0.36 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

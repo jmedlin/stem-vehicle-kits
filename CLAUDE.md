@@ -16,6 +16,9 @@ Do not relax these without asking.
 - Printed parts can be rigid (PLA) or flexible (95A TPU).
 - Always show wooden parts in natural wood color. Bright colors go on printed and bought parts only.
 - Electronics must be safe and easy for kids.
+- Use the PTFE tube the owner already has (3 mm inside, 4 mm outside) as wheel bushings, with a jig
+  that makes it easy to cut to length.
+- Axle material was left to the designer: readily available and inexpensive.
 - One of the ten kits is a toy army tank.
 
 ### Kids' instructions
@@ -59,11 +62,17 @@ The repo stays **private**.
 
 These were made while designing, to meet the requirements above. They can change if there's a reason.
 
-- The one screw is an **M3 x 12 mm pan head**, threading straight into printed plastic. There are no
+- The one screw is an **M3 x 12 mm button head, 2 mm hex**, threading straight into printed plastic. There are no
   nuts. Don't substitute a longer screw: it would poke through the closed ends that cover the tips.
 - No screw tip may stick out of a part.
-- Axles are 3/16 in wood dowel. Wheels grip them with small ribs, and soft TPU caps lock decks and
-  roofs on.
+- Rolling axles are **3 x 100 mm stainless rod**, bought ready cut so staff have nothing to saw or
+  file. They turn with the wheels inside 25 mm lengths of PTFE tube, held in 4.3 mm holes. Every kit
+  uses that one tube length. Printed wheel hubs or caps cover the rod ends.
+- The M3 screw was ruled out as an axle: too little of it is left past the plywood, and its threads
+  would wear the tube.
+- The paddle boat, moon rover and cable car have no PTFE bushings, because none of them has an axle
+  that suits one.
+- Soft TPU caps lock decks and roofs on.
 - Rubber bands are #33. Electric kits (night bus, cable car) use a 2xAA box with a screwed lid and
   switch. No coin cells. The bus uses LEDs prewired for 3 V.
 - The dump truck uses needle-less syringes only.
@@ -82,8 +91,14 @@ change the model and export again.
   the artifact first: it comes with its own instructions for editing, checking and exporting.
 - Each kit is one assembly there, such as `dragster.asm` or `night_bus.asm`. `main.asm` places all
   ten side by side.
-- The model's files are written by Python generators, which are not in this repo yet. Until they
-  are, work from the artifact's own files.
+- `source/model/` is a copy of the model's text files, as of the last export. The artifact is the
+  live version: if the two differ, trust the artifact and refresh this copy.
+- `source/guide-generator/` makes a kit's whole folder from the model plus one data file per kit in
+  `kits/`. Read its `FORMAT.md` first: it has the commands, the data format and the wording rules.
+  It needs Node 22+, Chrome, and the 3D Builds command from the artifact, whose path goes in the
+  `CAD` environment variable. The artifact's instructions say how to set that command up.
+- `tools/ptfe-cutting-jig/` is the staff tool for cutting the PTFE tube. It uses an ordinary utility
+  knife blade, so it never goes to the kids.
 
 ## Before you call a kit done
 
@@ -98,7 +113,8 @@ change the model and export again.
 
 - **Nothing has been built.** Never describe a kit as safe, tested or proven. Strength, floating,
   tipping, friction, and every snap, grip and slot fit are untested.
-- First physical test to make: one printed wheel and one TPU cap, tried on real dowel and plywood.
+- First physical test to make: one printed wheel on a real rod, a rod turning in a
+  cut piece of tube, and one TPU cap on real plywood.
 - Most prices are rough estimates. The cable car is closest to the $10 limit, at about $6 to $7.
 - The cable car's motor holder is sized from typical dimensions. Measure the motor that is bought.
 - The tank's treads are meant to run around the wheels, but the model shows them fixed.

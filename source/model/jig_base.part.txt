@@ -1,0 +1,23 @@
+partdown 3
+part "Tube cutter base" {
+  material "PLA"
+  color "#e9e4d8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // The tube goes in at the left. The blade drops down the slot, so it stays inside
+  sketch plan on xy { block = rect(60 mm, 76 mm, center: [-5 mm, 0], corner: 4 mm) }
+  block = extrude(plan, 50 mm)
+  sketch room_plan on xy(50 mm) { room = rect(15.6 mm, 68 mm, center: [-0.8 mm, 0]) }
+  room = cut(room_plan, depth: 36 mm)
+  sketch slit_plan on xy(14 mm) { slit = rect(1 mm, 66 mm) }
+  slit = cut(slit_plan, depth: 12 mm)
+  // why: the gate closes this hole 25 mm from the blade, and a finger doesn't fit in it
+  sketch tube_plan on yz { channel = circle(d: 4.3 mm, center: [0, 9 mm]) }
+  channel = cut(tube_plan)
+  sketch gate_plan on yz(25 mm) { gate_hole = circle(d: 2.6 mm, center: [14 mm, 20 mm]) }
+  gate_hole = cut(gate_plan, depth: 10 mm)
+  // One M3 x 12 screw here keeps the slider from lifting out
+  sketch stop_plan on xz(38 mm) { stop_hole = circle(d: 2.6 mm, center: [-4.3 mm, 40 mm]) }
+  stop_hole = cut(stop_plan, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

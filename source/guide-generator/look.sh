@@ -1,0 +1,4 @@
+#!/bin/bash
+# look.sh OUTDIR: draws both PDFs' pages on contact sheets $PG/k1.png.. and $PG/i1.png
+cd "$(dirname "$0")"; rm -rf "${PG:=pg}"; mkdir "$PG"; /opt/homebrew/bin/pdftoppm -r 110 -png "$1/instructions.pdf" $PG/k; /opt/homebrew/bin/pdftoppm -r 110 -png "$1/instructor-guide.pdf" $PG/i
+n=0; for p in k i; do set -- $PG/$p-*.png; while [ $# -gt 0 ]; do n=$((n+1)); echo "<body style='margin:0;display:flex;gap:6px;background:#555'>" > $PG/s$n.html; for f in "${@:1:2}"; do echo "<img style='width:850px' src='$(basename $f)'>" >> $PG/s$n.html; done; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir=$PWD/$PG/chrome --window-size=1706,1100 --screenshot=$PWD/$PG/s$n.png file://$PWD/$PG/s$n.html >/dev/null 2>&1; shift; [ $# -gt 0 ] && shift; done; done; ls $PG/s*.png

@@ -1,0 +1,27 @@
+partdown 3
+part "Boiler" {
+  material "PLA"
+  color "#2f59b8"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // A round boiler with a flat foot, printed standing on its back end
+  sketch end on xz(-1.45 inch) { round_end = circle(d: 1.6 inch, center: [0, 2.45 inch]) }
+  barrel = extrude(end, 4.1 inch)
+  nose = fillet(edges(barrel.end, barrel.sides), 0.16 inch)
+  // Raised bands, like the straps on a real boiler
+  sketch band_plan on xz(-1.1 inch) { band = circle(d: 1.68 inch, center: [0, 2.45 inch]) }
+  band_back = extrude(band_plan, 0.14 inch)
+  sketch band_plan_2 on xz(0.9 inch) { band = circle(d: 1.68 inch, center: [0, 2.45 inch]) }
+  band_front = extrude(band_plan_2, 0.14 inch)
+  // The headlamp
+  sketch lamp_plan on xz(2.6 inch) { lamp = circle(d: 0.7 inch, center: [0, 2.45 inch]) }
+  lamp = extrude(lamp_plan, 0.2 inch)
+  lamp_edge = fillet(edges(lamp.end, lamp.sides), 0.08 inch)
+  foot = cut(below: xy(1.75 inch))
+  // Chimney and dome plug in here
+  sketch plug_plan on xy(3.4 inch) { plugs = circle(d: 0.41 inch, center: [0, -1.9 inch]) + circle(d: 0.41 inch, center: [0, -0.2 inch]) }
+  plugs = cut(plug_plan, depth: 0.55 inch)
+  sketch mount_plan on xy(2.2 inch) { mounts = circle(d: 2.6 mm, center: [0, -1.9 inch]) + circle(d: 2.6 mm, center: [0, 0.6 inch]) }
+  mounts = cut(mount_plan, depth: 0.5 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

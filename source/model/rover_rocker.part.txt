@@ -1,0 +1,24 @@
+partdown 3
+part "Rocker arm" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // The big arm. One end holds the back wheel, the other the bogie
+  sketch plan on yz(0 inch) {
+    body = stroke([[2.1 inch, -1.45 inch], [0, 0], [-1.95 inch, -0.75 inch]], width: 0.36 inch)
+    tab_1 = circle(d: 0.5 inch, center: [2.1 inch, -1.45 inch])
+    tab_2 = circle(d: 1.06 inch, center: [0.26 inch, 0])
+    tab_3 = circle(d: 0.5 inch, center: [-1.95 inch, -0.75 inch])
+    opening_1 = circle(d: 0.315 inch, center: [0, 0])
+    opening_2 = circle(d: 0.315 inch, center: [0.52 inch, 0])
+    opening_3 = circle(d: 0.134 inch, center: [2.1 inch, -1.45 inch])
+    opening_4 = circle(d: 0.134 inch, center: [-1.95 inch, -0.75 inch])
+    outline = (body + tab_1 + tab_2 + tab_3) - opening_1 - opening_2 - opening_3 - opening_4
+  }
+  panel = extrude(plan, ply)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame bogie = place(origin: [0, -1.95 inch, -0.75 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame wheel = place(origin: [0, 2.1 inch, -1.45 inch], z: [1, 0, 0], x: [0, 1, 0])
+}

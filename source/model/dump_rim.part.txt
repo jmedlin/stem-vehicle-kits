@@ -1,0 +1,25 @@
+partdown 3
+part "Dump truck rim" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Half the wheel, spun round the axle. One side is flat, so it prints without supports
+  // why: the hub is closed, so the wheel stops in the right place and no rod end is left bare
+  sketch half on xy {
+    section = polygon([[-0.225 inch, 0.065 inch], [0.2603 inch, 0.065 inch], [0.2603 inch, 0], [0.3026 inch, 0], [0.3026 inch, 0.2 inch], [-0.045 inch, 0.23 inch], [-0.045 inch, 0.492 inch], [0.225 inch, 0.492 inch], [0.225 inch, 0.56 inch], [0.185 inch, 0.6 inch], [-0.185 inch, 0.6 inch], [-0.225 inch, 0.56 inch]])
+  }
+  wheel = revolve(half, axis: x)
+  // Round windows save plastic and make the turning easy to see
+  sketch window_plan on yz {
+    windows = spin(circle(d: 0.2102 inch, center: [0.356 inch, 0]), count: 5)
+  }
+  windows = cut(window_plan)
+  // Three crush ribs, 2.9 mm across, grip the smooth 3 mm rod
+  sketch rib_plan on yz(-0.185 inch) { ribs = spin(circle(d: 0.04 inch, center: [0.0771 inch, 0]), count: 3) }
+  ribs = extrude(rib_plan, 0.4 inch)
+  // The rib inside the rubber sits in this groove, so it can't walk off
+  sketch groove_plan on xy { groove = rect(0.16 inch, 0.1 inch, center: [0, 0.6 inch]) }
+  groove = cut(groove_plan, axis: x)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

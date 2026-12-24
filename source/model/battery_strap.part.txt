@@ -1,0 +1,17 @@
+partdown 3
+part "Battery strap" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#f7b81c"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: arches over the battery box and snaps into two slots in the floor, with no glue or tape
+  sketch arch on xz(-0.2 inch) {
+    outside = rect(1.56 inch, 0.93 inch, center: [0, 0.465 inch], corner: 0.08 inch)
+    inside = rect(1.41 inch, 1.055 inch, center: [0, 0.3275 inch])
+    right_foot = polygon([[0.705 inch, 0.1 inch], [0.705 inch, -0.25 inch], [0.75 inch, -0.25 inch], [0.835 inch, -0.16 inch], [0.835 inch, -0.13 inch], [0.775 inch, -0.13 inch], [0.775 inch, 0.1 inch]])
+    left_foot = polygon([[-0.705 inch, 0.1 inch], [-0.775 inch, 0.1 inch], [-0.775 inch, -0.13 inch], [-0.835 inch, -0.13 inch], [-0.835 inch, -0.16 inch], [-0.75 inch, -0.25 inch], [-0.705 inch, -0.25 inch]])
+    outline = outside - inside + right_foot + left_foot
+  }
+  strap = extrude(arch, 0.4 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

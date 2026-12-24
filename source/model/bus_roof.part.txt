@@ -1,0 +1,17 @@
+partdown 3
+part "Bus roof" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // Pull two soft caps and it lifts off, so you can reach the batteries
+  sketch plan on xy(3.3 inch) {
+    body = rect(2.9 inch, 7 inch, center: [0, 0], corner: 0.3 inch)
+    opening_1 = rect(0.125 inch, 0.4 inch, center: [1.2625 inch, 0])
+    opening_2 = rect(0.125 inch, 0.4 inch, center: [-1.2625 inch, 0])
+    outline = body - opening_1 - opening_2
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

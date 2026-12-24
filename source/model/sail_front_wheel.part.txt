@@ -1,0 +1,21 @@
+partdown 3
+part "Sail car front roller" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Half the wheel, spun round the axle. One side is flat, so it prints without supports
+  sketch half on xy {
+    section = polygon([[-0.4921 inch, 0.065 inch], [0.4921 inch, 0.065 inch], [0.4921 inch, 0.2 inch], [-0.2921 inch, 0.23 inch], [-0.2921 inch, 0.82 inch], [0.4921 inch, 0.82 inch], [0.4921 inch, 0.96 inch], [0.4521 inch, 1 inch], [-0.4521 inch, 1 inch], [-0.4921 inch, 0.96 inch]])
+  }
+  wheel = revolve(half, axis: x)
+  // Round windows save plastic and make the turning easy to see
+  sketch window_plan on yz {
+    windows = spin(circle(d: 0.4464 inch, center: [0.52 inch, 0]), count: 5)
+  }
+  windows = cut(window_plan)
+  // Three crush ribs, 2.9 mm across, grip the smooth 3 mm rod
+  sketch rib_plan on yz(-0.4521 inch) { ribs = spin(circle(d: 0.04 inch, center: [0.0771 inch, 0]), count: 3) }
+  ribs = extrude(rib_plan, 0.4 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

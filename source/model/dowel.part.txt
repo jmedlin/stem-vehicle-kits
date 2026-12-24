@@ -1,0 +1,14 @@
+partdown 3
+part "Dowel" {
+  material "Birch" (density: 670 kg/m3)
+  color "#d2ab74"
+  made by saw
+  or bought
+  designation "3/16 in birch dowel"
+  param length = 3 inch in 0.5..12 inch "Length"
+  param d = 0.1875 inch in 0.1..0.3 inch "Diameter"
+  // A round wooden rod for the mast and yards
+  sketch end on yz(-length / 2) { rod = circle(d: d) }
+  rod = extrude(end, length)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

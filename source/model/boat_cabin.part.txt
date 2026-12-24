@@ -1,0 +1,26 @@
+partdown 3
+part "Boat cabin" {
+  material "PLA"
+  color "#16b0a2"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // The side view, made as wide as the cabin
+  sketch side on yz(-0.8 inch) { profile = polygon([[-1.25 inch, 2.775 inch], [0.4 inch, 2.775 inch], [0.4 inch, 4.1 inch], [-1 inch, 4.1 inch]], corner: 0.1 inch) }
+  body = extrude(side, 1.6 inch)
+  soft = fillet(edges(body.start + body.end, body.sides), 0.1 inch)
+  hollow = shell(open: body.side(profile.edge[0]), wall: 0.09 inch)
+  sketch port_plan on yz { ports = circle(d: 0.45 inch, center: [-0.75 inch, 3.5 inch]) + circle(d: 0.45 inch, center: [-0.05 inch, 3.5 inch]) }
+  ports = cut(port_plan)
+  sketch front_plan on xz(1.8 inch) { window = rect(1.1 inch, 0.5 inch, center: [0, 3.5 inch], corner: 0.1 inch) }
+  front_window = cut(front_plan, depth: 0.7 inch)
+  // The chimney plugs in here
+  sketch plug_plan on xy(4.3 inch) { plug = circle(d: 0.41 inch, center: [0, -0.1 inch]) }
+  plug = cut(plug_plan, depth: 0.4 inch)
+  // Ears for two screws
+  sketch ear_plan on xy(2.775 inch) { ears = slot(from: [-0.6 inch, -1.35 inch], to: [0.6 inch, -1.35 inch], width: 0.32 inch) }
+  ears = extrude(ear_plan, 0.38 inch)
+  mounts = hole(ears.start, at: [[0.6 inch, -1.35 inch, 2.775 inch], [-0.6 inch, -1.35 inch, 2.775 inch]], d: 2.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the printer bed, so it prints with little or no support
+  frame print_bed = place(origin: [0, 10.16 mm, 87.3 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

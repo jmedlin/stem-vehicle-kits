@@ -1,0 +1,35 @@
+partdown 3
+assembly "PTFE tube cutter" {
+  use base = part("jig_base.part")
+  use slider = part("jig_slider.part")
+  use clamp = part("jig_clamp.part")
+  use gate = part("jig_gate.part")
+  use blade = part("utility_blade.part")
+  use tube = part("ptfe_stock.part")
+  use screw_1 = part("m3_screw.part")
+  use screw_2 = part("m3_screw.part")
+  use screw_3 = part("m3_screw.part")
+  use screw_4 = part("m3_screw.part")
+
+  // A staff tool, not part of any kit
+  frame kit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame gate_spot = place(origin: [25 mm, 14 mm, 20 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_1_spot = place(origin: [29 mm, 14 mm, 20 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_2_spot = place(origin: [-4.3 mm, -38 mm, 40 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint base_fix = fixed(kit, base.seat, same_way: true)
+  // Drawn lifted. Press down to cut
+  joint press = prismatic(kit, slider.seat, same_way: true, limit: 0..10 mm, at: 10 mm)
+  joint clamp_fix = fixed(slider.seat, clamp.seat, same_way: true)
+  joint blade_fix = fixed(slider.seat, blade.seat, same_way: true)
+  joint tube_fix = fixed(kit, tube.seat, same_way: true)
+  joint gate_turn = revolute(gate_spot, gate.hub, same_way: true, limit: 0..90 deg)
+  joint screw_1_fix = fixed(screw_1_spot, screw_1.seat, same_way: true)
+  joint screw_2_fix = fixed(screw_2_spot, screw_2.seat, same_way: true)
+  joint screw_3_fix = fixed(slider.seat, screw_3.seat, same_way: true, offset_a: place(origin: [4.3 mm, -20 mm, 29 mm], z: [1, 0, 0], x: [0, 1, 0]))
+  joint screw_4_fix = fixed(slider.seat, screw_4.seat, same_way: true, offset_a: place(origin: [4.3 mm, 20 mm, 29 mm], z: [1, 0, 0], x: [0, 1, 0]))
+  fit thread_1 = threaded(screw_1, base)
+  fit thread_2 = threaded(screw_2, base)
+  fit thread_3 = threaded(screw_3, slider)
+  fit thread_4 = threaded(screw_4, slider)
+}

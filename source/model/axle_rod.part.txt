@@ -1,0 +1,12 @@
+partdown 3
+part "Axle rod" {
+  material "304 stainless"
+  color "#aeb4ba"
+  bought
+  designation "3 x 100 mm stainless steel rod"
+  // why: one ready-cut length for every axle, so nobody saws or files steel
+  sketch end on yz(-50 mm) { rod = circle(d: 3 mm) }
+  rod = extrude(end, 100 mm)
+  tip = chamfer(edges(rod.start + rod.end, rod.sides), 0.25 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

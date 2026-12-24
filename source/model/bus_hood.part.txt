@@ -1,0 +1,33 @@
+partdown 3
+part "Bus hood" {
+  material "PLA"
+  color "#f7b81c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // The side view, made as wide as the body
+  sketch side on yz(-1.05 inch) { profile = polygon([[-3.28 inch, 0.62 inch], [-4.3 inch, 0.62 inch], [-4.36 inch, 1.3 inch], [-4.1 inch, 1.75 inch], [-3.28 inch, 1.92 inch]], corner: 0.12 inch) }
+  body = extrude(side, 2.1 inch)
+  // Soft edges for small hands
+  soft = fillet(edges(body.start + body.end, body.sides), 0.08 inch)
+  // Hollow, to leave room for the lamps and their wires
+  sketch hollow_plan on xz(4.08 inch) { hollow = rect(1.8 inch, 0.85 inch, center: [0, 1.17 inch], corner: 0.1 inch)
+    ears = circle(d: 0.36 inch, center: [0.75 inch, 1 inch]) + circle(d: 0.36 inch, center: [-0.75 inch, 1 inch])
+    outline = hollow - ears }
+  hollow = cut(hollow_plan, depth: 0.8 inch)
+  // Flat round bezels with holes for the headlamps
+  sketch bezel_plan on xz(4.1 inch) { bezels = circle(d: 0.5 inch, center: [0.68 inch, 1.32 inch]) + circle(d: 0.5 inch, center: [-0.68 inch, 1.32 inch]) }
+  bezels = extrude(bezel_plan, 0.3 inch)
+  sketch lamp_plan on xz(4.6 inch) { lamps = circle(d: 0.205 inch, center: [0.68 inch, 1.32 inch]) + circle(d: 0.205 inch, center: [-0.68 inch, 1.32 inch]) }
+  lamps = cut(lamp_plan, depth: 0.6 inch)
+  // The lamp's rim seats in this pocket, and a soft ring outside holds it
+  sketch pocket_plan on xz(4.28 inch) { pockets = circle(d: 0.26 inch, center: [0.68 inch, 1.32 inch]) + circle(d: 0.26 inch, center: [-0.68 inch, 1.32 inch]) }
+  pockets = cut(pocket_plan, depth: 0.4 inch)
+  // A smiling grille
+  sketch smile_plan on xz(4.6 inch) { smile = stroke([-0.42 inch, 1 inch], arc([0.42 inch, 1 inch], through: [0, 0.8 inch]), width: 0.09 inch) }
+  smile = cut(smile_plan, depth: 0.33 inch)
+  sketch mount_plan on xz(3.7 inch) { mounts = circle(d: 2.6 mm, center: [0.75 inch, 1 inch]) + circle(d: 2.6 mm, center: [-0.75 inch, 1 inch]) }
+  mounts = cut(mount_plan, depth: 0.5 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This face goes on the printer bed, so it prints with little or no support
+  frame print_bed = place(origin: [0, -83.31 mm, 31.9 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

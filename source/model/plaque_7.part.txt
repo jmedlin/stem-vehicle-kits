@@ -1,0 +1,14 @@
+partdown 3
+part "7 Toy tank" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser then engrave
+  or made by cnc_router
+  // A name tile for the display table, not part of the kit
+  sketch plan on xy { tile = rect(6 inch, 0.8 inch, corner: 0.12 inch) }
+  tile = extrude(plan, 0.125 inch)
+  sketch words on tile.top { words = text("7  TOY TANK", height: 0.3 inch, font: bold, at: [0, -0.15 inch], align: center) }
+  letters = cut(words, depth: 0.03 inch)
+  color letters.floor "#7a5232"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

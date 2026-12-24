@@ -1,0 +1,15 @@
+partdown 3
+part "Stop sign" {
+  material "PLA"
+  color "#d8362a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Swings out from the side on one screw
+  sketch arm_plan on yz(0.01 inch) { bar = slot(from: [0, 0], to: [-0.8 inch, 0], width: 0.24 inch)
+    plate = move(ngon(8, across: 0.75 inch), by: [-0.85 inch, 0])
+    eye = circle(d: 0.5 inch)
+    bore = circle(d: 0.315 inch)
+    outline = bar + plate + eye - bore }
+  sign = extrude(arm_plan, 0.1 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

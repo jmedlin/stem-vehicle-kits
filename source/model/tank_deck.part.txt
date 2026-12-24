@@ -1,0 +1,20 @@
+partdown 3
+part "Tank deck" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // The turret turns on one screw in the middle
+  sketch plan on xy(1.9 inch) {
+    body = rect(4 inch, 4.45 inch, center: [0, 0.275 inch], corner: 0.4 inch)
+    opening_1 = rect(0.125 inch, 0.4 inch, center: [1.0125 inch, -1.1 inch])
+    opening_2 = rect(0.125 inch, 0.4 inch, center: [1.0125 inch, 1.5 inch])
+    opening_3 = rect(0.125 inch, 0.4 inch, center: [-1.0125 inch, -1.1 inch])
+    opening_4 = rect(0.125 inch, 0.4 inch, center: [-1.0125 inch, 1.5 inch])
+    opening_5 = circle(d: 0.134 inch, center: [0, 0.3 inch])
+    outline = body - opening_1 - opening_2 - opening_3 - opening_4 - opening_5
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

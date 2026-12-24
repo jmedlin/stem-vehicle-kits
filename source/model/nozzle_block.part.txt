@@ -1,0 +1,20 @@
+partdown 3
+part "Syringe pivot" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Clamps the front of the syringe. Two round pins turn in the rails
+  sketch side on yz(-0.35 inch) { block = rect(0.6 inch, 0.66 inch, center: [0.22 inch, 0], corner: 0.08 inch) }
+  block = extrude(side, 0.7 inch)
+  sketch pin_plan on yz(-0.72 inch) { pin = circle(d: 0.16 inch) }
+  pins = extrude(pin_plan, 1.44 inch)
+  sketch shoulder_plan on yz(-0.57 inch) { shoulder = circle(d: 0.3 inch) }
+  shoulders = extrude(shoulder_plan, 1.14 inch)
+  sketch bore_plan on xy { half = polygon([[0, -0.3 inch], [0.2 inch, -0.3 inch], [0.2 inch, 0.2 inch], [0.27 inch, 0.2 inch], [0.27 inch, 0.8 inch], [0, 0.8 inch]]) }
+  bore = cut(bore_plan, axis: y)
+  // why: this slit lets the pocket spring open and pinch the syringe, with no glue
+  sketch slit_plan on xy(-0.1 inch) { slit = rect(0.07 inch, 0.8 inch, center: [0, 0.45 inch]) }
+  slit = cut(slit_plan, depth: 0.5 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

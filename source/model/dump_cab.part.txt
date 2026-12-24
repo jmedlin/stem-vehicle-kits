@@ -1,0 +1,25 @@
+partdown 3
+part "Dump truck cab" {
+  material "PLA"
+  color "#f07f1e"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // The side view, made as wide as the truck
+  sketch side on yz(-1.05 inch) { profile = polygon([[-3.27 inch, 1.775 inch], [-1.48 inch, 1.775 inch], [-1.48 inch, 3.6 inch], [-2.7 inch, 3.6 inch], [-3.1 inch, 2.6 inch], [-3.27 inch, 2.5 inch]], corner: 0.1 inch) }
+  body = extrude(side, 2.1 inch)
+  soft = fillet(edges(body.start + body.end, body.sides), 0.12 inch)
+  hollow = shell(open: body.side(profile.edge[0]), wall: 0.09 inch)
+  // Side windows, windshield and back window
+  sketch side_window_plan on yz { window = polygon([[-2.8 inch, 2.6 inch], [-1.8 inch, 2.6 inch], [-1.8 inch, 3.3 inch], [-2.55 inch, 3.3 inch]], corner: 0.08 inch) }
+  side_window = cut(side_window_plan)
+  sketch front_window_plan on xz(3.5 inch) { window = rect(1.6 inch, 0.75 inch, center: [0, 3.05 inch], corner: 0.1 inch) }
+  front_window = cut(front_window_plan, depth: 1 inch)
+  // A friendly grille
+  sketch grille_plan on xz(3.5 inch) { bars = repeat(rect(1.1 inch, 0.07 inch, corner: 0.03 inch), at: [[0, 2 inch], [0, 2.16 inch], [0, 2.32 inch]]) }
+  grille = cut(grille_plan, depth: 0.5 inch)
+  // Posts inside take two screws from below
+  sketch post_plan on xy(1.775 inch) { posts = circle(d: 0.3 inch, center: [0.93 inch, -2.4 inch]) + circle(d: 0.3 inch, center: [-0.93 inch, -2.4 inch]) }
+  posts = extrude(post_plan, 0.5 inch)
+  mounts = hole(posts.start, at: [[0.93 inch, -2.4 inch, 1.775 inch], [-0.93 inch, -2.4 inch, 1.775 inch]], d: 2.6 mm, depth: 0.4 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

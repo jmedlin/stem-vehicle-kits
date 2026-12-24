@@ -1,0 +1,20 @@
+partdown 3
+part "Bus front wall" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // Windshield, and a hole for the headlamp wires
+  sketch plan on xz(3.15 inch) {
+    body = rect(2.4 inch, 2.7 inch, center: [0, 1.95 inch])
+    tab_1 = rect(2.65 inch, 0.4 inch, center: [0, 1.65 inch])
+    opening_1 = rect(1.9 inch, 0.9 inch, center: [0, 2.55 inch], corner: 0.14 inch)
+    opening_2 = circle(d: 0.134 inch, center: [0.75 inch, 1 inch])
+    opening_3 = circle(d: 0.134 inch, center: [-0.75 inch, 1 inch])
+    opening_4 = circle(d: 0.5 inch, center: [0, 1 inch])
+    outline = (body + tab_1) - opening_1 - opening_2 - opening_3 - opening_4
+  }
+  panel = extrude(plan, ply)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
