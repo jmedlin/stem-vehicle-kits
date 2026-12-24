@@ -74,7 +74,9 @@ These were made while designing, to meet the requirements above. They can change
   that suits one.
 - Soft TPU caps lock decks and roofs on.
 - Rubber bands are #33. Electric kits (night bus, cable car) use a 2xAA box with a screwed lid and
-  switch. No coin cells. The bus uses LEDs prewired for 3 V.
+  switch, plus the same 5-hole lever wire clips (WAGO 222-415 type, listed for 28 to 12 AWG). The box
+  slides out so kids can change the batteries without taking the kit apart. No coin cells. The bus
+  uses LEDs prewired for 3 V.
 - The dump truck uses needle-less syringes only.
 - PLA and TPU go on separate 3MF plates, since they need different filament and settings.
 - Laser layouts leave a 1/4 in margin at the sheet edge.
@@ -113,13 +115,22 @@ change the model and export again.
 
 - **Nothing has been built.** Never describe a kit as safe, tested or proven. Strength, floating,
   tipping, friction, and every snap, grip and slot fit are untested.
-- First physical test to make: one printed wheel on a real rod, a rod turning in a
-  cut piece of tube, and one TPU cap on real plywood.
-- Most prices are rough estimates. The cable car is closest to the $10 limit, at about $6 to $7.
-- The cable car's motor holder is sized from typical dimensions. Measure the motor that is bought.
-- The tank's treads are meant to run around the wheels, but the model shows them fixed.
-- The dump truck's syringe tubing isn't modeled.
+- First physical test to make: one printed wheel on a real rod, a rod turning in a cut piece of tube,
+  and one TPU cap on real plywood.
+- These need a real part to settle:
+  - Sail car: whether 65 lb card is stiff enough.
+  - Night bus and cable car: whether the clips hold 26 and 28 AWG wire, and the real battery box size
+    (drawn as 67.9 x 32.8 x 18.25 mm).
+  - Dump truck: the syringe's closed length (drawn for 2.71 in), its tip, and the hose's grip.
+  - Tank: tread stretch. It is drawn about 0.75% short.
+  - Paddle boat: how well the frames hold a noodle (drawn for 2.25 to 2.6 in across).
+  - Cable car: the motor's shaft (drawn as 5.4 mm, 3.7 mm across the flats) and its peg.
+- Costs come from web search results on December 24, 2026, before shipping. The cable car ($8.90) and
+  night bus ($8.30) are closest to the $10 limit.
+- The laser files have no kerf allowance.
+- The instructor guides list swaps that need parts the kits don't have. The owner hasn't chosen any,
+  so don't add them to the design unasked.
+- The model shows the tank's treads fixed, though the real ones are meant to run around the wheels.
 - Someone qualified should check the kits before children use them. They contain small parts, so
   they are not for children under 3.
-- Each kit's files are added to the repo as they are finished. A missing folder means that kit's
-  files aren't done.
+- All ten kits' files are in the repo. Commit straight to `main`: the owner asked for that.

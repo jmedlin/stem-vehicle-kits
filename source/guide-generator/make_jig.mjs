@@ -1,6 +1,7 @@
+import{fileURLToPath}from'node:url';
 // node make_jig.mjs OUTDIR [project]: the staff tube cutter's files and how-to sheet
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import{execFileSync}from'node:child_process';import{load,draw,box}from'./render.mjs';import*as X from'./exports.mjs';
-const OUT=path.resolve(process.argv[2]),src=process.argv[3]||new URL('../model',import.meta.url).pathname,work=fs.mkdtempSync(path.join(os.tmpdir(),'jig-')),log=work+'/log.txt',problems=[];fs.mkdirSync(OUT,{recursive:true});for(const d of['stl','print'])fs.rmSync(`${OUT}/${d}`,{recursive:true,force:true});
+const OUT=path.resolve(process.argv[2]),src=process.argv[3]||fileURLToPath(new URL('../model',import.meta.url)),work=fs.mkdtempSync(path.join(os.tmpdir(),'jig-')),log=work+'/log.txt',problems=[];fs.mkdirSync(OUT,{recursive:true});for(const d of['stl','print'])fs.rmSync(`${OUT}/${d}`,{recursive:true,force:true});
 const P=X.kitProject(src,'ptfe_jig',work),M=load(X.built(P,work,log)),st=X.step(P,OUT+'/assembly.step',M,work,log,problems);
 const rows=['base','slider','clamp','gate'].map(b=>({body:b,count:1,slug:b,title:X.how(P,M[b].file).title,material:'PLA'})),F=X.prints(P,rows,'ptfe-cutting-jig',{stl:OUT+'/stl',print:OUT+'/print'},work,log,problems);
 const pic=(list,view,h=560)=>`<img src="data:image/png;base64,${draw(list.map(([b,off])=>({mesh:M[b],off})),view,900,h,{pad:.05}).png.toString('base64')}">`,Z=[0,0,0],up=[0,0,-.39];

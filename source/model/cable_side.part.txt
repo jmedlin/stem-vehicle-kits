@@ -14,8 +14,8 @@ part "Cable car side" {
     opening_4 = rect(0.45 inch, 0.125 inch, center: [0.575 inch, 2.1625 inch])
     opening_5 = rect(0.45 inch, 0.125 inch, center: [-0.575 inch, 3.6625 inch])
     opening_6 = rect(0.45 inch, 0.125 inch, center: [0.575 inch, 3.6625 inch])
-    opening_7 = circle(d: 0.134 inch, center: [-1.6 inch, 2.35 inch])
-    opening_8 = circle(d: 0.134 inch, center: [1.6 inch, 2.35 inch])
+    opening_7 = circle(d: 0.134 inch, center: [-1.6 inch, 2.165 inch])
+    opening_8 = circle(d: 0.134 inch, center: [1.6 inch, 2.165 inch])
     outline = body - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8
   }
   panel = extrude(plan, ply)

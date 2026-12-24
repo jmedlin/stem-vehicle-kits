@@ -26,5 +26,5 @@ part "Driving wheel" {
   }
   crank = extrude(crank_plan, 0.5276 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin = place(origin: [0.2938 inch, 0.42 inch, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [0.2838 inch, 0.42 inch, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

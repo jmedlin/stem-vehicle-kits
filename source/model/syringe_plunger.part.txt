@@ -6,7 +6,7 @@ part "Syringe plunger" {
   designation "comes with the syringe"
   // The rod with its rubber seal and thumb plate
   sketch half on xy {
-    rod = polygon([[0, 0.3 inch], [0.236 inch, 0.3 inch], [0.236 inch, 0.5 inch], [0.1 inch, 0.5 inch], [0.1 inch, 2.46 inch], [0.28 inch, 2.46 inch], [0.28 inch, 2.53 inch], [0, 2.53 inch]])
+    rod = polygon([[0, 0.3 inch], [0.236 inch, 0.3 inch], [0.236 inch, 0.5 inch], [0.1 inch, 0.5 inch], [0.1 inch, 2.84 inch], [0.28 inch, 2.84 inch], [0.28 inch, 2.91 inch], [0, 2.91 inch]])
   }
   rod = revolve(half, axis: y)
   frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])

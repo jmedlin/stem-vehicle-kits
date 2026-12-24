@@ -7,8 +7,8 @@ part "Paddle blade" {
   param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Two of these slide together to make the paddle wheel
   sketch plan on xy(-0.0625 inch) {
-    body = rect(1.05 inch, 2 inch, center: [0, 0], corner: 0.1 inch)
-    opening_1 = rect(0.6 inch, 0.125 inch, center: [0.3 inch, 0])
+    body = rect(1.4 inch, 2.3 inch, center: [0, 0], corner: 0.1 inch)
+    opening_1 = rect(0.8 inch, 0.125 inch, center: [0.4 inch, 0])
     outline = body - opening_1
   }
   panel = extrude(plan, ply)

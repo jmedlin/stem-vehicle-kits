@@ -1,0 +1,1771 @@
+{
+ "assembly": "paddle_boat",
+ "title": "Paddle Boat",
+ "tagline": "Wind the paddle. Watch it swim!",
+ "color": "#0c8a80",
+ "pale": "#e4f5f3",
+ "hero": {
+  "view": {
+   "toward": [
+    1,
+    -0.8,
+    0.6
+   ]
+  },
+  "extras": []
+ },
+ "parts": [
+  {
+   "name": "Deck",
+   "count": 1,
+   "bodies": [
+    "deck"
+   ],
+   "view": "top"
+  },
+  {
+   "name": "Frame",
+   "count": 2,
+   "bodies": [
+    "frame_front"
+   ],
+   "view": {
+    "toward": [
+     0.15,
+     -1,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "Arm",
+   "count": 2,
+   "bodies": [
+    "arm_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.15,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "Blade",
+   "count": 2,
+   "bodies": [
+    "paddle_1"
+   ],
+   "view": {
+    "toward": [
+     0.25,
+     -0.2,
+     1
+    ]
+   },
+   "size": 0.85
+  },
+  {
+   "name": "Cabin",
+   "count": 1,
+   "bodies": [
+    "cabin"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "Chimney",
+   "count": 1,
+   "bodies": [
+    "chimney"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  },
+  {
+   "name": "Cup",
+   "count": 1,
+   "bodies": [
+    "captain_cup"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.6
+    ]
+   },
+   "size": 0.75
+  },
+  {
+   "name": "Cap",
+   "count": 8,
+   "bodies": [
+    "cap_1"
+   ],
+   "size": 0.7
+  },
+  {
+   "name": "Screw",
+   "count": 3,
+   "bodies": [
+    "screw_1"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.5
+    ]
+   },
+   "size": 0.6
+  },
+  {
+   "name": "Foam float",
+   "count": 2,
+   "bodies": [
+    "float_right"
+   ]
+  },
+  {
+   "name": "Rubber band",
+   "count": 1,
+   "bodies": [
+    {
+     "points": [
+      [
+       -1.6,
+       0,
+       0
+      ],
+      [
+       -1.5,
+       0.45,
+       0
+      ],
+      [
+       0,
+       0.7,
+       0
+      ],
+      [
+       1.5,
+       0.5,
+       0
+      ],
+      [
+       1.7,
+       0,
+       0
+      ],
+      [
+       1.4,
+       -0.5,
+       0
+      ],
+      [
+       0,
+       -0.6,
+       0
+      ],
+      [
+       -1.5,
+       -0.5,
+       0
+      ]
+     ],
+     "d": 0.12,
+     "color": "#c98f4a",
+     "closed": true,
+     "fade": 0
+    }
+   ],
+   "view": {
+    "toward": [
+     0,
+     -0.5,
+     1
+    ]
+   },
+   "size": 0.9
+  },
+  {
+   "name": "Captain",
+   "count": 1,
+   "bodies": [
+    "captain"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  }
+ ],
+ "unshown": [
+  "band"
+ ],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "icon": "screwdriver"
+  },
+  {
+   "name": "Markers",
+   "icon": "marker"
+  }
+ ],
+ "steps": [
+  {
+   "need": [
+    [
+     "Cabin",
+     1
+    ],
+    [
+     "Deck",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "cabin"
+    },
+    {
+     "body": "deck",
+     "from": [
+      0,
+      0,
+      -0.8
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_2",
+     "from": [
+      0,
+      0,
+      -2.3
+     ],
+     "start": 0.2,
+     "end": 0.56
+    },
+    {
+     "body": "screw_3",
+     "from": [
+      0,
+      0,
+      -2.3
+     ],
+     "start": 0.2,
+     "end": 0.56
+    }
+   ],
+   "turns": [],
+   "say": [
+    "Set the cabin *upside down*. Lay the deck on it.",
+    "Match two small holes to the ledge on the cabin.",
+    "Put in two screws. Turn them until they are snug."
+   ],
+   "check": "The ledge is on the side near the pointy front.",
+   "labels": [
+    {
+     "text": "Pointy front",
+     "at": [
+      0,
+      -3.45,
+      1.88
+     ],
+     "move": [
+      -30,
+      120
+     ]
+    }
+   ],
+   "pad": 0.1
+  },
+  {
+   "need": [
+    [
+     "Cup",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "captain_cup",
+     "from": [
+      0,
+      0,
+      1.5
+     ],
+     "start": 0.1,
+     "end": 0.62
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      0,
+      0,
+      -1.6
+     ],
+     "start": 0.35,
+     "end": 0.85
+    }
+   ],
+   "say": [
+    "Find the hole at the pointy front.",
+    "Hold the cup under it, open side down.",
+    "Put in one screw until it is snug."
+   ],
+   "check": "The cup and the cabin are on the same side.",
+   "pad": 0.08
+  },
+  {
+   "need": [
+    [
+     "Arm",
+     2
+    ],
+    [
+     "Cap",
+     4
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.75,
+     0.42
+    ]
+   },
+   "add": [
+    {
+     "body": "arm_right",
+     "from": [
+      0,
+      0,
+      -1.5
+     ],
+     "at": [
+      0.91,
+      1.2,
+      2.35
+     ],
+     "start": 0.2,
+     "end": 0.72
+    },
+    {
+     "body": "arm_left",
+     "from": [
+      0,
+      0,
+      -1.5
+     ],
+     "arrow": false
+    },
+    {
+     "body": "cap_1",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    },
+    {
+     "body": "cap_2",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    },
+    {
+     "body": "cap_5",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    },
+    {
+     "body": "cap_6",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    }
+   ],
+   "say": [
+    "Turn it over. The arms go under the *back*.",
+    "Push the tabs up through the slots.",
+    "Push a cap onto each tab."
+   ],
+   "check": "Both arms hang down and point back.",
+   "labels": [
+    {
+     "text": "Back",
+     "at": [
+      1.5,
+      1.9,
+      2.7
+     ],
+     "move": [
+      150,
+      -40
+     ]
+    }
+   ],
+   "pad": 0.08
+  },
+  {
+   "need": [
+    [
+     "Frame",
+     2
+    ],
+    [
+     "Cap",
+     4
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.85,
+     -1,
+     0.42
+    ]
+   },
+   "add": [
+    {
+     "body": "frame_front",
+     "from": [
+      0,
+      0,
+      -1.6
+     ],
+     "at": [
+      1.15,
+      -2.06,
+      2.4
+     ],
+     "start": 0.15,
+     "end": 0.7
+    },
+    {
+     "body": "frame_back",
+     "from": [
+      0,
+      0,
+      -1.6
+     ],
+     "at": [
+      1.15,
+      0.04,
+      2.4
+     ],
+     "start": 0.15,
+     "end": 0.7
+    },
+    {
+     "body": "cap_3",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    },
+    {
+     "body": "cap_4",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    },
+    {
+     "body": "cap_7",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    },
+    {
+     "body": "cap_8",
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "start": 0.3
+    }
+   ],
+   "say": [
+    "Hold a frame under the deck, legs down.",
+    "Push its tabs up through the two slots.",
+    "Push a cap onto each tab. Do both frames."
+   ],
+   "check": "Nothing drops when you lift the deck.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Blade",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     0.9,
+     0.9
+    ]
+   },
+   "add": [
+    {
+     "body": "paddle_1"
+    },
+    {
+     "body": "paddle_2",
+     "from": [
+      1.25,
+      0,
+      0
+     ],
+     "start": 0.3,
+     "end": 0.95
+    }
+   ],
+   "with": [],
+   "say": [
+    "Point the two slits at each other.",
+    "Slide the blades together, all the way."
+   ],
+   "check": "From the end, it looks like a *plus sign*.",
+   "pad": 0.12
+  },
+  {
+   "need": [
+    [
+     "Rubber band",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0,
+     -0.35,
+     1
+    ]
+   },
+   "with": [],
+   "extras": [
+    {
+     "points": [
+      [
+       -1.85,
+       0.0,
+       0
+      ],
+      [
+       -1.9836920283317343,
+       0.36880117824992437,
+       0
+      ],
+      [
+       -2.35828876749071,
+       0.6645567600978253,
+       0
+      ],
+      [
+       -2.8995967391589756,
+       0.8286887253545501,
+       0
+      ],
+      [
+       -3.5004032608410247,
+       0.8286887253545501,
+       0
+      ],
+      [
+       -4.04171123250929,
+       0.6645567600978254,
+       0
+      ],
+      [
+       -4.416307971668266,
+       0.3688011782499245,
+       0
+      ],
+      [
+       -4.550000000000001,
+       1.0409497792752501e-16,
+       0
+      ],
+      [
+       -4.416307971668266,
+       -0.3688011782499243,
+       0
+      ],
+      [
+       -4.04171123250929,
+       -0.6645567600978253,
+       0
+      ],
+      [
+       -3.5004032608410247,
+       -0.8286887253545501,
+       0
+      ],
+      [
+       -2.899596739158977,
+       -0.8286887253545503,
+       0
+      ],
+      [
+       -2.35828876749071,
+       -0.6645567600978254,
+       0
+      ],
+      [
+       -1.9836920283317339,
+       -0.36880117824992387,
+       0
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c98f4a",
+     "closed": true,
+     "fade": 0
+    },
+    {
+     "points": [
+      [
+       0.95,
+       0.0,
+       0.0
+      ],
+      [
+       0.9035036904803958,
+       0.3526711513754839,
+       0.03708203932499369
+      ],
+      [
+       0.7685661446562,
+       0.5706339097770922,
+       0.07053423027509677
+      ],
+      [
+       0.5583959896778494,
+       0.5706339097770923,
+       0.0970820393249937
+      ],
+      [
+       0.29356614465620007,
+       0.352671151375484,
+       0.11412678195541842
+      ],
+      [
+       5.817072295949927e-17,
+       7.34788079488412e-17,
+       0.12
+      ],
+      [
+       -0.29356614465619996,
+       -0.3526711513754838,
+       0.11412678195541844
+      ],
+      [
+       -0.5583959896778493,
+       -0.5706339097770922,
+       0.0970820393249937
+      ],
+      [
+       -0.7685661446562,
+       -0.5706339097770923,
+       0.07053423027509678
+      ],
+      [
+       -0.9035036904803958,
+       -0.35267115137548405,
+       0.0370820393249937
+      ],
+      [
+       -0.95,
+       -1.469576158976824e-16,
+       1.4695761589768237e-17
+      ],
+      [
+       -0.903503690480396,
+       0.3526711513754834,
+       -0.037082039324993626
+      ],
+      [
+       -0.7685661446562,
+       0.5706339097770922,
+       -0.07053423027509675
+      ],
+      [
+       -0.5583959896778495,
+       0.5706339097770923,
+       -0.09708203932499368
+      ],
+      [
+       -0.2935661446562002,
+       0.35267115137548405,
+       -0.11412678195541842
+      ],
+      [
+       -1.745121688784978e-16,
+       2.2043642384652358e-16,
+       -0.12
+      ],
+      [
+       0.29356614465619985,
+       -0.3526711513754837,
+       -0.11412678195541844
+      ],
+      [
+       0.5583959896778492,
+       -0.570633909777092,
+       -0.09708203932499371
+      ],
+      [
+       0.7685661446562,
+       -0.5706339097770923,
+       -0.0705342302750968
+      ],
+      [
+       0.9035036904803958,
+       -0.3526711513754841,
+       -0.03708203932499372
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c98f4a",
+     "closed": true,
+     "fade": 0
+    },
+    {
+     "points": [
+      [
+       3.7199999999999998,
+       0.0,
+       0.12
+      ],
+      [
+       3.6832172589583,
+       0.21794167120583366,
+       0.11769423364838764
+      ],
+      [
+       3.536176687461624,
+       0.41596853465991096,
+       0.1108655439013544
+      ],
+      [
+       3.296792823672046,
+       0.5594617395971414,
+       0.09977635347630542
+      ],
+      [
+       3.0,
+       0.6207106781186548,
+       0.08485281374238571
+      ],
+      [
+       2.6926489641828146,
+       0.5849515185523494,
+       0.06666842796235227
+      ],
+      [
+       2.425554969301867,
+       0.45423687789642003,
+       0.04592201188381078
+      ],
+      [
+       2.244193991956585,
+       0.24800891555258597,
+       0.0234108386419354
+      ],
+      [
+       2.18,
+       7.960204194457797e-17,
+       7.347880794884118e-18
+      ],
+      [
+       2.2441939919565845,
+       -0.24800891555258583,
+       -0.023410838641935383
+      ],
+      [
+       2.4255549693018668,
+       -0.45423687789642,
+       -0.045922011883810766
+      ],
+      [
+       2.692648964182814,
+       -0.5849515185523493,
+       -0.06666842796235223
+      ],
+      [
+       3.0,
+       -0.6207106781186548,
+       -0.0848528137423857
+      ],
+      [
+       3.296792823672046,
+       -0.5594617395971414,
+       -0.09977635347630544
+      ],
+      [
+       3.536176687461624,
+       -0.4159685346599111,
+       -0.1108655439013544
+      ],
+      [
+       3.6832172589583,
+       -0.217941671205834,
+       -0.11769423364838764
+      ],
+      [
+       3.7199999999999998,
+       -1.3471114790620887e-16,
+       -0.12
+      ],
+      [
+       3.6471692678579526,
+       0.20301010439576522,
+       -0.11769423364838764
+      ],
+      [
+       3.4820570774470045,
+       0.3618489246452912,
+       -0.11086554390135442
+      ],
+      [
+       3.2542713189336836,
+       0.456805746165274,
+       -0.09977635347630545
+      ],
+      [
+       3.0,
+       0.4792893218813453,
+       -0.08485281374238572
+      ],
+      [
+       2.756286893211456,
+       0.4313159672100661,
+       -0.06666842796235226
+      ],
+      [
+       2.5562112657895053,
+       0.3235805814087828,
+       -0.045922011883810836
+      ],
+      [
+       2.4254194812271628,
+       0.17294286004901321,
+       -0.02341083864193544
+      ],
+      [
+       2.38,
+       1.6532731788489269e-16,
+       -2.2043642384652355e-17
+      ],
+      [
+       2.4254194812271623,
+       -0.1729428600490129,
+       0.023410838641935397
+      ],
+      [
+       2.556211265789505,
+       -0.3235805814087825,
+       0.0459220118838108
+      ],
+      [
+       2.7562868932114557,
+       -0.43131596721006593,
+       0.06666842796235221
+      ],
+      [
+       2.9999999999999996,
+       -0.47928932188134526,
+       0.08485281374238568
+      ],
+      [
+       3.254271318933683,
+       -0.4568057461652741,
+       0.09977635347630542
+      ],
+      [
+       3.4820570774470037,
+       -0.3618489246452917,
+       0.11086554390135438
+      ],
+      [
+       3.6471692678579526,
+       -0.20301010439576553,
+       0.11769423364838763
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c98f4a",
+     "closed": true,
+     "fade": 0
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -1.7,
+      0,
+      0
+     ],
+     "to": [
+      -1.05,
+      0,
+      0
+     ]
+    },
+    {
+     "from": [
+      1.1,
+      0,
+      0
+     ],
+     "to": [
+      1.95,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Hold the band flat. *Twist* it to make an 8.",
+    "Fold one loop of the 8 onto the other."
+   ],
+   "check": "You have one small, double loop.",
+   "labels": [
+    {
+     "text": "Twist",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "move": [
+      0,
+      -150
+     ]
+    },
+    {
+     "text": "Fold",
+     "at": [
+      3.0,
+      0.5,
+      0
+     ],
+     "move": [
+      0,
+      -105
+     ]
+    }
+   ],
+   "pad": 0.1
+  },
+  {
+   "view": {
+    "toward": [
+     0.75,
+     0.9,
+     0.9
+    ]
+   },
+   "add": [
+    {
+     "body": "band"
+    }
+   ],
+   "with": [
+    "paddle_1",
+    "paddle_2"
+   ],
+   "say": [
+    "Slip the plus sign into the double loop.",
+    "The band sits in two *opposite* corners."
+   ],
+   "check": "The band sticks out at both ends.",
+   "pad": 0.14
+  },
+  {
+   "view": {
+    "toward": [
+     1,
+     0.62,
+     0.36
+    ]
+   },
+   "hide": [
+    "frame_front",
+    "frame_back"
+   ],
+   "add": [
+    {
+     "body": "arm_right"
+    },
+    {
+     "body": "arm_left"
+    },
+    {
+     "body": [
+      "paddle_1",
+      "paddle_2",
+      "band"
+     ],
+     "from": [
+      0,
+      1.75,
+      0.35
+     ],
+     "arrow": false
+    }
+   ],
+   "focus": [
+    "arm_right",
+    "arm_left"
+   ],
+   "arrows": [
+    {
+     "from": [
+      0.98,
+      4.3,
+      1.4
+     ],
+     "to": [
+      0.98,
+      3.3,
+      1.4
+     ]
+    },
+    {
+     "from": [
+      0.98,
+      2.75,
+      1.95
+     ],
+     "to": [
+      0.98,
+      2.75,
+      1.2
+     ]
+    }
+   ],
+   "say": [
+    "Hold the boat up. Find the *hook* in each arm.",
+    "Slide the loop in from the back.",
+    "Let it drop *down* into the hook. Do both ends."
+   ],
+   "check": "The paddle spins and does not touch the arms.",
+   "labels": [
+    {
+     "text": "Hook",
+     "at": [
+      0.98,
+      2.95,
+      0.95
+     ],
+     "move": [
+      -190,
+      -20
+     ]
+    }
+   ],
+   "pad": 0.1
+  },
+  {
+   "need": [
+    [
+     "Foam float",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.85,
+     -1,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "float_right",
+     "from": [
+      0,
+      0,
+      -1.9
+     ],
+     "arrow": false
+    },
+    {
+     "body": "float_left",
+     "from": [
+      0,
+      0,
+      -1.9
+     ],
+     "arrow": false
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      2.35,
+      -0.95,
+      1.75
+     ],
+     "to": [
+      2.35,
+      -0.95,
+      0.6
+     ],
+     "color": "#e4572e"
+    },
+    {
+     "from": [
+      -2.35,
+      -0.95,
+      1.75
+     ],
+     "to": [
+      -2.35,
+      -0.95,
+      0.6
+     ],
+     "color": "#e4572e"
+    }
+   ],
+   "say": [
+    "Lay the floats side by side on the table.",
+    "Line up their ends with the *pointy front*.",
+    "Press the boat down until the wood grips them."
+   ],
+   "check": "The floats stay in when you lift the boat.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Chimney",
+     1
+    ],
+    [
+     "Captain",
+     1
+    ],
+    [
+     "Markers",
+     0
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": "chimney",
+     "from": [
+      0,
+      0,
+      1.6
+     ],
+     "start": 0.25,
+     "end": 0.75
+    },
+    {
+     "body": "captain",
+     "from": [
+      0,
+      0,
+      1.7
+     ],
+     "start": 0.25,
+     "end": 0.75
+    }
+   ],
+   "say": [
+    "Push the chimney into the cabin roof.",
+    "Draw a face. Push the captain into the cup."
+   ]
+  }
+ ],
+ "go": {
+  "title": "Wind it up and go!",
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     0.45,
+     0.62
+    ]
+   },
+   "extras": [
+    {
+     "points": [
+      [
+       -4.6,
+       -7.4,
+       0.9
+      ],
+      [
+       0,
+       -7.4,
+       0.9
+      ],
+      [
+       4.6,
+       -7.4,
+       0.9
+      ],
+      [
+       4.6,
+       -1,
+       0.9
+      ],
+      [
+       4.6,
+       5.2,
+       0.9
+      ],
+      [
+       0,
+       5.2,
+       0.9
+      ],
+      [
+       -4.6,
+       5.2,
+       0.9
+      ],
+      [
+       -4.6,
+       -1,
+       0.9
+      ]
+     ],
+     "d": 0.32,
+     "color": "#8fc7e8",
+     "closed": true,
+     "fade": 0
+    }
+   ],
+   "turns": [
+    {
+     "at": [
+      0.9,
+      2.95,
+      2.2
+     ],
+     "r": 62,
+     "color": "#2f59b8"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      3.6,
+      -1.2,
+      1.2
+     ],
+     "to": [
+      3.6,
+      -4.6,
+      1.2
+     ],
+     "color": "#2c7a3f"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Wind it this way",
+     "at": [
+      0.9,
+      3.4,
+      2.5
+     ],
+     "move": [
+      90,
+      -150
+     ]
+    },
+    {
+     "text": "Go!",
+     "at": [
+      3.6,
+      -3.6,
+      1.2
+     ],
+     "move": [
+      -60,
+      95
+     ]
+    }
+   ],
+   "pad": 0.05
+  },
+  "say": [
+   "Put some water in a shallow tub on the floor.",
+   "Hold the boat. Push the *top* blade to the back.",
+   "Keep winding. Go around *5 times*, then hold it.",
+   "Set the boat on the water.",
+   "Let go!"
+  ],
+  "safe": [
+   "*Good to know:* Keep fingers and hair away from the paddle.",
+   "Stop winding if the band gets hard to turn.",
+   "Wipe up spills. Dry the boat when you are done."
+  ]
+ },
+ "why": {
+  "title": "Why does it go?",
+  "say": [
+   "Winding *twists* the band. A twisted band stores *energy*.",
+   "Let go, and the band spins the paddle.",
+   "The blades push water *back*. The water pushes the boat *forward*.",
+   "The foam is full of air, so the boat floats."
+  ]
+ },
+ "test": {
+  "head": [
+   "Turns",
+   "My guess",
+   "How far it went"
+  ],
+  "rows": [
+   [
+    "3",
+    "",
+    ""
+   ],
+   [
+    "5",
+    "",
+    ""
+   ],
+   [
+    "7",
+    "",
+    ""
+   ]
+  ],
+  "ask": "What happens when you wind it more?"
+ },
+ "fix": [
+  [
+   "It goes backward.",
+   "Wind the paddle the other way."
+  ],
+  [
+   "The paddle does not spin.",
+   "See if it rubs. Slide it to the middle of the band."
+  ],
+  [
+   "The band comes off an arm.",
+   "Slide it in from the back, then down into the hook."
+  ],
+  [
+   "The boat leans.",
+   "Move the floats so they match. Put the captain in the middle."
+  ],
+  [
+   "A float slips out.",
+   "Press it in until the wood points hold it."
+  ]
+ ],
+ "buy": [
+  {
+   "name": "Screw",
+   "spec": "M3 x 12 mm button head, takes a 2 mm hex driver",
+   "price": "$9.34 for 100 (9¢ each)"
+  },
+  {
+   "name": "Paddle rubber band",
+   "spec": "One size 33 band, 3-1/2 x 1/8 in. Kids double it",
+   "price": "$4.99 for about 200 (3¢ each)"
+  },
+  {
+   "name": "Captain",
+   "spec": "Wooden peg doll, up to 5/8 in wide",
+   "price": "About 32¢ (similar doll)"
+  },
+  {
+   "name": "Foam float",
+   "spec": "Pool noodle, about 2.5 in across (2.25 to 2.6 in fits), cut 7 in long",
+   "price": "$48.99 for 12 noodles, 48 in long ($1.36 for two floats)",
+   "way": "Buy, then cut"
+  }
+ ],
+ "cost": "Bought parts come to about *$2.00* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. One 48 in noodle makes six floats, so three boats. Tools: a 2 mm hex screwdriver and markers.",
+ "grownups": {
+  "ready": [
+   "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Laser cut the sheets in *laser/* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "*Seal the wood.* Plain plywood swells and comes apart in water. Brush on two coats of a clear sealer, and let it cure fully.",
+   "Print the PLA plate and the TPU plate. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Cut the pool noodles into 7 in floats with a long knife. Do this yourself. Noodles vary, so measure yours: the frames are drawn for 2.25 to 2.6 in across.",
+   "Start every screw hole for the kids: drive a screw into the cabin and the cup, then take it out.",
+   "Try one cap on a tab and one float in a frame. Both should be snug, but go on by hand.",
+   "Pack the parts in a bag, using the counts on page 2. Set out a shallow tub, water and towels."
+  ],
+  "watch": [
+   "*Water.* Use a shallow tub, stay in the room, and empty it when you finish.",
+   "*Small parts.* Screws, caps and the captain are choking hazards. Keep the kit away from children under 3.",
+   "*The rubber band.* It can snap. Look for cracks before each class.",
+   "*Tricky spots.* Step 6 (doubling the band) and step 8 (dropping it into the hooks) take the most patience. Show them once.",
+   "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
+  ]
+ },
+ "instructor": {
+  "facts": [
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
+   "*Time:* plan 60 minutes. This is a guess until your first class",
+   "*Groups:* one kit for each child or pair, one tub for four kits",
+   "*Room:* tubs at least 2 ft long, and towels"
+  ],
+  "idea": "Winding the paddle twists the rubber band and stores energy in it. When the paddle is let go, its blades push water back, and the water pushes the boat forward. The foam floats hold the boat up because they push aside water that weighs as much as the boat.",
+  "goals": [
+   "Explain where the boat's energy comes from, and where it goes.",
+   "Describe the push of the paddle and the push of the water.",
+   "Predict how far the boat will go, then measure it.",
+   "Run a fair test: change one thing and keep the rest the same.",
+   "Follow a picture guide, and use a screwdriver."
+  ],
+  "words": [
+   [
+    "Energy",
+    "What makes things move or change"
+   ],
+   [
+    "Potential energy",
+    "Energy that is stored, like in a twisted band"
+   ],
+   [
+    "Force",
+    "A push or a pull"
+   ],
+   [
+    "Thrust",
+    "The push that moves a boat forward"
+   ],
+   [
+    "Drag",
+    "Water rubbing and pushing on the boat, which slows it"
+   ],
+   [
+    "Buoyancy",
+    "The upward push of water on things that float"
+   ]
+  ],
+  "standards": [
+   "*3-PS2-1:* test how balanced and unbalanced forces change motion",
+   "*3-PS2-2:* measure motion and use the pattern to predict",
+   "*4-PS3-4:* design, test and improve a device that changes energy from one form to another",
+   "*3-5-ETS1-3:* run fair tests to find what to improve"
+  ],
+  "lesson": [
+   [
+    "5 min",
+    "Hook",
+    "Push a hand through the water. Ask which way the water pushes back."
+   ],
+   [
+    "5 min",
+    "Sort",
+    "Kids match their parts to page 2."
+   ],
+   [
+    "25 min",
+    "Build",
+    "Kids follow the guide. Check each band at step 8."
+   ],
+   [
+    "15 min",
+    "Test",
+    "Try 3, 5 and 7 turns. Mark each stop on the edge of the tub."
+   ],
+   [
+    "10 min",
+    "Share",
+    "Compare tables. Pick one change to try next, and say why."
+   ]
+  ],
+  "ask": [
+   [
+    "Where is the energy before you let go?",
+    "In the twisted band"
+   ],
+   [
+    "Which way do the blades push the water?",
+    "Back. The water pushes the boat forward"
+   ],
+   [
+    "Why does the boat float?",
+    "The water pushes up on the foam as hard as the boat weighs"
+   ],
+   [
+    "Why does it slow down?",
+    "The band runs out, and drag slows the boat"
+   ],
+   [
+    "What if you wind it the other way?",
+    "The blades push water forward, so the boat backs up"
+   ]
+  ],
+  "levels": [
+   "*Easier:* hand out the bands already doubled, and the caps already on one frame.",
+   "*Easier:* only compare 3 turns with 7 turns.",
+   "*Harder:* run each test three times, and find the middle result.",
+   "*Harder:* time each run, and compare the speed as well as the distance."
+  ],
+  "fair": "Change one thing at a time. Use the same tub, the same start line and the same number of turns. Wait for the water to go still before each run.",
+  "labels": [
+   {
+    "text": "One blade or two",
+    "at": [
+     0.4,
+     3.4,
+     1.7
+    ],
+    "move": [
+     190,
+     60
+    ]
+   },
+   {
+    "text": "Captain in or out",
+    "at": [
+     0,
+     -2.5,
+     4.4
+    ],
+    "move": [
+     -230,
+     -20
+    ]
+   },
+   {
+    "text": "Cargo on the deck",
+    "at": [
+     1.2,
+     -1.9,
+     2.8
+    ],
+    "move": [
+     -215,
+     5
+    ]
+   },
+   {
+    "text": "Turns of the band",
+    "at": [
+     -0.4,
+     2.95,
+     1.25
+    ],
+    "move": [
+     190,
+     -110
+    ]
+   }
+  ],
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     0.6,
+     0.7
+    ]
+   },
+   "pad": 0.13
+  },
+  "experiments": [
+   [
+    "Turns",
+    "Wind 3, 5, then 7 turns",
+    "Distance",
+    "More turns store more energy, so it should go farther"
+   ],
+   [
+    "Blades",
+    "Use one blade in the band, not two",
+    "Distance and time",
+    "One blade pushes in short bursts, so it should be slower and bumpier"
+   ],
+   [
+    "Cargo",
+    "Add coins to the deck, a few at a time",
+    "Distance, and how deep the floats sit",
+    "More weight sinks the floats deeper, so there is more drag"
+   ],
+   [
+    "Cargo place",
+    "Put the same coins at the front, then the back",
+    "Distance, and which end dips",
+    "The paddle digs in more with weight at the back"
+   ],
+   [
+    "Direction",
+    "Wind it the other way",
+    "Which way it goes",
+    "The push on the water flips, so the boat backs up"
+   ]
+  ],
+  "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
+  "extra": [
+   [
+    "Other rubber bands",
+    "A thicker or thinner band about 3-1/2 in long. Try it yourself first, since it can pull the arms in",
+    "How stored energy changes the run"
+   ],
+   [
+    "Other blades",
+    "Pairs cut wider, narrower or with holes. Keep the same length so they clear the deck",
+    "How much water each blade moves"
+   ],
+   [
+    "Longer floats",
+    "Pieces of noodle longer than 7 in",
+    "Longer floats carry more, but have more to push through the water"
+   ]
+  ],
+  "record": {
+   "note": "Copy this table to the board, one row for each boat.",
+   "head": [
+    "Name",
+    "What I changed",
+    "Run 1",
+    "Run 2",
+    "Run 3",
+    "Middle"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "help": [
+   "*Steps 1 and 2, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
+   "*Steps 3 and 4, caps:* a snug cap may need a push against the table.",
+   "*Step 6, the band:* twisting it into an 8 is easier to copy than to read. Show it once.",
+   "*Step 8, the hooks:* it takes two hands. A partner can hold the boat.",
+   "*Step 9, floats:* press on the frame close to the float, not on the deck."
+  ],
+  "before": [
+   "Build one kit yourself, and float it. Nobody has built or tested this design yet.",
+   "Have someone qualified check the design before children use it.",
+   "Seal the plywood, or it will swell and split.",
+   "Screws, caps and the captain are small parts. They are choking hazards for children under 3.",
+   "Stay with the group at the water, and empty the tubs afterward."
+  ]
+ }
+}

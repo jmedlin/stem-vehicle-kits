@@ -4,8 +4,16 @@ part "Paddle rubber band" {
   color "#c98f4a"
   bought
   designation "#33 rubber band, 3-1/2 x 1/8 in, one per boat"
-  // rough: one end of the band, where it hooks on an arm. The rest loops round the paddle
-  sketch end on yz(0.54 inch) { strand = rect(0.1 inch, 0.12 inch, corner: 0.02 inch) }
-  strand = extrude(end, 0.24 inch)
+  // rough: one band, folded double. It runs down both sides of the crossed blades and hooks on both arms
+  sketch strand_plan on yz(-0.8 inch) { strands = circle(d: 0.075 inch, center: [0.102 inch, 0.102 inch]) + circle(d: 0.075 inch, center: [-0.102 inch, -0.102 inch]) }
+  strands = extrude(strand_plan, 1.6 inch)
+  sketch right_plan on yz(0.72 inch) { right_link = slot(from: [-0.102 inch, -0.102 inch], to: [0.102 inch, 0.102 inch], width: 0.075 inch) }
+  right_link = extrude(right_plan, 0.08 inch)
+  sketch left_plan on yz(-0.8 inch) { left_link = slot(from: [-0.102 inch, -0.102 inch], to: [0.102 inch, 0.102 inch], width: 0.075 inch) }
+  left_link = extrude(left_plan, 0.08 inch)
+  sketch right_end on yz(0.75 inch) { hook = circle(d: 0.12 inch) }
+  right_hook = extrude(right_end, 0.26 inch)
+  sketch left_end on yz(-1.01 inch) { hook = circle(d: 0.12 inch) }
+  left_hook = extrude(left_end, 0.26 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

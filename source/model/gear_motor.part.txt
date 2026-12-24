@@ -1,15 +1,17 @@
 partdown 3
 part "TT gear motor" {
-  mass 29 g
+  mass 30.6 g
   color "#f3c022"
   bought
-  designation "TT gear motor, 1:48, 3 V, leads fitted"
-  // rough: the common yellow gear motor, 2.76 x 0.88 x 0.74 in
+  designation "TT gear motor, 1:48, 70 x 22 x 18 mm, 28 AWG leads, one or two shafts"
+  // rough: the common yellow gear motor, drawn with the second shaft and the small peg that many have
   sketch side on yz(-0.74 inch) { box = rect(0.88 inch, 1.45 inch, center: [0, -0.3 inch], corner: 0.08 inch) }
   gearbox = extrude(side, 0.74 inch)
   sketch can_plan on xy(-1 inch) { can = circle(d: 0.72 inch, center: [-0.37 inch, 0]) }
   can = extrude(can_plan, 1.3 inch, down: true)
-  sketch shaft_plan on yz(-0.05 inch) { shaft = circle(d: 0.2 inch) }
-  shaft = extrude(shaft_plan, 0.57 inch)
+  sketch shaft_room_plan on yz { shaft_room = circle(d: 5.6 mm) }
+  shaft_room = cut(shaft_room_plan)
+  sketch peg_plan on yz(-0.05 inch) { peg = circle(d: 4 mm, center: [0, -0.43 inch]) }
+  peg = extrude(peg_plan, 0.13 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

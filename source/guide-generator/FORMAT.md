@@ -12,6 +12,8 @@ Runs are safe side by side: each works in its own temporary folder, and writes o
 - `assembly, title, tagline, color, pale` (accent color and its light tint), `hero.view`, `hero.hide`, `hero.extras`
 - `parts[]`: `name` (what kids call it, 1 or 2 short words, also the STL's name), `count` (checked against the model), `bodies` (one body name, or a tube object), `view`, `size` (0.5 to 1). Same part = one entry.
 - `unshown[]`: bodies drawn some other way in the parts list, like a rubber band
+  - List a bought part's extra bodies after its first one, as in `["motor", "motor_shaft"]`: they're drawn with it and get no row of their own
+- Long lists fit by themselves, with no wrapper script: over 16 parts, page 2 uses five columns and shorter pictures, and a parts list over 20 rows gets tighter rows. If a CHECK line still says a page is too full, shorten the `spec` texts
 - `tools[]`: `name`, `icon` (screwdriver, marker, scissors)
 - `steps[]`: `need` [[part name, how many]] (0 hides the number), `view`, `say` (up to 3), `check`, `note` (gray line under the picture), `adult` (only when a 3rd grader really can't), `times`
   - `add[]`: `body` (name or list), `from` [x, y, z] inches it is pulled out by (leave out to show it in place, in full color), `at` where the arrow ends, `start`/`end` 0 to 1 along the way, `arrow: false`, `color`

@@ -4,11 +4,11 @@ part "Foam float" {
   color "#16b0a2"
   made by saw
   or bought
-  designation "7 in length of 2.4 in pool noodle"
+  designation "7 in length of 2.5 in pool noodle"
   // A slice of pool noodle. It can't fill with water
   sketch end on xz(-3.5 inch) {
-    tube = circle(d: 2.4 inch, center: [0, 1.2 inch])
-    middle = circle(d: 0.8 inch, center: [0, 1.2 inch])
+    tube = circle(d: 2.5 inch, center: [0, 1.1 inch])
+    middle = circle(d: 1 inch, center: [0, 1.1 inch])
     ring = tube - middle
   }
   float = extrude(end, 7 inch)

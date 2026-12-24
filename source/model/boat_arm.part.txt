@@ -5,12 +5,12 @@ part "Stern arm" {
   made by laser
   or made by cnc_router
   param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
-  // The rubber band hooks into the slot at the back
+  // The band goes in at the back and drops down into the hook, so it can not fall out
   sketch plan on yz(0 inch) {
-    body = polygon([[0.4 inch, 2.65 inch], [0.4 inch, 2.15 inch], [2.2 inch, 0.8 inch], [3 inch, 0.8 inch], [3.15 inch, 1.25 inch], [2.2 inch, 2.65 inch]], corner: 0.12 inch)
+    body = polygon([[0.4 inch, 2.65 inch], [0.4 inch, 2.15 inch], [2.2 inch, 0.72 inch], [3.05 inch, 0.72 inch], [3.15 inch, 1.35 inch], [2.3 inch, 2.65 inch]], corner: 0.12 inch)
     tab_1 = polygon([[0.6 inch, 2.5 inch], [1 inch, 2.5 inch], [1 inch, 2.775 inch], [0.965 inch, 2.815 inch], [1 inch, 2.905 inch], [0.97 inch, 2.975 inch], [0.63 inch, 2.975 inch], [0.6 inch, 2.905 inch], [0.635 inch, 2.815 inch], [0.6 inch, 2.775 inch]])
     tab_2 = polygon([[1.35 inch, 2.5 inch], [1.75 inch, 2.5 inch], [1.75 inch, 2.775 inch], [1.715 inch, 2.815 inch], [1.75 inch, 2.905 inch], [1.72 inch, 2.975 inch], [1.38 inch, 2.975 inch], [1.35 inch, 2.905 inch], [1.385 inch, 2.815 inch], [1.35 inch, 2.775 inch]])
-    opening_1 = slot(from: [2.75 inch, 0.5 inch], to: [2.75 inch, 1.11 inch], width: 0.16 inch)
+    opening_1 = stroke([[2.75 inch, 0.965 inch], [2.75 inch, 1.4 inch], [3.6 inch, 1.4 inch]], width: 0.16 inch)
     outline = (body + tab_1 + tab_2) - opening_1
   }
   panel = extrude(plan, ply)

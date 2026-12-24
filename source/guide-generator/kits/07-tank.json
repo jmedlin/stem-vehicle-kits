@@ -1,0 +1,1202 @@
+{
+ "assembly": "tank",
+ "title": "Toy Tank",
+ "tagline": "Roll over bumps. Spin the dome!",
+ "color": "#3f7d36",
+ "pale": "#ebf5e8",
+ "hero": {
+  "view": {
+   "toward": [
+    1,
+    -0.75,
+    0.6
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Side",
+   "count": 2,
+   "bodies": [
+    "side_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.15,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "Deck",
+   "count": 1,
+   "bodies": [
+    "deck"
+   ],
+   "view": "top"
+  },
+  {
+   "name": "Nose",
+   "count": 1,
+   "bodies": [
+    "nose"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "Dome",
+   "count": 1,
+   "bodies": [
+    "turret"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.7
+    ]
+   }
+  },
+  {
+   "name": "Peg",
+   "count": 1,
+   "bodies": [
+    "peg"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.6,
+     0.4
+    ]
+   },
+   "size": 0.8
+  },
+  {
+   "name": "Wheel",
+   "count": 8,
+   "bodies": [
+    "axle_1_right"
+   ]
+  },
+  {
+   "name": "Tread",
+   "count": 2,
+   "bodies": [
+    "tread_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.6,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "Metal stick",
+   "count": 4,
+   "bodies": [
+    "axle_1"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "White tube",
+   "count": 12,
+   "bodies": [
+    "axle_1_tube_2"
+   ],
+   "size": 0.7,
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "White post",
+   "count": 1,
+   "bodies": [
+    "standoff"
+   ],
+   "size": 0.85,
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "Screw",
+   "count": 5,
+   "bodies": [
+    "screw_1"
+   ],
+   "size": 0.6,
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "Green cap",
+   "count": 4,
+   "bodies": [
+    "cap_1"
+   ],
+   "size": 0.7
+  },
+  {
+   "name": "Driver",
+   "count": 1,
+   "bodies": [
+    "driver"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  }
+ ],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "icon": "screwdriver"
+  },
+  {
+   "name": "Markers",
+   "icon": "marker"
+  }
+ ],
+ "steps": [
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ],
+    [
+     "Nose",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -0.45,
+     -1,
+     0.45
+    ]
+   },
+   "add": [
+    {
+     "body": "side_left"
+    },
+    {
+     "body": "nose",
+     "from": [
+      1.7,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_2",
+     "from": [
+      -1.5,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Hold the nose behind the *front* hole.",
+    "Put a screw in from the outside.",
+    "Turn it until it is snug."
+   ],
+   "check": "The smile is at the front."
+  },
+  {
+   "need": [
+    [
+     "White post",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -0.6,
+     -1,
+     0.45
+    ]
+   },
+   "add": [
+    {
+     "body": "standoff",
+     "from": [
+      1.7,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_4",
+     "from": [
+      -1.5,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Hold the white post behind the back hole.",
+    "Put a screw in from the outside."
+   ],
+   "check": "The post and the nose are on the *same* side."
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "side_right",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "body": "screw_3",
+     "from": [
+      3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    }
+   ],
+   "say": [
+    "Hold the other side on. Line up the holes.",
+    "Put in two screws until they are snug."
+   ],
+   "check": "Give it a wiggle. It feels strong."
+  },
+  {
+   "need": [
+    [
+     "Metal stick",
+     4
+    ],
+    [
+     "White tube",
+     12
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "times": 4,
+   "add": [
+    {
+     "body": [
+      "axle_1",
+      "axle_1_tube_1",
+      "axle_1_tube_2",
+      "axle_1_tube_3"
+     ],
+     "from": [
+      3.3,
+      0,
+      0
+     ],
+     "at": [
+      0.8,
+      -1.8,
+      0.65
+     ],
+     "start": 0.18,
+     "end": 0.5
+    },
+    {
+     "body": [
+      "axle_2",
+      "axle_2_tube_1",
+      "axle_2_tube_2",
+      "axle_2_tube_3"
+     ]
+    },
+    {
+     "body": [
+      "axle_3",
+      "axle_3_tube_1",
+      "axle_3_tube_2",
+      "axle_3_tube_3"
+     ]
+    },
+    {
+     "body": [
+      "axle_4",
+      "axle_4_tube_1",
+      "axle_4_tube_2",
+      "axle_4_tube_3"
+     ]
+    }
+   ],
+   "say": [
+    "Slide three white tubes on a metal stick.",
+    "Push it all through the big holes.",
+    "Do this with all four sticks."
+   ],
+   "check": "The same amount pokes out on each side."
+  },
+  {
+   "need": [
+    [
+     "Wheel",
+     8
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "axle_1_right",
+     "from": [
+      1.7,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      -1.8,
+      0.65
+     ],
+     "start": 0.25,
+     "end": 0.8
+    },
+    {
+     "body": "axle_2_right",
+     "from": [
+      1.7,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      -0.6,
+      0.65
+     ],
+     "start": 0.25,
+     "end": 0.8
+    },
+    {
+     "body": "axle_3_right",
+     "from": [
+      1.7,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      0.6,
+      0.65
+     ],
+     "start": 0.25,
+     "end": 0.8
+    },
+    {
+     "body": "axle_4_right",
+     "from": [
+      1.7,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      1.8,
+      0.65
+     ],
+     "start": 0.25,
+     "end": 0.8
+    },
+    {
+     "body": "axle_1_left"
+    },
+    {
+     "body": "axle_2_left"
+    },
+    {
+     "body": "axle_3_left"
+    },
+    {
+     "body": "axle_4_left"
+    }
+   ],
+   "say": [
+    "Put a wheel on each end of each stick.",
+    "Push until the wheel *stops*."
+   ],
+   "check": "All eight wheels spin."
+  },
+  {
+   "need": [
+    [
+     "Tread",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.6,
+     0.45
+    ]
+   },
+   "times": 2,
+   "add": [
+    {
+     "body": "tread_right",
+     "from": [
+      1.9,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      0,
+      0.65
+     ],
+     "start": 0.2,
+     "end": 0.7
+    },
+    {
+     "body": "tread_left"
+    }
+   ],
+   "say": [
+    "Hook the tread on the front wheel.",
+    "Stretch it over the back wheel.",
+    "Push its ridge into the wheel grooves."
+   ],
+   "check": "Push the tank. The treads go around."
+  },
+  {
+   "need": [
+    [
+     "Dome",
+     1
+    ],
+    [
+     "Peg",
+     1
+    ]
+   ],
+   "with": [],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "turret"
+    },
+    {
+     "body": "peg",
+     "from": [
+      0,
+      -1.9,
+      0
+     ],
+     "start": 0.3,
+     "end": 0.62
+    }
+   ],
+   "say": [
+    "Find the hole in the front of the dome.",
+    "Push the thin end of the peg in *hard*."
+   ],
+   "check": "The peg does not fall out."
+  },
+  {
+   "need": [
+    [
+     "Deck",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "with": [
+    "turret",
+    "peg"
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     -0.45
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "deck",
+     "from": [
+      0,
+      0,
+      -1.1
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_5",
+     "from": [
+      0,
+      0,
+      -2.6
+     ],
+     "start": 0.2,
+     "end": 0.5
+    }
+   ],
+   "say": [
+    "Turn the dome *upside down*. Lay the deck on it.",
+    "Put in one screw until it is snug.",
+    "Then turn it back a *half turn*."
+   ],
+   "check": "The dome spins on the deck.",
+   "pad": 0.1
+  },
+  {
+   "need": [
+    [
+     "Green cap",
+     4
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.7
+    ]
+   },
+   "hide": [
+    "deck",
+    "turret",
+    "peg",
+    "screw_5"
+   ],
+   "add": [
+    {
+     "body": [
+      "deck",
+      "turret",
+      "peg",
+      "screw_5"
+     ],
+     "from": [
+      0,
+      0,
+      1.5
+     ],
+     "arrow": false
+    },
+    {
+     "body": "cap_1",
+     "from": [
+      0,
+      0,
+      3.3
+     ],
+     "start": 0.1,
+     "end": 0.4
+    },
+    {
+     "body": "cap_2",
+     "from": [
+      0,
+      0,
+      3.3
+     ],
+     "start": 0.1,
+     "end": 0.4
+    },
+    {
+     "body": "cap_3",
+     "from": [
+      0,
+      0,
+      3.3
+     ],
+     "start": 0.1,
+     "end": 0.4
+    },
+    {
+     "body": "cap_4",
+     "from": [
+      0,
+      0,
+      3.3
+     ],
+     "start": 0.1,
+     "end": 0.4
+    }
+   ],
+   "say": [
+    "Drop the deck onto the four tabs.",
+    "The peg points to the *front*.",
+    "Push a green cap onto each tab."
+   ],
+   "check": "The deck stays on when you lift it."
+  },
+  {
+   "need": [
+    [
+     "Driver",
+     1
+    ],
+    [
+     "Markers",
+     0
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "driver",
+     "from": [
+      0,
+      0,
+      1.6
+     ]
+    }
+   ],
+   "say": [
+    "Draw a face on the driver.",
+    "Drop the driver in the dome."
+   ]
+  }
+ ],
+ "go": {
+  "title": "Roll out!",
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.5
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      2.8,
+      2,
+      0.1
+     ],
+     "to": [
+      2.8,
+      -3.6,
+      0.1
+     ],
+     "color": "#2c7a3f"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Dome turns",
+     "at": [
+      0.7,
+      -0.3,
+      2.8
+     ],
+     "move": [
+      260,
+      -60
+     ]
+    },
+    {
+     "text": "Treads go around",
+     "at": [
+      2,
+      1.2,
+      1.25
+     ],
+     "move": [
+      150,
+      120
+     ]
+    },
+    {
+     "text": "Push this way",
+     "at": [
+      2.8,
+      -2.8,
+      0.1
+     ],
+     "move": [
+      120,
+      50
+     ]
+    }
+   ],
+   "pad": 0.12
+  },
+  "say": [
+   "Set the tank on the floor.",
+   "Push it slowly. Watch the treads.",
+   "Lay some pencils on the floor.",
+   "Roll the tank *over* them.",
+   "Turn the dome to look around!"
+  ],
+  "safe": [
+   "*Stay safe:* Keep fingers and hair out of the treads.",
+   "Play on the floor, not near an edge."
+  ]
+ },
+ "why": {
+  "title": "Why use treads?",
+  "say": [
+   "A wheel touches the ground in one *small* spot.",
+   "A tread touches in a *long* strip.",
+   "The long strip reaches across bumps and gaps.",
+   "The rubber also *grips*. Tractors and snow plows use treads too!"
+  ]
+ },
+ "test": {
+  "head": [
+   "Roll it over",
+   "With treads",
+   "Treads off"
+  ],
+  "rows": [
+   [
+    "Smooth floor",
+    "",
+    ""
+   ],
+   [
+    "A towel",
+    "",
+    ""
+   ],
+   [
+    "Three pencils",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Where do the treads help the most?"
+ },
+ "fix": [
+  [
+   "The treads slip off.",
+   "Push the ridge back into the grooves on all four wheels."
+  ],
+  [
+   "The treads do not go around.",
+   "Look for a wheel that rubs. Pull it out a little."
+  ],
+  [
+   "The dome will not turn.",
+   "Turn the screw under the deck back a bit."
+  ],
+  [
+   "The dome is wobbly.",
+   "Turn that screw in a bit more."
+  ],
+  [
+   "The deck pops off.",
+   "Push all four green caps down again."
+  ]
+ ],
+ "buy": [
+  {
+   "name": "Metal stick",
+   "spec": "Steel rod, 3 x 100 mm, 304 stainless, sold ready cut",
+   "price": "$9.88 for 20 (49¢ each)"
+  },
+  {
+   "name": "White tube",
+   "spec": "PTFE tube for 3D printers, 3 mm inside, 4 mm outside, cut to 25 mm",
+   "price": "Tube you have, 300 mm per kit",
+   "way": "Buy, then cut"
+  },
+  {
+   "name": "Screw",
+   "spec": "M3 x 12 mm button head, takes a 2 mm hex driver",
+   "price": "$9.34 for 100 (9¢ each)"
+  },
+  {
+   "name": "Driver",
+   "spec": "Wooden peg doll, up to 5/8 in wide",
+   "price": "About 32¢ (similar doll)"
+  }
+ ],
+ "cost": "Bought parts come to about *$2.80* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver and markers.",
+ "grownups": {
+  "ready": [
+   "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Laser cut the file in *laser/* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "Print the PLA and TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Cut twelve 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
+   "Start every screw hole for the kids: drive a screw into the nose, the post and the dome, then take it out.",
+   "Try one tread on four wheels before you print a class set. It is drawn about 1% short, so it should stretch on and stay snug. If it is too tight or too loose, print it 1% bigger or smaller.",
+   "Pack the parts in a bag, using the counts on page 2."
+  ],
+  "watch": [
+   "*Small parts.* Screws, caps, tubes, the peg and the driver are choking hazards. Keep the kit away from children under 3.",
+   "*Stick ends.* The wheels cover them. Until step 5, the ends are bare, so check them for burrs before you pack.",
+   "*Pinch points.* Treads can pull in hair and small fingers.",
+   "*Strong hands.* Eight snug wheels and two stretchy treads take a strong push. Steps 5 and 6 are the hardest.",
+   "*The theme.* Some schools and families may not want an army toy. You could call it a tractor or a snow crawler instead.",
+   "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
+  ]
+ },
+ "instructor": {
+  "facts": [
+   "*Grades:* 3 and 4 alone, 2 with a partner",
+   "*Time:* plan 60 minutes. This is a guess until your first class",
+   "*Groups:* one kit for each child or pair",
+   "*Room:* a table for building and a clear floor for testing"
+  ],
+  "idea": "A tread spreads the vehicle's touch on the ground over a long strip and lays down its own road. It reaches across bumps and gaps that a small wheel drops into, and rubbery tread grips better than hard plastic. The same idea moves tractors, diggers and snow crawlers.",
+  "goals": [
+   "Explain how a tread is different from a wheel.",
+   "Compare how treads and bare wheels cross bumps and soft ground.",
+   "Run a fair test: change one thing and keep the rest the same.",
+   "Pick the best material or setup for a job, using results.",
+   "Follow a picture guide, and use a screwdriver."
+  ],
+  "words": [
+   [
+    "Tread",
+    "A belt that runs around the wheels"
+   ],
+   [
+    "Traction",
+    "How well something grips the ground"
+   ],
+   [
+    "Friction",
+    "A rubbing force that slows sliding"
+   ],
+   [
+    "Surface",
+    "The top of the ground that the tread touches"
+   ],
+   [
+    "Axle",
+    "The stick that a wheel turns on, or turns with"
+   ],
+   [
+    "Bushing",
+    "A slippery sleeve that lets an axle spin easily. Here, the white tubes"
+   ]
+  ],
+  "standards": [
+   "*2-PS1-2:* test materials to find which suit a purpose best",
+   "*3-PS2-1:* test how balanced and unbalanced forces change motion",
+   "*3-PS2-2:* measure motion and use the pattern to predict",
+   "*3-5-ETS1-3:* run fair tests to find what to improve"
+  ],
+  "lesson": [
+   [
+    "5 min",
+    "Hook",
+    "Show pictures of a tractor, a digger and a snow plow. Ask what they have in common."
+   ],
+   [
+    "5 min",
+    "Sort",
+    "Kids match their parts to page 2."
+   ],
+   [
+    "25 min",
+    "Build",
+    "Kids follow the guide. Check the treads at step 6."
+   ],
+   [
+    "15 min",
+    "Test",
+    "Roll over a towel and pencils, with and without treads."
+   ],
+   [
+    "10 min",
+    "Share",
+    "Compare tables. Ask where a wheel would be the better choice."
+   ]
+  ],
+  "ask": [
+   [
+    "What part of a tread touches the ground?",
+    "The whole flat strip under the wheels"
+   ],
+   [
+    "Why does it roll over pencils so well?",
+    "The tread reaches from one pencil to the next"
+   ],
+   [
+    "Why is the tread rubbery?",
+    "Soft rubber grips more than hard plastic"
+   ],
+   [
+    "When are wheels better than treads?",
+    "On smooth roads. They rub less and go faster"
+   ],
+   [
+    "What do the white tubes do?",
+    "They are slippery, so the sticks spin with less friction"
+   ]
+  ],
+  "levels": [
+   "*Easier:* hand out the wheels already on the sticks at one end.",
+   "*Easier:* only compare the towel and the smooth floor.",
+   "*Harder:* find the steepest ramp it can sit on without sliding.",
+   "*Harder:* build a bump course, and predict which bumps will stop it."
+  ],
+  "fair": "Change one thing at a time. Use the same ramp, the same start line and the same bumps. Run each setup three times, since no two rolls match.",
+  "picture": {
+   "pad": 0.13
+  },
+  "labels": [
+   {
+    "text": "Treads on or off",
+    "at": [
+     2,
+     1,
+     1.25
+    ],
+    "move": [
+     140,
+     150
+    ]
+   },
+   {
+    "text": "Coins on the deck",
+    "at": [
+     1.5,
+     1.9,
+     2.05
+    ],
+    "move": [
+     110,
+     -130
+    ]
+   },
+   {
+    "text": "Driver in or out",
+    "at": [
+     0.1,
+     0.4,
+     3.6
+    ],
+    "move": [
+     -250,
+     -10
+    ]
+   }
+  ],
+  "experiments": [
+   [
+    "Treads",
+    "Pull off both treads",
+    "How far it rolls off a ramp, and which bumps it crosses",
+    "Bare wheels may roll farther on a smooth floor, but drop between bumps"
+   ],
+   [
+    "Ground",
+    "Try tile, a towel and carpet",
+    "Distance from a ramp",
+    "Soft ground takes more energy, so it should stop sooner"
+   ],
+   [
+    "Ramp",
+    "Raise the ramp one book at a time",
+    "When it starts to slide or roll",
+    "Steeper means a bigger pull along the ramp"
+   ],
+   [
+    "Weight",
+    "Set 5, then 10 coins on the deck",
+    "Distance, and what the treads do",
+    "More weight presses the treads down harder. Watch for more grip and more rubbing"
+   ],
+   [
+    "Bumps",
+    "One pencil, then two taped together",
+    "Does it cross?",
+    "The tread should bridge small bumps. A tall one can stop it"
+   ]
+  ],
+  "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
+  "extra": [
+   [
+    "Smooth treads",
+    "A pair printed with no lugs",
+    "What the lugs do"
+   ],
+   [
+    "Slick treads",
+    "Packing tape to wrap around the treads you have",
+    "How material changes grip"
+   ],
+   [
+    "Rubber-band motor",
+    "A new axle with a hook, like the dragster's. This needs new design work",
+    "How stored energy could drive treads"
+   ]
+  ],
+  "record": {
+   "note": "Copy this table to the board, one row for each tank.",
+   "head": [
+    "Name",
+    "What I changed",
+    "Run 1",
+    "Run 2",
+    "Run 3",
+    "Middle"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "help": [
+   "*Steps 1, 2 and 3, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
+   "*Step 5, wheels:* a snug wheel may need a push against the table.",
+   "*Step 6, treads:* one child can hold the tank while another stretches the tread.",
+   "*Step 8, dome:* the half turn back is easy to miss. Check that each dome spins."
+  ],
+  "before": [
+   "Build one kit yourself. Nobody has built or tested this design yet.",
+   "Have someone qualified check the design before children use it.",
+   "Screws, caps, tubes, the peg and the driver are small parts. They are choking hazards for children under 3.",
+   "The peg is one solid piece and nothing launches. Keep it that way if kids decorate or change the tank.",
+   "Keep fingers and hair away from moving treads."
+  ]
+ }
+}

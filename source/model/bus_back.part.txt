@@ -5,13 +5,13 @@ part "Bus back wall" {
   made by laser
   or made by cnc_router
   param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
-  // Two holes hold the tail lamps
+  // The battery box slides in through the back door. The low sill keeps it from sliding out
   sketch plan on xz(-3.275 inch) {
     body = rect(2.4 inch, 2.7 inch, center: [0, 1.95 inch])
     tab_1 = rect(2.65 inch, 0.4 inch, center: [0, 1.65 inch])
-    opening_1 = rect(1.5 inch, 0.9 inch, center: [0, 2.55 inch], corner: 0.14 inch)
-    opening_2 = circle(d: 0.205 inch, center: [0.9 inch, 1.15 inch])
-    opening_3 = circle(d: 0.205 inch, center: [-0.9 inch, 1.15 inch])
+    opening_1 = rect(1.6 inch, 1.625 inch, center: [0, 2.1875 inch], corner: 0.14 inch)
+    opening_2 = circle(d: 0.205 inch, center: [1 inch, 2.2 inch])
+    opening_3 = circle(d: 0.205 inch, center: [-1 inch, 2.2 inch])
     outline = (body + tab_1) - opening_1 - opening_2 - opening_3
   }
   panel = extrude(plan, ply)

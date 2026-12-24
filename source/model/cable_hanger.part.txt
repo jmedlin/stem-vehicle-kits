@@ -5,11 +5,11 @@ part "Hanger" {
   made by laser
   or made by cnc_router
   param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
-  // Carries the motor and both pulleys. Its foot catches under the roof
+  // Carries the motor and both pulleys. The long slot leaves room for the small peg on some motors. The foot catches under the roof
   sketch plan on yz(-0.41 inch) {
     body = polygon([[-0.9 inch, 3.4 inch], [0.9 inch, 3.4 inch], [0.9 inch, 4.3 inch], [1.33 inch, 5.45 inch], [1.33 inch, 6.3 inch], [0.8 inch, 6.85 inch], [-0.8 inch, 6.85 inch], [-1.33 inch, 6.3 inch], [-1.33 inch, 5.45 inch], [-0.9 inch, 4.3 inch]], corner: 0.12 inch)
     tab_1 = rect(3.1 inch, 0.25 inch, center: [0, 3.475 inch], corner: 0.05 inch)
-    opening_1 = circle(d: 0.26 inch, center: [-0.6 inch, 6.44 inch])
+    opening_1 = slot(from: [-0.6 inch, 6.44 inch], to: [-0.6 inch, 5.87 inch], width: 0.26 inch)
     opening_2 = circle(d: 0.134 inch, center: [0.6 inch, 6.44 inch])
     opening_3 = rect(0.9 inch, 1.3 inch, center: [0, 4.8 inch], corner: 0.2 inch)
     opening_4 = circle(d: 0.134 inch, center: [-1.22 inch, 5.84 inch])

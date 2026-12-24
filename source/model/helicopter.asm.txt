@@ -47,7 +47,7 @@ assembly "Gear helicopter" {
   // Where each piece goes. The front is toward -Y
   frame kit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // The middle of the kit, for placing it on the table
-  frame middle = place(origin: [0, 0.8 inch, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0.8 inch, -0.1 inch], z: [0, 0, 1], x: [1, 0, 0])
   frame side_right_spot = place(origin: [0.75 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame side_left_spot = place(origin: [-0.875 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame main_axle_spot = place(origin: [0, 0.6 inch, 0.75 inch], z: [1, 0, 0], x: [0, 1, 0])

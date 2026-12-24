@@ -1,14 +1,15 @@
 partdown 3
 part "Sail" {
-  material "Cardstock" (density: 800 kg/m3)
+  material "Cardstock" (density: 700 kg/m3)
   color "#35a0dc"
   made by papercraft
   or bought
   param width = 4.4 inch in 3..4.4 inch "Sail width"
-  param tall = 5.1 inch in 3..6 inch "Sail height"
+  param tall = 5.49 inch in 3..6 inch "Sail height"
+  // why: 0.25 mm is ordinary 65 lb card, so one sheet makes a sail with nothing glued
   // A card sail bowed forward by the wind. Kids cut their own shapes and race them
-  sketch curve on xy(3.05 inch) {
-    curve = stroke([-width / 2, -0.66 inch], arc([width / 2, -0.66 inch], through: [0, -1.6 inch]), width: 0.03 inch)
+  sketch curve on xy(2.88 inch) {
+    curve = stroke([-width / 2, -0.66 inch], arc([width / 2, -0.66 inch], through: [0, -1.6 inch]), width: 0.01 inch)
   }
   sail = extrude(curve, tall)
   // A window to see through

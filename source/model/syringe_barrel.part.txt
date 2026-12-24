@@ -3,14 +3,14 @@ part "Syringe barrel" {
   material "Polypropylene" (density: 905 kg/m3)
   color "#dbe7ec"
   bought
-  designation "5 mL luer-slip syringe, no needle"
-  // The barrel points along +Y
+  designation "5 mL luer-slip syringe, no needle, 0.55 in barrel, 3-1/16 in long when shut"
+  // The barrel points along +Y. The slip tip is 4 mm wide at its end, and the hose pushes over it
   sketch half on xy {
-    wall = polygon([[0.08 inch, 0.02 inch], [0.2 inch, 0.02 inch], [0.2 inch, 0.2 inch], [0.275 inch, 0.2 inch], [0.275 inch, 2.25 inch], [0.3 inch, 2.25 inch], [0.3 inch, 2.32 inch], [0.24 inch, 2.32 inch], [0.24 inch, 0.26 inch], [0.08 inch, 0.26 inch]])
+    wall = polygon([[0.04 inch, -0.15 inch], [0.079 inch, -0.15 inch], [0.0875 inch, 0.2 inch], [0.275 inch, 0.2 inch], [0.275 inch, 2.5 inch], [0.3 inch, 2.5 inch], [0.3 inch, 2.57 inch], [0.24 inch, 2.57 inch], [0.24 inch, 0.26 inch], [0.04 inch, 0.26 inch]])
   }
   barrel = revolve(half, axis: y)
   // Finger wings
-  sketch wing_plan on xz(-2.25 inch) {
+  sketch wing_plan on xz(-2.5 inch) {
     wing = slot(from: [-0.33 inch, 0], to: [0.33 inch, 0], width: 0.4 inch)
     bore = circle(d: 0.5 inch)
     outline = wing - bore

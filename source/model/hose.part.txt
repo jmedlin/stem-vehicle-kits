@@ -1,0 +1,15 @@
+partdown 3
+part "Hose" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#cfe3ea"
+  bought
+  designation "soft silicone tube, 4 mm ID x 6 mm OD, one 12 in piece for both syringes"
+  // rough: only the end of the hose, pushed 1/4 in over the tip. One long piece joins both syringes
+  sketch end on xz(-0.1 inch) {
+    outside = circle(d: 6 mm)
+    inside = circle(d: 4.2 mm)
+    ring = outside - inside
+  }
+  hose = extrude(end, 1 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

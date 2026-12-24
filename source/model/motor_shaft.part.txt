@@ -1,0 +1,15 @@
+partdown 3
+part "Motor shaft" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#fbfaf4"
+  bought
+  designation "comes with the motor"
+  // rough: the motor turns this. It sticks out 0.35 in on each side, with two flats 3.7 mm apart
+  sketch end on yz(-1.09 inch) {
+    round_shaft = circle(d: 5.4 mm)
+    flats = rect(3.7 mm, 8 mm)
+    shaft = round_shaft & flats
+  }
+  shaft = extrude(end, 1.44 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

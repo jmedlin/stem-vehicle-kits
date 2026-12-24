@@ -1,0 +1,1601 @@
+{
+ "assembly": "sail_car",
+ "title": "Sail Car",
+ "tagline": "Catch the wind and roll!",
+ "color": "#1f7fb8",
+ "pale": "#e8f4fb",
+ "hero": {
+  "view": {
+   "toward": [
+    1,
+    -0.8,
+    0.45
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Deck",
+   "count": 1,
+   "bodies": [
+    "deck"
+   ],
+   "view": {
+    "toward": [
+     0.25,
+     -0.6,
+     1
+    ]
+   }
+  },
+  {
+   "name": "Blue post",
+   "count": 1,
+   "bodies": [
+    "mast_step"
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "White block",
+   "count": 4,
+   "bodies": [
+    "block_fr"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.5
+    ]
+   },
+   "size": 0.8
+  },
+  {
+   "name": "White cup",
+   "count": 1,
+   "bodies": [
+    "sailor_cup"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.9
+    ]
+   },
+   "size": 0.8
+  },
+  {
+   "name": "Back wheel",
+   "count": 2,
+   "bodies": [
+    "rear_axle_right"
+   ]
+  },
+  {
+   "name": "Front wheel",
+   "count": 1,
+   "bodies": [
+    "front_wheel"
+   ]
+  },
+  {
+   "name": "Metal stick",
+   "count": 2,
+   "bodies": [
+    "rear_axle"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "White tube",
+   "count": 5,
+   "bodies": [
+    "rear_axle_tube_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.7
+  },
+  {
+   "name": "End cap",
+   "count": 2,
+   "bodies": [
+    "front_end_right"
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.6,
+     0.5
+    ]
+   },
+   "size": 0.7
+  },
+  {
+   "name": "Long mast",
+   "count": 1,
+   "bodies": [
+    "mast"
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "Wood stick",
+   "count": 2,
+   "bodies": [
+    "low_yard"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "Blue clip",
+   "count": 2,
+   "bodies": [
+    "low_clip"
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     0.7
+    ]
+   },
+   "size": 0.8
+  },
+  {
+   "name": "Sail",
+   "count": 1,
+   "bodies": [
+    "sail"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.25
+    ]
+   }
+  },
+  {
+   "name": "Small ball",
+   "count": 4,
+   "bodies": [
+    "low_cap_right"
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.6,
+     0.4
+    ]
+   },
+   "size": 0.6
+  },
+  {
+   "name": "Big ball",
+   "count": 1,
+   "bodies": [
+    "mast_cap"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     -0.5
+    ]
+   },
+   "size": 0.75
+  },
+  {
+   "name": "Screw",
+   "count": 12,
+   "bodies": [
+    "screw_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.6
+  },
+  {
+   "name": "Sailor",
+   "count": 1,
+   "bodies": [
+    "sailor"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  }
+ ],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "icon": "screwdriver"
+  },
+  {
+   "name": "Markers",
+   "icon": "marker"
+  }
+ ],
+ "steps": [
+  {
+   "need": [
+    [
+     "Deck",
+     1
+    ],
+    [
+     "White block",
+     2
+    ],
+    [
+     "Screw",
+     4
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.45
+    ]
+   },
+   "add": [
+    {
+     "body": "deck"
+    },
+    {
+     "body": "block_rr",
+     "from": [
+      0,
+      0,
+      -1.3
+     ]
+    },
+    {
+     "body": "block_rl",
+     "from": [
+      0,
+      0,
+      -1.3
+     ]
+    },
+    {
+     "body": "screw_5",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "body": "screw_6",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "body": "screw_7",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "body": "screw_8",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    }
+   ],
+   "pad": 0.13,
+   "labels": [
+    {
+     "text": "Back",
+     "at": [
+      0.6,
+      3.6,
+      1.41
+     ],
+     "move": [
+      10,
+      85
+     ]
+    },
+    {
+     "text": "Front",
+     "at": [
+      0,
+      -3.8,
+      1.45
+     ],
+     "move": [
+      -30,
+      100
+     ]
+    }
+   ],
+   "say": [
+    "The *front* has the big slot.",
+    "Hold a white block under two holes at the back.",
+    "Put in two screws. Do the other side too."
+   ],
+   "check": "The round ends point down."
+  },
+  {
+   "need": [
+    [
+     "White block",
+     2
+    ],
+    [
+     "Screw",
+     4
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.45
+    ]
+   },
+   "add": [
+    {
+     "body": "block_fr",
+     "from": [
+      0,
+      0,
+      -1.3
+     ]
+    },
+    {
+     "body": "block_fl",
+     "from": [
+      0,
+      0,
+      -1.3
+     ]
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "body": "screw_2",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "body": "screw_3",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "body": "screw_4",
+     "from": [
+      0,
+      0,
+      1.4
+     ]
+    }
+   ],
+   "say": [
+    "Now do the same thing at the front.",
+    "Put one block on each side of the slot."
+   ],
+   "check": "All four blocks are under the deck."
+  },
+  {
+   "need": [
+    [
+     "Blue post",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     1,
+     -0.4
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "mast_step",
+     "from": [
+      0,
+      0,
+      2.2
+     ]
+    },
+    {
+     "body": "screw_9",
+     "from": [
+      0,
+      0,
+      -1.8
+     ]
+    },
+    {
+     "body": "screw_10",
+     "from": [
+      0,
+      0,
+      -1.8
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "Side hole",
+     "at": [
+      0,
+      -0.02,
+      3.89
+     ],
+     "move": [
+      230,
+      10
+     ]
+    }
+   ],
+   "say": [
+    "Turn the deck *upside down*.",
+    "Hold the blue post under it, behind the slot.",
+    "The side hole faces the back. Put in two screws."
+   ],
+   "check": "The post does not wiggle."
+  },
+  {
+   "need": [
+    [
+     "White cup",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     1,
+     -0.75
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "sailor_cup",
+     "from": [
+      0,
+      0,
+      1.5
+     ]
+    },
+    {
+     "body": "screw_11",
+     "from": [
+      0,
+      0,
+      -1.8
+     ]
+    }
+   ],
+   "say": [
+    "Hold the white cup under the last hole.",
+    "Put in one screw from the other side."
+   ],
+   "check": "The cup opens away from the deck."
+  },
+  {
+   "need": [
+    [
+     "Metal stick",
+     1
+    ],
+    [
+     "White tube",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.75,
+     0.4
+    ]
+   },
+   "add": [
+    {
+     "body": [
+      "rear_axle",
+      "rear_axle_tube_1",
+      "rear_axle_tube_2",
+      "rear_axle_tube_3"
+     ],
+     "from": [
+      4.2,
+      0,
+      0
+     ],
+     "at": [
+      1.6,
+      2,
+      1
+     ],
+     "start": 0.3,
+     "end": 0.62
+    }
+   ],
+   "focus": [
+    "deck",
+    "rear_axle"
+   ],
+   "say": [
+    "Slide three white tubes on a metal stick.",
+    "Push it all through the two back blocks."
+   ],
+   "check": "The same amount pokes out on each side."
+  },
+  {
+   "need": [
+    [
+     "Back wheel",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.75,
+     0.4
+    ]
+   },
+   "add": [
+    {
+     "body": "rear_axle_right",
+     "from": [
+      2,
+      0,
+      0
+     ],
+     "at": [
+      1.6,
+      2,
+      1
+     ],
+     "start": 0.2,
+     "end": 0.7
+    },
+    {
+     "body": "rear_axle_left",
+     "from": [
+      -2,
+      0,
+      0
+     ],
+     "at": [
+      -1.6,
+      2,
+      1
+     ],
+     "start": 0.2,
+     "end": 0.7
+    }
+   ],
+   "focus": [
+    "deck",
+    "rear_axle_right",
+    "rear_axle_left"
+   ],
+   "say": [
+    "Put a back wheel on each end.",
+    "The hole faces the car.",
+    "Push both wheels until they *stop*."
+   ],
+   "check": "Give them a spin. They turn easily."
+  },
+  {
+   "need": [
+    [
+     "Metal stick",
+     1
+    ],
+    [
+     "Front wheel",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.55
+    ]
+   },
+   "hide": [
+    "mast_step",
+    "screw_9",
+    "screw_10",
+    "sailor_cup",
+    "screw_11",
+    "screw_12"
+   ],
+   "add": [
+    {
+     "body": "front_wheel"
+    },
+    {
+     "body": "front_axle",
+     "from": [
+      4,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      -2.6,
+      1
+     ],
+     "start": 0.12,
+     "end": 0.6
+    }
+   ],
+   "focus": [
+    "deck",
+    "front_axle"
+   ],
+   "say": [
+    "Hold the front wheel in the big slot.",
+    "Slide a metal stick through a front block.",
+    "Go through the wheel and the other block."
+   ],
+   "check": "The wheel sits in the middle."
+  },
+  {
+   "need": [
+    [
+     "White tube",
+     2
+    ],
+    [
+     "End cap",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.9,
+     0.35
+    ]
+   },
+   "focus": [
+    "block_fr",
+    "block_fl",
+    "front_end_right",
+    "front_end_left",
+    "front_wheel"
+   ],
+   "pad": 0.05,
+   "add": [
+    {
+     "body": "front_axle_tube_2",
+     "from": [
+      1.2,
+      0,
+      0
+     ],
+     "start": 0.05,
+     "end": 0.6
+    },
+    {
+     "body": "front_axle_tube_1",
+     "from": [
+      -1.2,
+      0,
+      0
+     ],
+     "start": 0.05,
+     "end": 0.6
+    },
+    {
+     "body": "front_end_right",
+     "from": [
+      1.9,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "front_end_left",
+     "from": [
+      -1.9,
+      0,
+      0
+     ],
+     "arrow": false
+    }
+   ],
+   "say": [
+    "Put a white tube on each end.",
+    "Push it *through the block*.",
+    "Then push an end cap on each end."
+   ],
+   "check": "No metal shows at the ends."
+  },
+  {
+   "need": [
+    [
+     "Long mast",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.8,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "mast",
+     "from": [
+      0,
+      0,
+      1.7
+     ],
+     "at": [
+      0,
+      -0.6,
+      5.6
+     ],
+     "start": 0.1,
+     "end": 0.9
+    }
+   ],
+   "say": [
+    "Push the long mast down into the blue post.",
+    "Stop when it will not go any lower."
+   ],
+   "check": "The mast stands up straight."
+  },
+  {
+   "need": [
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.8,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "screw_12",
+     "from": [
+      0,
+      1.5,
+      0
+     ]
+    }
+   ],
+   "focus": [
+    "mast_step",
+    "screw_12",
+    "sailor_cup",
+    "rear_axle_right"
+   ],
+   "pad": 0.08,
+   "say": [
+    "Find the hole in the side of the blue post.",
+    "Put in a screw. Turn it until it is snug."
+   ],
+   "check": "Pull up on the mast. It does not come out."
+  },
+  {
+   "need": [
+    [
+     "Blue clip",
+     2
+    ],
+    [
+     "Wood stick",
+     2
+    ]
+   ],
+   "with": [],
+   "times": 2,
+   "also": [
+    "high_clip",
+    "high_yard"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "low_clip"
+    },
+    {
+     "body": "low_yard",
+     "from": [
+      3.6,
+      0,
+      0
+     ],
+     "at": [
+      0.6,
+      -0.82,
+      3.25
+     ],
+     "start": 0.05,
+     "end": 0.55
+    }
+   ],
+   "say": [
+    "Push a wood stick through the side of a clip.",
+    "Stop when the clip is in the *middle*.",
+    "Make two of these."
+   ],
+   "check": "Both ends of the stick are the same."
+  },
+  {
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     0.45
+    ]
+   },
+   "hide": [
+    "low_clip",
+    "low_yard",
+    "high_clip",
+    "high_yard"
+   ],
+   "add": [
+    {
+     "body": [
+      "low_clip",
+      "low_yard"
+     ],
+     "from": [
+      0,
+      0,
+      6.4
+     ],
+     "arrow": false
+    },
+    {
+     "body": [
+      "high_clip",
+      "high_yard"
+     ],
+     "from": [
+      0,
+      0,
+      2.5
+     ],
+     "at": [
+      0,
+      -0.7,
+      7.9
+     ],
+     "start": 0.1,
+     "end": 0.9
+    }
+   ],
+   "say": [
+    "Slide both clips down the mast.",
+    "The wood sticks go in *front* of the mast.",
+    "Put one down low and one up high."
+   ],
+   "check": "Both sticks point the same way."
+  },
+  {
+   "need": [
+    [
+     "Sail",
+     1
+    ],
+    [
+     "Markers",
+     0
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": "sail",
+     "from": [
+      0,
+      -2.4,
+      0
+     ],
+     "color": "#1e1a18"
+    }
+   ],
+   "say": [
+    "Draw a picture on the sail.",
+    "Bend it so the middle points to the front.",
+    "Poke the wood sticks through the four holes."
+   ],
+   "check": "The sail is curved like a big belly."
+  },
+  {
+   "need": [
+    [
+     "Small ball",
+     4
+    ],
+    [
+     "Big ball",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": "low_cap_right",
+     "from": [
+      1.5,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "high_cap_right",
+     "from": [
+      1.5,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "low_cap_left",
+     "from": [
+      -1.5,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "high_cap_left",
+     "from": [
+      -1.5,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "mast_cap",
+     "from": [
+      0,
+      0,
+      1.5
+     ]
+    }
+   ],
+   "say": [
+    "Push a small ball on each wood stick end.",
+    "Push the big ball on top of the mast."
+   ],
+   "check": "Every stick end has a soft ball."
+  },
+  {
+   "need": [
+    [
+     "Sailor",
+     1
+    ],
+    [
+     "Markers",
+     0
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.9,
+     0.8,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": "sailor",
+     "from": [
+      0,
+      0,
+      2.2
+     ]
+    }
+   ],
+   "focus": [
+    "deck",
+    "sailor",
+    "rear_axle_right"
+   ],
+   "pad": 0.12,
+   "say": [
+    "Draw a face on the sailor.",
+    "Push the sailor into the white cup."
+   ],
+   "check": "The sailor stays in when you roll the car."
+  }
+ ],
+ "go": {
+  "title": "Catch the wind!",
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.45
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      0,
+      6.3,
+      4.5
+     ],
+     "to": [
+      0,
+      3.6,
+      4.5
+     ],
+     "color": "#2f59b8"
+    },
+    {
+     "from": [
+      2.2,
+      -3.4,
+      0.1
+     ],
+     "to": [
+      2.2,
+      -6.2,
+      0.1
+     ],
+     "color": "#2c7a3f"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Wind",
+     "at": [
+      0,
+      5.4,
+      4.5
+     ],
+     "move": [
+      10,
+      -80
+     ]
+    },
+    {
+     "text": "Go!",
+     "at": [
+      2.2,
+      -5,
+      0.1
+     ],
+     "move": [
+      100,
+      45
+     ]
+    }
+   ],
+   "pad": 0.1
+  },
+  "say": [
+   "Set the car on a smooth, clear floor.",
+   "Put a fan *behind* the car, 3 big steps away.",
+   "Point the front away from the fan.",
+   "Turn the fan on low. Let go!"
+  ],
+  "safe": [
+   "*Stay safe:* Keep fingers and hair away from the fan.",
+   "Keep your face away from the tall mast.",
+   "Do not run after the car."
+  ]
+ },
+ "why": {
+  "title": "Why does it go?",
+  "say": [
+   "Wind is air that moves.",
+   "The sail stops the wind. The wind *pushes* on the sail.",
+   "That push is a *force*. It rolls the car.",
+   "A bigger push makes the car go faster."
+  ]
+ },
+ "test": {
+  "head": [
+   "Fan speed",
+   "My guess",
+   "How far it went"
+  ],
+  "rows": [
+   [
+    "Low",
+    "",
+    ""
+   ],
+   [
+    "Medium",
+    "",
+    ""
+   ],
+   [
+    "High",
+    "",
+    ""
+   ]
+  ],
+  "ask": "What happens when the wind is stronger?"
+ },
+ "fix": [
+  [
+   "It does not move.",
+   "Move the fan closer. Spin each wheel to check it is free."
+  ],
+  [
+   "It turns to one side.",
+   "Make the wood sticks straight across. Check the front caps."
+  ],
+  [
+   "It tips over.",
+   "Slide the sail lower. Turn the fan down."
+  ],
+  [
+   "The sail slips down.",
+   "Push the clips back up. Turn each one a bit."
+  ],
+  [
+   "A wheel rubs.",
+   "Pull it out a tiny bit."
+  ]
+ ],
+ "buy": [
+  {
+   "name": "Metal stick",
+   "spec": "Steel rod, 3 x 100 mm, 304 stainless, sold ready cut",
+   "price": "$9.88 for 20 (49¢ each)"
+  },
+  {
+   "name": "White tube",
+   "spec": "PTFE tube for 3D printers, 3 mm inside, 4 mm outside, cut to 25 mm",
+   "price": "Tube you have, 125 mm per kit",
+   "way": "Buy, then cut"
+  },
+  {
+   "name": "Screw",
+   "spec": "M3 x 12 mm button head, takes a 2 mm hex driver",
+   "price": "$9.34 for 100 (9¢ each)"
+  },
+  {
+   "name": "Sailor",
+   "spec": "Wooden peg doll, up to 5/8 in wide",
+   "price": "About 32¢ (similar doll)"
+  },
+  {
+   "name": "Long mast",
+   "spec": "Wood dowel, 3/16 in, cut to 7.2 in",
+   "price": "18¢ for a 12 in dowel",
+   "way": "Buy, then cut"
+  },
+  {
+   "name": "Wood stick",
+   "spec": "Wood dowel, 3/16 in, cut to 5.04 in. One dowel makes both",
+   "price": "18¢ for a 12 in dowel",
+   "way": "Buy, then cut"
+  },
+  {
+   "name": "Sail",
+   "spec": "65 lb card, $5.27 for 50 sheets (11¢ each)",
+   "way": "Buy, then cut",
+   "file": "sail-template.pdf"
+  }
+ ],
+ "cost": "Bought parts come to about *$2.90* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver, markers, and a fan with a guard.",
+ "grownups": {
+  "ready": [
+   "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Laser cut *laser/sheet-1* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Cut five 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
+   "Start every screw hole for the kids: drive a screw into each block, the blue post and the cup, then take it out.",
+   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
+   "Add a brim to the small balls, since they barely touch the bed.",
+   "Cut the dowels: one at 7.2 in and two at 5.04 in. Two 12 in dowels make one kit. Sand the ends smooth.",
+   "Print page 2 of *sail-template.pdf* right onto the card at 100%, and cut it out. Then punch the four holes.",
+   "Pack the parts in a bag, using the counts on page 2."
+  ],
+  "watch": [
+   "*Small parts.* Screws, caps, balls, tubes and the sailor are choking hazards. Keep the kit away from children under 3.",
+   "*Stick ends.* The soft balls are meant to cover every wood end, and they can pull off. Check them before each run.",
+   "*The fan.* Use one with a guard and a steady base. Keep the cord out of the path.",
+   "*Metal ends.* They are bare until steps 6 and 8, so check them for burrs before you pack.",
+   "*Strong hands.* Wheels, clips and the first turns of a screw can be hard for small hands.",
+   "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
+  ]
+ },
+ "instructor": {
+  "facts": [
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
+   "*Time:* plan 60 minutes. This is a guess until your first class",
+   "*Groups:* one kit for each child or pair, and one fan for each track",
+   "*Room:* 10 ft of smooth, clear floor near an outlet"
+  ],
+  "idea": "Moving air pushes on whatever gets in its way. The sail catches that push and passes it to the car. How big the push is depends on how fast the air moves, and on the size and angle of the sail.",
+  "goals": [
+   "Explain that wind is moving air, and that it can push things.",
+   "Say what forces act on the car: the push of the wind, and friction.",
+   "Run a fair test: change one thing and keep the rest the same.",
+   "Measure distance and use a table to compare.",
+   "Improve a design after testing it."
+  ],
+  "words": [
+   [
+    "Wind",
+    "Moving air"
+   ],
+   [
+    "Force",
+    "A push or a pull"
+   ],
+   [
+    "Friction",
+    "A rubbing force that slows sliding. It also lets wheels grip"
+   ],
+   [
+    "Drag",
+    "The push of air against something. On a sail, it helps"
+   ],
+   [
+    "Mast",
+    "The tall pole that holds a sail"
+   ],
+   [
+    "Angle",
+    "How far something is turned"
+   ],
+   [
+    "Axle",
+    "The stick that a wheel turns on, or turns with"
+   ],
+   [
+    "Bushing",
+    "A slippery sleeve that lets an axle spin easily. Here, the white tubes"
+   ]
+  ],
+  "standards": [
+   "*3-PS2-1:* test how balanced and unbalanced forces change motion",
+   "*3-PS2-2:* measure motion and use the pattern to predict",
+   "*4-PS3-4:* design, test and improve a device that changes energy from one form to another",
+   "*3-5-ETS1-2:* compare several answers to a design problem",
+   "*3-5-ETS1-3:* run fair tests to find what to improve"
+  ],
+  "lesson": [
+   [
+    "5 min",
+    "Hook",
+    "Wave a sheet of card at a paper cup. Ask what pushed it."
+   ],
+   [
+    "5 min",
+    "Sort",
+    "Kids match their parts to page 2."
+   ],
+   [
+    "25 min",
+    "Build",
+    "Kids follow the guide. Check the wheels spin at steps 6 and 8."
+   ],
+   [
+    "15 min",
+    "Test",
+    "One car at a time in front of each fan. Mark each stop with tape, and measure."
+   ],
+   [
+    "10 min",
+    "Share",
+    "Compare tables. Pick one change to try next, and say why."
+   ]
+  ],
+  "ask": [
+   [
+    "What pushes the car?",
+    "Moving air pushes on the sail"
+   ],
+   [
+    "What slows it down?",
+    "Friction, and less wind far from the fan"
+   ],
+   [
+    "Why does the sail curve?",
+    "A curved sail catches air. The wind also pushes it into that shape"
+   ],
+   [
+    "What if the sail is turned sideways?",
+    "It catches less wind, so the push is smaller"
+   ],
+   [
+    "Why might it tip?",
+    "The push is up high, but the wheels are down low"
+   ]
+  ],
+  "levels": [
+   "*Easier:* hand out the deck with the blocks already on.",
+   "*Easier:* only compare the fan on low with the fan on high.",
+   "*Harder:* run each test three times, and find the middle result.",
+   "*Harder:* time the car over 6 ft, and work out its speed."
+  ],
+  "fair": "Change one thing at a time. Use the same start line, the same floor and the same fan spot. Run each setup three times, since no two rolls match.",
+  "labels": [
+   {
+    "text": "Sail high or low",
+    "at": [
+     1.9,
+     -0.9,
+     7.4
+    ],
+    "move": [
+     230,
+     -20
+    ]
+   },
+   {
+    "text": "Sail angle",
+    "at": [
+     -1.6,
+     -1.2,
+     5.5
+    ],
+    "move": [
+     -200,
+     -20
+    ]
+   },
+   {
+    "text": "Sailor in or out",
+    "at": [
+     0,
+     1,
+     3
+    ],
+    "move": [
+     260,
+     -40
+    ]
+   }
+  ],
+  "picture": {
+   "pad": 0.1
+  },
+  "experiments": [
+   [
+    "Wind",
+    "Fan on low, medium, then high",
+    "Distance",
+    "Faster air pushes harder, so it should go farther. It may tip on high"
+   ],
+   [
+    "Fan spot",
+    "Start 2, 4, then 6 ft away",
+    "Distance",
+    "Air slows as it spreads out, so the push should be smaller"
+   ],
+   [
+    "Sail angle",
+    "Turn both clips a little, then a lot",
+    "Distance, and which way it goes",
+    "A turned sail catches less wind, and pushes the car to one side"
+   ],
+   [
+    "Sail height",
+    "Slide the clips down, then test again",
+    "Distance, and does it tip",
+    "A low sail should tip less. The bottom clip can go no lower than the blue post"
+   ],
+   [
+    "Weight",
+    "Take the sailor out",
+    "Distance",
+    "A lighter car should start faster"
+   ],
+   [
+    "No sail",
+    "Take the balls and the sail off",
+    "Distance",
+    "Almost no push. This shows what the sail does"
+   ]
+  ],
+  "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
+  "extra": [
+   [
+    "Other sail shapes",
+    "More card. Keep the four holes in the same place",
+    "How area and shape change the push"
+   ],
+   [
+    "Other sail stuff",
+    "Foil, plastic bag or cloth, cut to the same size",
+    "Which materials catch or leak air"
+   ],
+   [
+    "A bigger sail",
+    "Longer wood sticks, and a longer mast",
+    "More push, but it tips sooner"
+   ],
+   [
+    "A wider car",
+    "A new deck, and longer metal sticks",
+    "Why a wide base is harder to tip"
+   ]
+  ],
+  "record": {
+   "note": "Copy this table to the board, one row for each kit.",
+   "head": [
+    "Name",
+    "What I changed",
+    "Run 1",
+    "Run 2",
+    "Run 3",
+    "Middle"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "help": [
+   "*Steps 1 to 4, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
+   "*Step 6, wheels:* a snug wheel may need a push against the table.",
+   "*Step 7, front wheel:* one hand holds the wheel while the other pushes the stick. A partner can help.",
+   "*Step 11, clips:* pushing a wood stick through soft plastic takes strong fingers. Twist it.",
+   "*Step 13, sail:* four holes have to go on together. Start with the bottom stick."
+  ],
+  "before": [
+   "Build one kit yourself. Nobody has built or tested this design yet.",
+   "Have someone qualified check the design before children use it.",
+   "Screws, caps, balls, tubes and the sailor are small parts. They are choking hazards for children under 3.",
+   "Check that a soft ball is on every wood end before each run. Keep faces away from the mast.",
+   "Use a fan with a guard, and keep hair and fingers away from it."
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Wire clip" {
+  mass 7 g
+  color "#c3c8cc"
+  bought
+  designation "5-hole lever connector, 28 to 12 AWG, 26.6 x 20.5 x 14.5 mm"
+  // rough: the wires go in at the front, toward -Y. Each orange lever locks one wire
+  sketch plan on xy { outline = rect(26.6 mm, 20.5 mm, corner: 0.03 inch) }
+  body = extrude(plan, 13.5 mm)
+  sketch hole_plan on xz(10.3 mm) { holes = repeat(rect(3.4 mm, 3.4 mm, center: [0, 5 mm]), at: row(from: [-10 mm, 0], to: [10 mm, 0], count: 5)) }
+  holes = cut(hole_plan, depth: 9 mm)
+  sketch lever_plan on xy(13.4 mm) { levers = repeat(rect(4 mm, 13 mm, center: [0, 2 mm]), at: row(from: [-10 mm, 0], to: [10 mm, 0], count: 5)) }
+  levers = extrude(lever_plan, 1.1 mm)
+  color levers.end "#f08a24"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

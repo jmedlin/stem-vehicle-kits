@@ -1,0 +1,1732 @@
+{
+ "assembly": "locomotive",
+ "title": "Side-Rod Train",
+ "tagline": "Watch the wheels work together!",
+ "color": "#2f59b8",
+ "pale": "#eaeffa",
+ "hero": {
+  "view": {
+   "toward": [
+    1,
+    -0.85,
+    0.5
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Side",
+   "count": 2,
+   "bodies": [
+    "side_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.15,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "Deck",
+   "count": 1,
+   "bodies": [
+    "deck"
+   ],
+   "view": {
+    "toward": [
+     0.25,
+     -0.6,
+     1
+    ]
+   }
+  },
+  {
+   "name": "Cab wall",
+   "count": 1,
+   "bodies": [
+    "cab_wall"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.3
+    ]
+   }
+  },
+  {
+   "name": "Roof",
+   "count": 1,
+   "bodies": [
+    "roof"
+   ],
+   "view": {
+    "toward": [
+     0.25,
+     -0.6,
+     1
+    ]
+   }
+  },
+  {
+   "name": "Boiler",
+   "count": 1,
+   "bodies": [
+    "boiler"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "Plow",
+   "count": 1,
+   "bodies": [
+    "cowcatcher"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "Chimney",
+   "count": 1,
+   "bodies": [
+    "chimney"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.85
+  },
+  {
+   "name": "Dome",
+   "count": 1,
+   "bodies": [
+    "dome"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.7
+  },
+  {
+   "name": "Wheel",
+   "count": 6,
+   "bodies": [
+    "axle_1_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.6,
+     0.45
+    ]
+   }
+  },
+  {
+   "name": "Side bar",
+   "count": 2,
+   "bodies": [
+    "rod_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "Sleeve",
+   "count": 6,
+   "bodies": [
+    "sleeve_right_1"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.5
+    ]
+   },
+   "size": 0.65
+  },
+  {
+   "name": "Metal stick",
+   "count": 3,
+   "bodies": [
+    "axle_1"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "White tube",
+   "count": 9,
+   "bodies": [
+    "axle_1_tube_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.7
+  },
+  {
+   "name": "White post",
+   "count": 2,
+   "bodies": [
+    "standoff_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.9
+  },
+  {
+   "name": "White cup",
+   "count": 1,
+   "bodies": [
+    "engineer_cup"
+   ],
+   "view": {
+    "toward": [
+     0.6,
+     -1,
+     0.9
+    ]
+   },
+   "size": 0.8
+  },
+  {
+   "name": "Blue cap",
+   "count": 2,
+   "bodies": [
+    "cap_1"
+   ],
+   "size": 0.7
+  },
+  {
+   "name": "Screw",
+   "count": 15,
+   "bodies": [
+    "screw_1"
+   ],
+   "view": {
+    "toward": [
+     0.7,
+     -1,
+     0.5
+    ]
+   },
+   "size": 0.6
+  },
+  {
+   "name": "Driver",
+   "count": 1,
+   "bodies": [
+    "engineer"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  }
+ ],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "icon": "screwdriver"
+  },
+  {
+   "name": "Markers",
+   "icon": "marker"
+  }
+ ],
+ "steps": [
+  {
+   "need": [
+    [
+     "Boiler",
+     1
+    ],
+    [
+     "Deck",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "boiler"
+    },
+    {
+     "body": "deck",
+     "from": [
+      0,
+      0,
+      -1.1
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_13",
+     "from": [
+      0,
+      0,
+      -2.6
+     ],
+     "start": 0.15,
+     "end": 0.55
+    },
+    {
+     "body": "screw_14",
+     "from": [
+      0,
+      0,
+      -2.6
+     ],
+     "start": 0.15,
+     "end": 0.55
+    }
+   ],
+   "labels": [
+    {
+     "text": "Lamp",
+     "at": [
+      0,
+      -2.8,
+      2.45
+     ],
+     "move": [
+      150,
+      -30
+     ]
+    }
+   ],
+   "say": [
+    "Turn the boiler *upside down*. Lay the deck on it.",
+    "Match up the two holes under the boiler.",
+    "Put in two screws."
+   ],
+   "check": "You can see one empty hole in the deck."
+  },
+  {
+   "need": [
+    [
+     "White cup",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.7,
+     -0.9
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "add": [
+    {
+     "body": "engineer_cup",
+     "from": [
+      0,
+      0,
+      1.5
+     ]
+    },
+    {
+     "body": "screw_15",
+     "from": [
+      0,
+      0,
+      -1.7
+     ]
+    }
+   ],
+   "say": [
+    "Hold the white cup under the empty hole.",
+    "Put in one screw from the other side."
+   ],
+   "check": "The cup and the boiler are on the same side."
+  },
+  {
+   "need": [
+    [
+     "Chimney",
+     1
+    ],
+    [
+     "Dome",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "chimney",
+     "from": [
+      0,
+      0,
+      1.6
+     ]
+    },
+    {
+     "body": "dome",
+     "from": [
+      0,
+      0,
+      1.6
+     ]
+    }
+   ],
+   "say": [
+    "Turn it right side up.",
+    "Push the chimney in the hole near the lamp.",
+    "Push the dome in the other hole."
+   ],
+   "check": "They stay in when you tip it."
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ],
+    [
+     "White post",
+     2
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.55
+    ]
+   },
+   "hide": [
+    "boiler",
+    "screw_13",
+    "screw_14",
+    "deck",
+    "engineer_cup",
+    "screw_15",
+    "chimney",
+    "dome"
+   ],
+   "add": [
+    {
+     "body": "side_right"
+    },
+    {
+     "body": "standoff_1",
+     "from": [
+      -2.3,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "standoff_2",
+     "from": [
+      -2.3,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_7",
+     "from": [
+      1.6,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_9",
+     "from": [
+      1.6,
+      0,
+      0
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "text": "Front",
+     "at": [
+      1.36,
+      -2.9,
+      1.6
+     ],
+     "move": [
+      -130,
+      80
+     ]
+    }
+   ],
+   "say": [
+    "Hold a white post behind a small hole.",
+    "Put a screw in from the other side.",
+    "Do this for both posts."
+   ],
+   "check": "The front hole is still empty."
+  },
+  {
+   "need": [
+    [
+     "Plow",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.55
+    ]
+   },
+   "hide": [
+    "boiler",
+    "screw_13",
+    "screw_14",
+    "deck",
+    "engineer_cup",
+    "screw_15",
+    "chimney",
+    "dome"
+   ],
+   "add": [
+    {
+     "body": "cowcatcher",
+     "from": [
+      -2.2,
+      0,
+      0
+     ],
+     "at": [
+      -0.2,
+      -3,
+      0.9
+     ]
+    },
+    {
+     "body": "screw_11",
+     "from": [
+      1.6,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Hold the plow behind the front hole.",
+    "The pointy end faces the front.",
+    "Put a screw in from the other side."
+   ],
+   "check": "The plow is low, near the floor."
+  },
+  {
+   "view": {
+    "toward": [
+     -1,
+     -0.8,
+     0.7
+    ]
+   },
+   "hide": [
+    "boiler",
+    "screw_13",
+    "screw_14",
+    "deck",
+    "engineer_cup",
+    "screw_15",
+    "chimney",
+    "dome"
+   ],
+   "add": [
+    {
+     "body": [
+      "boiler",
+      "screw_13",
+      "screw_14",
+      "deck",
+      "engineer_cup",
+      "screw_15",
+      "chimney",
+      "dome"
+     ],
+     "from": [
+      -3.4,
+      0,
+      0
+     ],
+     "at": [
+      -0.6,
+      -0.2,
+      1.7
+     ],
+     "start": 0.3,
+     "end": 0.9,
+     "color": "#1e1a18"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Lamp in front",
+     "at": [
+      -3.4,
+      -2.8,
+      2.5
+     ],
+     "move": [
+      130,
+      60
+     ]
+    }
+   ],
+   "say": [
+    "Push the deck’s tabs into the three slots.",
+    "The lamp faces the *front*."
+   ],
+   "check": "There is no gap by the deck."
+  },
+  {
+   "need": [
+    [
+     "Cab wall",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.8,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "cab_wall",
+     "from": [
+      -2.4,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Find the two tall slots behind the boiler.",
+    "Push the cab wall’s tabs into them.",
+    "The two round windows go up high."
+   ],
+   "check": "The wall stands on the deck."
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.8,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": "side_left",
+     "from": [
+      -2.6,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Line up all the tabs with the slots.",
+    "Start at one end and press the side on *flat*."
+   ],
+   "check": "All five tabs poke through."
+  },
+  {
+   "need": [
+    [
+     "Screw",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.8,
+     0.5
+    ]
+   },
+   "add": [
+    {
+     "body": "screw_12",
+     "from": [
+      -1.7,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_8",
+     "from": [
+      -1.7,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_10",
+     "from": [
+      -1.7,
+      0,
+      0
+     ]
+    }
+   ],
+   "say": [
+    "Put a screw in each small hole.",
+    "Turn all three until they are snug."
+   ],
+   "check": "Give it a wiggle. It feels strong."
+  },
+  {
+   "need": [
+    [
+     "Metal stick",
+     3
+    ],
+    [
+     "White tube",
+     9
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": [
+      "axle_1",
+      "axle_1_tube_1",
+      "axle_1_tube_2",
+      "axle_1_tube_3"
+     ],
+     "from": [
+      3.6,
+      0,
+      0
+     ],
+     "at": [
+      1.4,
+      -1.5,
+      0.75
+     ],
+     "start": 0.18,
+     "end": 0.5
+    },
+    {
+     "body": [
+      "axle_2",
+      "axle_2_tube_1",
+      "axle_2_tube_2",
+      "axle_2_tube_3"
+     ],
+     "from": [
+      3.6,
+      0,
+      0
+     ],
+     "at": [
+      1.4,
+      0.2,
+      0.75
+     ],
+     "start": 0.18,
+     "end": 0.5
+    },
+    {
+     "body": [
+      "axle_3",
+      "axle_3_tube_1",
+      "axle_3_tube_2",
+      "axle_3_tube_3"
+     ],
+     "from": [
+      3.6,
+      0,
+      0
+     ],
+     "at": [
+      1.4,
+      1.9,
+      0.75
+     ],
+     "start": 0.18,
+     "end": 0.5
+    }
+   ],
+   "say": [
+    "Slide three white tubes on each metal stick.",
+    "Push each stick through a pair of big holes."
+   ],
+   "check": "The same amount pokes out on each side."
+  },
+  {
+   "need": [
+    [
+     "Wheel",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.6,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": "axle_1_right",
+     "from": [
+      2.2,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      -1.5,
+      0.75
+     ],
+     "start": 0.25,
+     "end": 0.72
+    },
+    {
+     "body": "axle_2_right",
+     "from": [
+      2.2,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      0.2,
+      0.75
+     ],
+     "start": 0.25,
+     "end": 0.72
+    },
+    {
+     "body": "axle_3_right",
+     "from": [
+      2.2,
+      0,
+      0
+     ],
+     "at": [
+      1.5,
+      1.9,
+      0.75
+     ],
+     "start": 0.25,
+     "end": 0.72
+    }
+   ],
+   "say": [
+    "Do one side first. The *big* hole faces the train.",
+    "Push on three wheels until they stop.",
+    "Turn each one so its *small* hole is on top."
+   ],
+   "check": "All three small holes are at the top."
+  },
+  {
+   "need": [
+    [
+     "Side bar",
+     1
+    ],
+    [
+     "Sleeve",
+     3
+    ],
+    [
+     "Screw",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.6,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": "rod_right",
+     "from": [
+      0.6,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "sleeve_right_1",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "sleeve_right_2",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "sleeve_right_3",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "body": "screw_2",
+     "from": [
+      3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "body": "screw_3",
+     "from": [
+      3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    }
+   ],
+   "say": [
+    "Push a sleeve into each hole of a side bar.",
+    "Hold the bar over the three small holes.",
+    "Put in three screws until they are *snug*."
+   ],
+   "check": "Turn one wheel. The bar goes around."
+  },
+  {
+   "need": [
+    [
+     "Wheel",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.6,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": "axle_1_left",
+     "from": [
+      -2.2,
+      0,
+      0
+     ],
+     "at": [
+      -1.5,
+      -1.5,
+      0.75
+     ],
+     "start": 0.25,
+     "end": 0.72
+    },
+    {
+     "body": "axle_2_left",
+     "from": [
+      -2.2,
+      0,
+      0
+     ],
+     "at": [
+      -1.5,
+      0.2,
+      0.75
+     ],
+     "start": 0.25,
+     "end": 0.72
+    },
+    {
+     "body": "axle_3_left",
+     "from": [
+      -2.2,
+      0,
+      0
+     ],
+     "at": [
+      -1.5,
+      1.9,
+      0.75
+     ],
+     "start": 0.25,
+     "end": 0.72
+    }
+   ],
+   "labels": [
+    {
+     "text": "Small hole",
+     "at": [
+      -4.2,
+      0.62,
+      0.75
+     ],
+     "move": [
+      70,
+      -190
+     ]
+    }
+   ],
+   "say": [
+    "Turn the train around. Push on three wheels.",
+    "Turn each one so its small hole points *back*."
+   ],
+   "check": "All three small holes point the same way."
+  },
+  {
+   "need": [
+    [
+     "Side bar",
+     1
+    ],
+    [
+     "Sleeve",
+     3
+    ],
+    [
+     "Screw",
+     3
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.6,
+     0.35
+    ]
+   },
+   "add": [
+    {
+     "body": "rod_left",
+     "from": [
+      -0.6,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "sleeve_left_1",
+     "from": [
+      -1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "sleeve_left_2",
+     "from": [
+      -1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "sleeve_left_3",
+     "from": [
+      -1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_4",
+     "from": [
+      -3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "body": "screw_5",
+     "from": [
+      -3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "body": "screw_6",
+     "from": [
+      -3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.45
+    }
+   ],
+   "say": [
+    "Put three sleeves in the last side bar.",
+    "Twist a wheel if a hole does not line up.",
+    "Put in three screws until they are snug."
+   ],
+   "check": "Roll the train. All six wheels turn together."
+  },
+  {
+   "need": [
+    [
+     "Driver",
+     1
+    ],
+    [
+     "Markers",
+     0
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     1,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "engineer",
+     "from": [
+      0,
+      1.9,
+      1.1
+     ]
+    }
+   ],
+   "focus": [
+    "cab_wall",
+    "engineer",
+    "axle_3_right",
+    "axle_3_left",
+    "side_right"
+   ],
+   "pad": 0.06,
+   "say": [
+    "Draw a face on the driver.",
+    "Push the driver into the white cup."
+   ],
+   "check": "The driver looks out at the boiler."
+  },
+  {
+   "need": [
+    [
+     "Roof",
+     1
+    ],
+    [
+     "Blue cap",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "roof",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "arrow": false
+    },
+    {
+     "body": "cap_1",
+     "from": [
+      0,
+      0,
+      2.3
+     ]
+    },
+    {
+     "body": "cap_2",
+     "from": [
+      0,
+      0,
+      2.3
+     ]
+    }
+   ],
+   "say": [
+    "Set the roof on the two tall tabs.",
+    "Push a blue cap onto each tab."
+   ],
+   "check": "The roof stays on when you tap it."
+  }
+ ],
+ "go": {
+  "title": "All aboard!",
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.4
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      2.7,
+      -1.6,
+      0.1
+     ],
+     "to": [
+      2.7,
+      -5,
+      0.1
+     ],
+     "color": "#2c7a3f"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Push!",
+     "at": [
+      2.7,
+      -3.8,
+      0.1
+     ],
+     "move": [
+      120,
+      10
+     ]
+    },
+    {
+     "text": "Side bar",
+     "at": [
+      2.17,
+      -0.6,
+      1.17
+     ],
+     "move": [
+      190,
+      95
+     ]
+    }
+   ],
+   "pad": 0.1
+  },
+  "say": [
+   "Set the train on a smooth floor or table.",
+   "Hold the cab and push it *slowly*.",
+   "Watch the side bars go around.",
+   "Now lift the train up. Turn just *one* wheel.",
+   "How many wheels turn?"
+  ],
+  "safe": [
+   "*Stay safe:* Keep fingers away from the moving bars.",
+   "Keep hair and sleeves away from the wheels."
+  ]
+ },
+ "why": {
+  "title": "Why do they turn together?",
+  "say": [
+   "Each side bar holds three wheels.",
+   "When one wheel turns, it *pushes* the bar.",
+   "The bar pushes the other wheels, so they turn too.",
+   "Parts that pass on a push are called a *linkage*. Real steam trains had side bars like these."
+  ]
+ },
+ "test": {
+  "head": [
+   "Side bars",
+   "My guess",
+   "Wheels that turn"
+  ],
+  "rows": [
+   [
+    "Two bars",
+    "",
+    ""
+   ],
+   [
+    "One bar",
+    "",
+    ""
+   ],
+   [
+    "No bars",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Lift the train and turn one front wheel each time. What did you find?"
+ },
+ "fix": [
+  [
+   "The wheels are stuck.",
+   "Look for a crooked sleeve. Take out its screw and push it flat."
+  ],
+  [
+   "The bar will not fit.",
+   "Twist the wheels until the small holes line up."
+  ],
+  [
+   "A bar bumps the wheel.",
+   "Check that all three small holes point the same way."
+  ],
+  [
+   "A wheel falls off.",
+   "Push it back on until it stops."
+  ],
+  [
+   "The side will not go flat.",
+   "Look for a tab that missed its slot."
+  ]
+ ],
+ "buy": [
+  {
+   "name": "Metal stick",
+   "spec": "Steel rod, 3 x 100 mm, 304 stainless, sold ready cut",
+   "price": "$9.88 for 20 (49¢ each)"
+  },
+  {
+   "name": "White tube",
+   "spec": "PTFE tube for 3D printers, 3 mm inside, 4 mm outside, cut to 25 mm",
+   "price": "Tube you have, 225 mm per kit",
+   "way": "Buy, then cut"
+  },
+  {
+   "name": "Screw",
+   "spec": "M3 x 12 mm button head, takes a 2 mm hex driver",
+   "price": "$9.34 for 100 (9¢ each)"
+  },
+  {
+   "name": "Driver",
+   "spec": "Wooden peg doll, up to 5/8 in wide",
+   "price": "About 32¢ (similar doll)"
+  }
+ ],
+ "cost": "Bought parts come to about *$3.20* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver and markers.",
+ "grownups": {
+  "ready": [
+   "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Laser cut *laser/sheet-1 and laser/sheet-2* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Cut nine 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
+   "Start every screw hole for the kids: drive a screw into each post end, the boiler, the plow, the cup and the wheels, then take it out.",
+   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
+   "Try one sleeve in a side bar. It should turn freely. If it is tight, print it 2% smaller.",
+   "The plow and the dome need supports, which are already on in the print files. Add a brim to the two white posts: they print standing up.",
+   "Pack the parts in a bag, using the counts on page 2."
+  ],
+  "watch": [
+   "*Small parts.* Screws, sleeves, caps, tubes and the driver are choking hazards. Keep the kit away from children under 3.",
+   "*Pinch points.* The side bars pass close to the wheels. Keep fingers out while it rolls.",
+   "*Stick ends.* They are bare until steps 11 and 13, so check them for burrs before you pack.",
+   "*Strong hands.* Six wheels and 15 screws are a lot for small hands. Steps 8, 11 and 14 are the hardest.",
+   "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
+  ]
+ },
+ "instructor": {
+  "facts": [
+   "*Grades:* 4 and 5 alone, 3 with a partner",
+   "*Time:* plan 75 minutes. This is a guess until your first class",
+   "*Groups:* one kit for each pair",
+   "*Room:* a table, or 6 ft of smooth floor"
+  ],
+  "idea": "A linkage is a set of stiff parts, joined at pins, that passes motion from place to place. Here a wooden bar joins three wheels, so turning one turns them all. Steam trains used bars like this to share the engine’s push between many wheels.",
+  "goals": [
+   "Explain how the side bar passes a push from wheel to wheel.",
+   "Trace the path of a point on the bar, and compare it with a point on the wheel.",
+   "Predict and count how many wheels turn, with and without bars.",
+   "Find and fix a stuck machine, one step at a time.",
+   "Follow a picture guide, and use a screwdriver."
+  ],
+  "words": [
+   [
+    "Linkage",
+    "Stiff parts joined together that pass on a push or a pull"
+   ],
+   [
+    "Crank",
+    "A part that turns in a circle, with a pin away from its middle"
+   ],
+   [
+    "Force",
+    "A push or a pull"
+   ],
+   [
+    "Motion",
+    "Moving from place to place, or going around"
+   ],
+   [
+    "Friction",
+    "A rubbing force that slows sliding. It also lets wheels grip"
+   ],
+   [
+    "Axle",
+    "The stick that a wheel turns on, or turns with"
+   ],
+   [
+    "Bushing",
+    "A slippery sleeve that lets an axle spin easily. Here, the white tubes"
+   ]
+  ],
+  "standards": [
+   "*3-PS2-2:* measure motion and use the pattern to predict",
+   "*4-PS3-4:* design, test and improve a device that changes energy from one form to another",
+   "*3-5-ETS1-1:* describe a problem, and what a good answer must do",
+   "*3-5-ETS1-3:* run fair tests to find what to improve"
+  ],
+  "lesson": [
+   [
+    "5 min",
+    "Hook",
+    "Three kids stand in a row and hold one broomstick. One makes a circle. What do the rest do?"
+   ],
+   [
+    "5 min",
+    "Sort",
+    "Kids match their parts to page 2."
+   ],
+   [
+    "40 min",
+    "Build",
+    "Kids follow the guide. Check the small holes at steps 11 and 13."
+   ],
+   [
+    "15 min",
+    "Test",
+    "Lift the train and turn one wheel. Try two bars, one bar and no bars."
+   ],
+   [
+    "10 min",
+    "Share",
+    "Compare tables. Where else do bars pass on a push?"
+   ]
+  ],
+  "ask": [
+   [
+    "What makes the back wheel turn?",
+    "The bar pushes and pulls it. The front wheel moves the bar"
+   ],
+   [
+    "Does the bar spin?",
+    "No. It moves in a circle but stays level"
+   ],
+   [
+    "How can the bar turn if the screws are snug?",
+    "It turns on the sleeves. The screws hold only the sleeves"
+   ],
+   [
+    "Why do the two sides point different ways?",
+    "When one bar is at a dead spot, the other can still push"
+   ],
+   [
+    "Where else have you seen a linkage?",
+    "Bike pedals and legs, wipers, scissor lifts"
+   ]
+  ],
+  "levels": [
+   "*Easier:* hand out the body already built, and start at step 10.",
+   "*Easier:* put a bar on one side only.",
+   "*Harder:* tape paper behind the bar, and trace the path of a dot on it.",
+   "*Harder:* line up both sides the same way. Look for the spot where the push is weakest."
+  ],
+  "fair": "Change one thing at a time. Turn the same wheel, the same way, each time. For rolling tests, use the same ramp and start line, and run each setup three times.",
+  "labels": [
+   {
+    "text": "Bars on or off",
+    "at": [
+     2.17,
+     0.9,
+     1.17
+    ],
+    "move": [
+     250,
+     60
+    ]
+   },
+   {
+    "text": "Cargo in the cab",
+    "at": [
+     1.2,
+     2.4,
+     3.1
+    ],
+    "move": [
+     210,
+     -50
+    ]
+   },
+   {
+    "text": "Small holes: which way?",
+    "at": [
+     2.05,
+     -1.5,
+     1.17
+    ],
+    "move": [
+     -300,
+     130
+    ]
+   }
+  ],
+  "picture": {
+   "pad": 0.12
+  },
+  "experiments": [
+   [
+    "Side bars",
+    "Try two, one, then no bars",
+    "How many wheels turn when you turn one",
+    "With any bar on, all six. With no bars, only the two on that stick"
+   ],
+   [
+    "Mark a dot",
+    "Draw a dot on the bar and one on a wheel rim. Roll slowly",
+    "The shape each dot makes",
+    "The bar’s dot goes around in a small circle while the train rolls"
+   ],
+   [
+    "Wheel timing",
+    "Twist the left wheels so both sides match",
+    "How smooth it feels",
+    "There may be a spot in each turn where it feels stiff"
+   ],
+   [
+    "Ramp",
+    "Prop up a board. Let the train roll with and without bars",
+    "Distance",
+    "The bars add rubbing, so it should go a little less far with them"
+   ],
+   [
+    "Cargo",
+    "Tape coins to the deck",
+    "Distance on the ramp",
+    "Try it and see. More weight adds push down the ramp, and more rubbing"
+   ]
+  ],
+  "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
+  "extra": [
+   [
+    "Rubber tires",
+    "Soft TPU rings for the wheels, printed to fit",
+    "How grip helps a train pull a load"
+   ],
+   [
+    "A cargo car",
+    "A second deck on wheels, and a hook",
+    "How much a train can pull"
+   ],
+   [
+    "Short cranks",
+    "Wheels with the small hole nearer the middle, and the same bars",
+    "A smaller circle, and a harder push"
+   ],
+   [
+    "Other bars",
+    "Bars cut from thick card or clear plastic",
+    "Why a linkage has to be stiff"
+   ]
+  ],
+  "record": {
+   "note": "Copy this table to the board, one row for each kit.",
+   "head": [
+    "Name",
+    "What I changed",
+    "Run 1",
+    "Run 2",
+    "Run 3",
+    "Middle"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "help": [
+   "*Steps 1 to 5, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
+   "*Step 8, second side:* five tabs and three small holes line up at once. A partner should hold the train.",
+   "*Steps 11 and 13, wheels:* hold the other end of the stick, so it does not slide out. A snug wheel may need a push against the table.",
+   "*Steps 12 and 14, side bars:* the sleeves are tiny, so hand them out in a cup. If the wheels bind, check that each sleeve sits flat, then twist the wheels until they roll."
+  ],
+  "before": [
+   "Build one kit yourself. Nobody has built or tested this design yet.",
+   "Have someone qualified check the design before children use it.",
+   "Screws, sleeves, caps, tubes and the driver are small parts. They are choking hazards for children under 3.",
+   "Keep fingers away from the side bars while the train rolls."
+  ]
+ }
+}

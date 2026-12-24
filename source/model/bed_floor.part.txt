@@ -12,7 +12,7 @@ part "Bed floor" {
     tab_2 = polygon([[-1.1 inch, -0.35 inch], [-1.1 inch, 0.05 inch], [-1.325 inch, 0.05 inch], [-1.365 inch, 0.015 inch], [-1.455 inch, 0.05 inch], [-1.525 inch, 0.02 inch], [-1.525 inch, -0.32 inch], [-1.455 inch, -0.35 inch], [-1.365 inch, -0.315 inch], [-1.325 inch, -0.35 inch]])
     tab_3 = polygon([[1.1 inch, 1.95 inch], [1.1 inch, 2.35 inch], [1.325 inch, 2.35 inch], [1.365 inch, 2.315 inch], [1.455 inch, 2.35 inch], [1.525 inch, 2.32 inch], [1.525 inch, 1.98 inch], [1.455 inch, 1.95 inch], [1.365 inch, 1.985 inch], [1.325 inch, 1.95 inch]])
     tab_4 = polygon([[-1.1 inch, 1.95 inch], [-1.1 inch, 2.35 inch], [-1.325 inch, 2.35 inch], [-1.365 inch, 2.315 inch], [-1.455 inch, 2.35 inch], [-1.525 inch, 2.32 inch], [-1.525 inch, 1.98 inch], [-1.455 inch, 1.95 inch], [-1.365 inch, 1.985 inch], [-1.325 inch, 1.95 inch]])
-    opening_1 = repeat(circle(d: 0.134 inch), at: [[0.35 inch, 2.34 inch], [-0.35 inch, 2.34 inch], [0, 1.15 inch], [0, 1.4 inch]])
+    opening_1 = repeat(circle(d: 0.134 inch), at: [[0.35 inch, 2.34 inch], [-0.35 inch, 2.34 inch], [0, 1.5 inch], [0, 1.75 inch]])
     opening_2 = rect(0.4 inch, 0.2 inch, center: [-0.6 inch, -0.9 inch])
     opening_3 = rect(0.4 inch, 0.2 inch, center: [0.6 inch, -0.9 inch])
     outline = (body + tab_1 + tab_2 + tab_3 + tab_4) - opening_1 - opening_2 - opening_3

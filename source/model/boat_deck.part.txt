@@ -12,10 +12,10 @@ part "Boat deck" {
     opening_2 = rect(0.4 inch, 0.125 inch, center: [1.15 inch, 0.0375 inch])
     opening_3 = rect(0.4 inch, 0.125 inch, center: [-1.15 inch, -2.0625 inch])
     opening_4 = rect(0.4 inch, 0.125 inch, center: [-1.15 inch, 0.0375 inch])
-    opening_5 = rect(0.125 inch, 0.4 inch, center: [0.7125 inch, 0.8 inch])
-    opening_6 = rect(0.125 inch, 0.4 inch, center: [0.7125 inch, 1.55 inch])
-    opening_7 = rect(0.125 inch, 0.4 inch, center: [-0.7125 inch, 0.8 inch])
-    opening_8 = rect(0.125 inch, 0.4 inch, center: [-0.7125 inch, 1.55 inch])
+    opening_5 = rect(0.125 inch, 0.4 inch, center: [0.9125 inch, 0.8 inch])
+    opening_6 = rect(0.125 inch, 0.4 inch, center: [0.9125 inch, 1.55 inch])
+    opening_7 = rect(0.125 inch, 0.4 inch, center: [-0.9125 inch, 0.8 inch])
+    opening_8 = rect(0.125 inch, 0.4 inch, center: [-0.9125 inch, 1.55 inch])
     opening_9 = repeat(circle(d: 0.134 inch), at: [[0.6 inch, -1.35 inch], [-0.6 inch, -1.35 inch], [0, -2.5 inch]])
     outline = body - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8 - opening_9
   }

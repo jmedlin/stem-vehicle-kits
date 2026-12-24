@@ -4,19 +4,21 @@ part "Plunger cap" {
   color "#f3ecdc"
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
+  // why: syringes differ in length, so measure one and set this before printing
+  param shut = 2.71 inch in 2.2..2.75 inch "Shut syringe, barrel shoulder to thumb plate"
   // Slides over the thumb plate, with a tongue for the pin
-  sketch side on yz(-0.36 inch) { block = rect(0.22 inch, 0.64 inch, center: [2.48 inch, 0], corner: 0.05 inch) }
+  sketch side on yz(-0.36 inch) { block = rect(0.22 inch, 0.64 inch, center: [shut + 0.15 inch, 0], corner: 0.05 inch) }
   block = extrude(side, 0.72 inch)
-  sketch tongue_plan on yz(-0.09 inch) { tongue = slot(from: [2.5 inch, 0], to: [2.8377 inch, 0], width: 0.26 inch)
-    bore = circle(d: 3.4 mm, center: [2.8377 inch, 0])
+  sketch tongue_plan on yz(-0.09 inch) { tongue = slot(from: [shut + 0.17 inch, 0], to: [3.1991 inch, 0], width: 0.26 inch)
+    bore = circle(d: 3.4 mm, center: [3.1991 inch, 0])
     outline = tongue - bore }
   tongue = extrude(tongue_plan, 0.18 inch)
-  sketch plate_plan on yz(0.29 inch) { plate = rect(0.09 inch, 0.57 inch, center: [2.495 inch, 0]) }
+  sketch plate_plan on yz(0.29 inch) { plate = rect(0.09 inch, 0.57 inch, center: [shut + 0.165 inch, 0]) }
   plate_slot = cut(plate_plan)
-  sketch rod_plan on yz(0.12 inch) { rod = rect(0.2 inch, 0.23 inch, center: [2.39 inch, 0]) }
+  sketch rod_plan on yz(0.12 inch) { rod = rect(0.2 inch, 0.23 inch, center: [shut + 0.06 inch, 0]) }
   rod_slot = cut(rod_plan)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame eye = place(origin: [0, 2.8377 inch, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame eye = place(origin: [0, 3.1991 inch, 0], z: [-1, 0, 0], x: [0, 1, 0])
   // This face goes on the printer bed, so it prints with little or no support
   frame print_bed = place(origin: [0, 60.2 mm, 0 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

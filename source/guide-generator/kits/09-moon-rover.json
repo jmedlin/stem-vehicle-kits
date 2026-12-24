@@ -1,0 +1,1861 @@
+{
+ "assembly": "moon_rover",
+ "title": "Moon Rover",
+ "tagline": "Six wheels. Watch it climb!",
+ "color": "#b82f76",
+ "pale": "#fbe9f2",
+ "hero": {
+  "view": {
+   "toward": [
+    1,
+    -0.8,
+    0.55
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "Big arm",
+   "count": 2,
+   "bodies": [
+    "rocker_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.15,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "Small arm",
+   "count": 2,
+   "bodies": [
+    "bogie_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.15,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "Side",
+   "count": 2,
+   "bodies": [
+    "side_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     0.15,
+     0.15
+    ]
+   }
+  },
+  {
+   "name": "Deck",
+   "count": 1,
+   "bodies": [
+    "deck"
+   ],
+   "view": "top"
+  },
+  {
+   "name": "Wheel",
+   "count": 6,
+   "bodies": [
+    "back_wheel_right"
+   ],
+   "view": {
+    "toward": [
+     -0.8,
+     -0.8,
+     0.5
+    ]
+   },
+   "size": 0.85
+  },
+  {
+   "name": "Tire",
+   "count": 6,
+   "bodies": [
+    "back_tire_right"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.5
+    ]
+   },
+   "size": 0.9
+  },
+  {
+   "name": "Long pin",
+   "count": 6,
+   "bodies": [
+    "back_pin_right"
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.45
+    ]
+   },
+   "size": 0.9
+  },
+  {
+   "name": "Short pin",
+   "count": 5,
+   "bodies": [
+    "pivot_pin_right"
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.45
+    ]
+   },
+   "size": 0.62
+  },
+  {
+   "name": "Ring",
+   "count": 5,
+   "bodies": [
+    "pivot_spacer_right"
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.45
+    ]
+   },
+   "size": 0.55
+  },
+  {
+   "name": "Post",
+   "count": 2,
+   "bodies": [
+    "standoff_1"
+   ]
+  },
+  {
+   "name": "Screw",
+   "count": 17,
+   "bodies": [
+    "screw_1"
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.5
+    ]
+   },
+   "size": 0.6
+  },
+  {
+   "name": "Pole foot",
+   "count": 1,
+   "bodies": [
+    "mast_foot"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.6
+    ]
+   },
+   "size": 0.75
+  },
+  {
+   "name": "Pole",
+   "count": 1,
+   "bodies": [
+    "mast"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.3
+    ]
+   },
+   "size": 0.95
+  },
+  {
+   "name": "Camera",
+   "count": 1,
+   "bodies": [
+    "head"
+   ],
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.4
+    ]
+   },
+   "size": 0.85
+  },
+  {
+   "name": "Dish",
+   "count": 1,
+   "bodies": [
+    "dish"
+   ],
+   "view": {
+    "toward": [
+     0.4,
+     -1,
+     0.8
+    ]
+   },
+   "size": 0.9
+  },
+  {
+   "name": "Cap",
+   "count": 2,
+   "bodies": [
+    "cap_1"
+   ],
+   "size": 0.65
+  }
+ ],
+ "unshown": [],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "icon": "screwdriver"
+  }
+ ],
+ "steps": [
+  {
+   "need": [
+    [
+     "Wheel",
+     6
+    ],
+    [
+     "Tire",
+     6
+    ]
+   ],
+   "times": 6,
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     0.5
+    ]
+   },
+   "with": [],
+   "add": [
+    {
+     "body": "back_wheel_right"
+    },
+    {
+     "body": "back_tire_right",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.6
+    }
+   ],
+   "also": [
+    "back_wheel_right",
+    "back_wheel_left",
+    "back_tire_right",
+    "back_tire_left",
+    "front_wheel_right",
+    "front_wheel_left",
+    "front_tire_right",
+    "front_tire_left",
+    "middle_wheel_right",
+    "middle_wheel_left",
+    "middle_tire_right",
+    "middle_tire_left"
+   ],
+   "say": [
+    "Stretch a tire over a wheel.",
+    "Push until it sits flat all the way around."
+   ],
+   "check": "You have *6* wheels with tires.",
+   "pad": 0.1
+  },
+  {
+   "need": [
+    [
+     "Small arm",
+     2
+    ],
+    [
+     "Long pin",
+     4
+    ],
+    [
+     "Screw",
+     4
+    ]
+   ],
+   "times": 2,
+   "view": {
+    "toward": [
+     0.5,
+     -1,
+     0.75
+    ]
+   },
+   "with": [],
+   "add": [
+    {
+     "body": "bogie_right"
+    },
+    {
+     "body": [
+      "front_wheel_right",
+      "front_tire_right"
+     ],
+     "from": [
+      1.0,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "front_pin_right",
+     "from": [
+      2.0,
+      0,
+      0
+     ],
+     "start": 0.12,
+     "end": 0.5
+    },
+    {
+     "body": "screw_6",
+     "from": [
+      -1.1,
+      0,
+      0
+     ],
+     "start": 0.3,
+     "end": 0.8
+    },
+    {
+     "body": [
+      "middle_wheel_right",
+      "middle_tire_right"
+     ],
+     "from": [
+      1.0,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "middle_pin_right",
+     "from": [
+      2.0,
+      0,
+      0
+     ],
+     "start": 0.12,
+     "end": 0.5
+    },
+    {
+     "body": "screw_7",
+     "from": [
+      -1.1,
+      0,
+      0
+     ],
+     "start": 0.3,
+     "end": 0.8
+    }
+   ],
+   "also": [
+    "bogie_left",
+    "front_wheel_left",
+    "front_tire_left",
+    "front_pin_left",
+    "middle_wheel_left",
+    "middle_tire_left",
+    "middle_pin_left",
+    "screw_11",
+    "screw_12"
+   ],
+   "say": [
+    "Push a long pin through a wheel.",
+    "Push it into the hole at the end of the arm.",
+    "Put a screw in from the other side. Do both ends."
+   ],
+   "check": "Both wheels spin.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Big arm",
+     2
+    ],
+    [
+     "Long pin",
+     2
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.5
+    ]
+   },
+   "with": [],
+   "add": [
+    {
+     "body": "rocker_right"
+    },
+    {
+     "body": "rocker_left",
+     "from": [
+      -3.6,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": [
+      "back_wheel_right",
+      "back_tire_right"
+     ],
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "back_pin_right",
+     "from": [
+      2.6,
+      0,
+      0
+     ],
+     "start": 0.12,
+     "end": 0.5
+    },
+    {
+     "body": "screw_5",
+     "from": [
+      -1.1,
+      0,
+      0
+     ],
+     "start": 0.3,
+     "end": 0.8
+    },
+    {
+     "body": [
+      "back_wheel_left",
+      "back_tire_left"
+     ],
+     "from": [
+      -5.5,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "back_pin_left",
+     "from": [
+      -6.6,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_10",
+     "from": [
+      -2.3,
+      0,
+      0
+     ],
+     "arrow": false
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      -7.85,
+      2.7,
+      0.75
+     ],
+     "to": [
+      -7.2,
+      2.7,
+      0.75
+     ]
+    },
+    {
+     "from": [
+      -4.0,
+      2.7,
+      0.75
+     ],
+     "to": [
+      -4.7,
+      2.7,
+      0.75
+     ]
+    }
+   ],
+   "say": [
+    "Find the *star* on each big arm.",
+    "Add a wheel to the end with the star.",
+    "Put the wheels on *opposite* sides, like the picture."
+   ],
+   "check": "The two arms look like mirror twins.",
+   "labels": [
+    {
+     "text": "Star",
+     "at": [
+      1.33,
+      1.9,
+      1.3
+     ],
+     "move": [
+      -150,
+      60
+     ]
+    }
+   ],
+   "pad": 0.05
+  },
+  {
+   "need": [
+    [
+     "Short pin",
+     2
+    ],
+    [
+     "Ring",
+     2
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "times": 2,
+   "view": {
+    "toward": [
+     0.62,
+     -1,
+     0.6
+    ]
+   },
+   "with": [
+    "rocker_right",
+    "back_wheel_right",
+    "back_tire_right",
+    "back_pin_right",
+    "screw_5"
+   ],
+   "add": [
+    {
+     "body": [
+      "bogie_right",
+      "front_wheel_right",
+      "front_tire_right",
+      "front_pin_right",
+      "middle_wheel_right",
+      "middle_tire_right",
+      "middle_pin_right",
+      "screw_6",
+      "screw_7"
+     ],
+     "from": [
+      1.9,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "bogie_spacer_right",
+     "from": [
+      0.85,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "bogie_pin_right",
+     "from": [
+      3.7,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "body": "screw_8",
+     "from": [
+      -1.3,
+      0,
+      0
+     ],
+     "start": 0.3,
+     "end": 0.8
+    }
+   ],
+   "also": [
+    "bogie_pin_left",
+    "bogie_spacer_left",
+    "screw_13"
+   ],
+   "say": [
+    "Push a short pin through a small arm. Add a *ring*.",
+    "Hold it on the end of a big arm with *no* star.",
+    "Put a screw in from the back. Do both arms."
+   ],
+   "check": "The small arm rocks up and down.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Short pin",
+     1
+    ],
+    [
+     "Ring",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -0.75,
+     -1,
+     0.55
+    ]
+   },
+   "with": [
+    "rocker_right",
+    "back_wheel_right",
+    "back_tire_right",
+    "back_pin_right",
+    "screw_5",
+    "bogie_right",
+    "front_wheel_right",
+    "front_tire_right",
+    "front_pin_right",
+    "middle_wheel_right",
+    "middle_tire_right",
+    "middle_pin_right",
+    "screw_6",
+    "screw_7",
+    "bogie_pin_right",
+    "bogie_spacer_right",
+    "screw_8"
+   ],
+   "add": [
+    {
+     "body": "pivot_pin_right",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.6
+    },
+    {
+     "body": "pivot_spacer_right",
+     "from": [
+      -1.3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.75
+    }
+   ],
+   "say": [
+    "Pick one big arm. Find its two top holes.",
+    "Put a short pin in the hole near the small arm.",
+    "Slide a ring onto the pin."
+   ],
+   "check": "The pin top is on the same side as the wheels.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     -1,
+     -0.75,
+     0.5
+    ]
+   },
+   "with": [
+    "rocker_right",
+    "back_wheel_right",
+    "back_tire_right",
+    "back_pin_right",
+    "screw_5",
+    "bogie_right",
+    "front_wheel_right",
+    "front_tire_right",
+    "front_pin_right",
+    "middle_wheel_right",
+    "middle_tire_right",
+    "middle_pin_right",
+    "screw_6",
+    "screw_7",
+    "bogie_pin_right",
+    "bogie_spacer_right",
+    "screw_8",
+    "pivot_pin_right",
+    "pivot_spacer_right"
+   ],
+   "add": [
+    {
+     "body": "side_right",
+     "from": [
+      -1.6,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_9",
+     "from": [
+      -3.0,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.42
+    }
+   ],
+   "say": [
+    "Set a side on the pin.",
+    "Its *triangles* go by the small arm.",
+    "Put a screw in the hole next to the triangles."
+   ],
+   "check": "The big arm swings.",
+   "labels": [
+    {
+     "text": "Triangles",
+     "at": [
+      -0.65,
+      -0.75,
+      2.45
+     ],
+     "move": [
+      120,
+      120
+     ]
+    }
+   ],
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Short pin",
+     2
+    ],
+    [
+     "Ring",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     -1,
+     0.55
+    ]
+   },
+   "with": [
+    "rocker_left",
+    "back_wheel_left",
+    "back_tire_left",
+    "back_pin_left",
+    "screw_10",
+    "bogie_left",
+    "front_wheel_left",
+    "front_tire_left",
+    "front_pin_left",
+    "middle_wheel_left",
+    "middle_tire_left",
+    "middle_pin_left",
+    "screw_11",
+    "screw_12",
+    "bogie_pin_left",
+    "bogie_spacer_left",
+    "screw_13"
+   ],
+   "add": [
+    {
+     "body": "pivot_pin_left",
+     "from": [
+      -1.5,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.6
+    },
+    {
+     "body": "pivot_spacer_left",
+     "from": [
+      1.3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.75
+    },
+    {
+     "body": "lock_pin",
+     "from": [
+      -1.5,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.6
+    },
+    {
+     "body": "lock_spacer",
+     "from": [
+      1.3,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.75
+    }
+   ],
+   "say": [
+    "Take the other big arm.",
+    "Put short pins in *both* top holes.",
+    "Slide a ring onto each pin."
+   ],
+   "check": "You see two pins and two rings.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Side",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.5
+    ]
+   },
+   "with": [
+    "rocker_left",
+    "back_wheel_left",
+    "back_tire_left",
+    "back_pin_left",
+    "screw_10",
+    "bogie_left",
+    "front_wheel_left",
+    "front_tire_left",
+    "front_pin_left",
+    "middle_wheel_left",
+    "middle_tire_left",
+    "middle_pin_left",
+    "screw_11",
+    "screw_12",
+    "bogie_pin_left",
+    "bogie_spacer_left",
+    "screw_13",
+    "pivot_pin_left",
+    "pivot_spacer_left",
+    "lock_pin",
+    "lock_spacer"
+   ],
+   "add": [
+    {
+     "body": "side_left",
+     "from": [
+      1.6,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_14",
+     "from": [
+      3.0,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.42
+    },
+    {
+     "body": "screw_15",
+     "from": [
+      3.0,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.42
+    }
+   ],
+   "say": [
+    "Set the other side on the two pins.",
+    "Its *triangles* go by the small arm.",
+    "Put in two screws until they are snug."
+   ],
+   "check": "This arm does *not* swing.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Post",
+     2
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     -0.7,
+     -1,
+     0.55
+    ]
+   },
+   "with": [
+    "rocker_right",
+    "back_wheel_right",
+    "back_tire_right",
+    "back_pin_right",
+    "screw_5",
+    "bogie_right",
+    "front_wheel_right",
+    "front_tire_right",
+    "front_pin_right",
+    "middle_wheel_right",
+    "middle_tire_right",
+    "middle_pin_right",
+    "screw_6",
+    "screw_7",
+    "bogie_pin_right",
+    "bogie_spacer_right",
+    "screw_8",
+    "side_right",
+    "pivot_pin_right",
+    "pivot_spacer_right",
+    "screw_9"
+   ],
+   "add": [
+    {
+     "body": "standoff_1",
+     "from": [
+      -1.6,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.5,
+     "at": [
+      0.95,
+      -1.55,
+      2.2
+     ]
+    },
+    {
+     "body": "standoff_2",
+     "from": [
+      -1.6,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.5,
+     "at": [
+      0.95,
+      1.7,
+      2.3
+     ]
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "start": 0.2,
+     "end": 0.75
+    },
+    {
+     "body": "screw_3",
+     "from": [
+      1.5,
+      0,
+      0
+     ],
+     "start": 0.2,
+     "end": 0.75
+    }
+   ],
+   "say": [
+    "Go back to the arm that swings.",
+    "Hold a post on the inside, by an end hole.",
+    "Put a screw in from the outside. Do both ends."
+   ],
+   "check": "Two posts stick straight out.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     -0.8,
+     -1,
+     0.55
+    ]
+   },
+   "with": [
+    "rocker_right",
+    "back_wheel_right",
+    "back_tire_right",
+    "back_pin_right",
+    "screw_5",
+    "bogie_right",
+    "front_wheel_right",
+    "front_tire_right",
+    "front_pin_right",
+    "middle_wheel_right",
+    "middle_tire_right",
+    "middle_pin_right",
+    "screw_6",
+    "screw_7",
+    "bogie_pin_right",
+    "bogie_spacer_right",
+    "screw_8",
+    "side_right",
+    "pivot_pin_right",
+    "pivot_spacer_right",
+    "screw_9",
+    "standoff_1",
+    "standoff_2",
+    "screw_1",
+    "screw_3"
+   ],
+   "add": [
+    {
+     "body": [
+      "rocker_left",
+      "back_wheel_left",
+      "back_tire_left",
+      "back_pin_left",
+      "screw_10",
+      "bogie_left",
+      "front_wheel_left",
+      "front_tire_left",
+      "front_pin_left",
+      "middle_wheel_left",
+      "middle_tire_left",
+      "middle_pin_left",
+      "screw_11",
+      "screw_12",
+      "bogie_pin_left",
+      "bogie_spacer_left",
+      "screw_13",
+      "side_left",
+      "pivot_pin_left",
+      "pivot_spacer_left",
+      "screw_14",
+      "lock_pin",
+      "lock_spacer",
+      "screw_15"
+     ],
+     "from": [
+      -1.8,
+      0,
+      0
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_2",
+     "from": [
+      -4.2,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "body": "screw_4",
+     "from": [
+      -4.2,
+      0,
+      0
+     ],
+     "start": 0.1,
+     "end": 0.35
+    }
+   ],
+   "say": [
+    "Set the other side against the posts.",
+    "Both small arms point the *same way*.",
+    "Put in two screws until they are snug."
+   ],
+   "check": "It stands on all six wheels.",
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Deck",
+     1
+    ],
+    [
+     "Pole foot",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     -0.75
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "with": [],
+   "add": [
+    {
+     "body": "deck"
+    },
+    {
+     "body": "mast_foot",
+     "from": [
+      0,
+      0,
+      1.3
+     ],
+     "start": 0.1,
+     "end": 0.62
+    },
+    {
+     "body": "screw_16",
+     "from": [
+      0,
+      0,
+      -1.4
+     ],
+     "start": 0.35,
+     "end": 0.85
+    }
+   ],
+   "say": [
+    "Turn the deck so its *lines* face down.",
+    "Hold the foot under the hole at one end.",
+    "Put in one screw until it is snug."
+   ],
+   "check": "The foot is on the side with lines.",
+   "pad": 0.08
+  },
+  {
+   "need": [
+    [
+     "Dish",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.8,
+     -1,
+     -0.75
+    ],
+    "up": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "with": [
+    "deck",
+    "mast_foot",
+    "screw_16"
+   ],
+   "add": [
+    {
+     "body": "dish",
+     "from": [
+      0,
+      0,
+      1.3
+     ],
+     "start": 0.05,
+     "end": 0.5,
+     "at": [
+      0,
+      1.75,
+      2.95
+     ]
+    },
+    {
+     "body": "screw_17",
+     "from": [
+      0,
+      0,
+      -1.4
+     ],
+     "start": 0.35,
+     "end": 0.85
+    }
+   ],
+   "say": [
+    "Hold the dish under the hole at the other end.",
+    "Put in one screw until it is snug."
+   ],
+   "check": "The dish and the foot are on the same side.",
+   "pad": 0.08
+  },
+  {
+   "need": [
+    [
+     "Cap",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": [
+      "deck",
+      "mast_foot",
+      "dish",
+      "screw_16",
+      "screw_17"
+     ],
+     "from": [
+      0,
+      0,
+      1.2
+     ],
+     "arrow": false
+    },
+    {
+     "body": "cap_1",
+     "from": [
+      0,
+      0,
+      2.4
+     ],
+     "start": 0.25,
+     "end": 0.62
+    },
+    {
+     "body": "cap_2",
+     "from": [
+      0,
+      0,
+      2.4
+     ],
+     "start": 0.25,
+     "end": 0.62
+    }
+   ],
+   "say": [
+    "Put the *foot* end over the small arms.",
+    "Set the deck down so two tabs poke up.",
+    "Push a cap onto each tab."
+   ],
+   "check": "The deck stays on when you lift it.",
+   "labels": [
+    {
+     "text": "Front",
+     "at": [
+      0,
+      -1.9,
+      3.95
+     ],
+     "move": [
+      -190,
+      40
+     ]
+    }
+   ],
+   "pad": 0.06
+  },
+  {
+   "need": [
+    [
+     "Pole",
+     1
+    ],
+    [
+     "Camera",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     0.6
+    ]
+   },
+   "add": [
+    {
+     "body": "mast",
+     "from": [
+      0,
+      0,
+      1.5
+     ],
+     "start": 0.02,
+     "end": 0.55,
+     "at": [
+      0,
+      -1.4,
+      3.65
+     ]
+    },
+    {
+     "body": "head",
+     "from": [
+      0,
+      0,
+      3.0
+     ],
+     "start": 0.12,
+     "end": 0.45
+    }
+   ],
+   "say": [
+    "Push the pole into the foot.",
+    "Push the camera onto the pole.",
+    "Turn the camera to look to the front."
+   ],
+   "check": "Your rover can see where it is going!",
+   "pad": 0.06
+  }
+ ],
+ "go": {
+  "title": "Go exploring!",
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.6
+    ]
+   },
+   "extras": [
+    {
+     "points": [
+      [
+       -2.7,
+       -3.75,
+       0.26
+      ],
+      [
+       0,
+       -3.75,
+       0.26
+      ],
+      [
+       2.7,
+       -3.75,
+       0.26
+      ]
+     ],
+     "d": 0.5,
+     "color": "#8fb4e8",
+     "closed": false,
+     "fade": 0
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      2.6,
+      1.5,
+      0.3
+     ],
+     "to": [
+      2.6,
+      -1.6,
+      0.3
+     ],
+     "color": "#2c7a3f"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Go!",
+     "at": [
+      2.6,
+      -0.6,
+      0.3
+     ],
+     "move": [
+      40,
+      95
+     ]
+    },
+    {
+     "text": "Bump",
+     "at": [
+      -2.3,
+      -3.75,
+      0.5
+     ],
+     "move": [
+      0,
+      -110
+     ]
+    }
+   ],
+   "pad": 0.05
+  },
+  "say": [
+   "Put a flat book on the floor.",
+   "Push the rover slowly from behind.",
+   "Roll it up and over the book.",
+   "Look at the wheels. Do they all touch?",
+   "Add one more book. Try again!"
+  ],
+  "safe": [
+   "*Good to know:* Roll it on the floor, not on a table.",
+   "Keep fingers away from the arms when they swing.",
+   "Stop if a screw is loose. Turn it until it is snug."
+  ]
+ },
+ "why": {
+  "title": "Why does it climb?",
+  "say": [
+   "The arms can *swing*. When one wheel goes up, the others stay down.",
+   "More wheels on the ground means more *grip*.",
+   "The soft tires hold on to bumps too.",
+   "Real rovers on Mars have six wheels and arms like these!"
+  ]
+ },
+ "test": {
+  "head": [
+   "Books",
+   "My guess",
+   "Did it get over?"
+  ],
+  "rows": [
+   [
+    "1",
+    "",
+    ""
+   ],
+   [
+    "2",
+    "",
+    ""
+   ],
+   [
+    "3",
+    "",
+    ""
+   ]
+  ],
+  "ask": "What stopped it when the bump was too big?"
+ },
+ "fix": [
+  [
+   "A wheel does not spin.",
+   "Turn its screw back a tiny bit."
+  ],
+  [
+   "An arm is stuck.",
+   "Turn its screw back a tiny bit. Check that it has a ring."
+  ],
+  [
+   "The deck tips a lot.",
+   "Check the side with two rings. Both screws must be snug."
+  ],
+  [
+   "A tire slips off.",
+   "Push it on until it sits flat."
+  ],
+  [
+   "The deck comes off.",
+   "Push both caps down hard."
+  ]
+ ],
+ "buy": [
+  {
+   "name": "Screw",
+   "spec": "M3 x 12 mm button head, takes a 2 mm hex driver",
+   "price": "$9.34 for 100 (9¢ each)"
+  }
+ ],
+ "cost": "Bought parts come to about *$1.60* for each kit: just the 17 screws. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver.",
+ "grownups": {
+  "ready": [
+   "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Laser cut the sheets in *laser/* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Start every screw hole for the kids: drive a screw into each pin, post, foot and dish, then take it out.",
+   "Try one tire on a wheel. It should stretch on by hand and stay put.",
+   "Pack the parts in a bag, using the counts on page 2."
+  ],
+  "watch": [
+   "*Small parts.* Screws, pins, rings and caps are choking hazards. Keep the kit away from children under 3.",
+   "*Strong hands.* The tires in step 1 are the hardest push.",
+   "*Order matters.* The arms must go on before the sides are joined. A screwdriver does not fit between the sides after that.",
+   "*17 screws* is a lot for small hands. Plan a break, or let partners take turns.",
+   "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
+  ]
+ },
+ "instructor": {
+  "facts": [
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
+   "*Time:* plan 75 minutes. This is a guess until your first class",
+   "*Groups:* one kit for each child or pair",
+   "*Room:* clear floor, and flat books for bumps"
+  ],
+  "idea": "A rover has to keep its wheels on rough ground. The arms on this one swing, so a wheel can climb a rock while the others stay down. That shares the weight between the wheels, and keeps more of them gripping. Real Mars rovers use a similar set of arms, called a rocker-bogie.",
+  "goals": [
+   "Explain how swinging arms keep the wheels on the ground.",
+   "Point to a lever and its pivot on the rover.",
+   "Predict which bumps the rover can climb, then test it.",
+   "Run a fair test: change one thing and keep the rest the same.",
+   "Follow a picture guide with many steps, and use a screwdriver."
+  ],
+  "words": [
+   [
+    "Rover",
+    "A vehicle that explores another world"
+   ],
+   [
+    "Pivot",
+    "The point that something turns around"
+   ],
+   [
+    "Lever",
+    "A stiff bar that turns around a pivot"
+   ],
+   [
+    "Suspension",
+    "The parts that let wheels move up and down over bumps"
+   ],
+   [
+    "Friction",
+    "The grip between two things that touch"
+   ],
+   [
+    "Load",
+    "The weight that something carries"
+   ]
+  ],
+  "standards": [
+   "*3-PS2-1:* test how balanced and unbalanced forces change motion",
+   "*3-5-ETS1-1:* define a problem and what a good answer must do",
+   "*3-5-ETS1-2:* compare ways to solve the same problem",
+   "*3-5-ETS1-3:* run fair tests to find what to improve"
+  ],
+  "lesson": [
+   [
+    "5 min",
+    "Hook",
+    "Roll a toy car at a book. Ask why it stops."
+   ],
+   [
+    "5 min",
+    "Sort",
+    "Kids match their parts to page 2. "
+   ],
+   [
+    "40 min",
+    "Build",
+    "Kids follow the guide. Take a break after step 8."
+   ],
+   [
+    "15 min",
+    "Test",
+    "Try 1, 2 and 3 books. Watch the wheels."
+   ],
+   [
+    "10 min",
+    "Share",
+    "Compare tables. Pick one change to try next, and say why."
+   ]
+  ],
+  "ask": [
+   [
+    "What happens to the other wheels when one goes up?",
+    "They stay down, because the arms swing"
+   ],
+   [
+    "Where are the pivots?",
+    "At the short pins"
+   ],
+   [
+    "Why does one big arm not swing?",
+    "It holds the body level. With both free, the body would tip"
+   ],
+   [
+    "Why use six wheels?",
+    "More wheels share the weight and grip"
+   ],
+   [
+    "What stops it on a tall bump?",
+    "The wheel cannot get up a step that is too tall"
+   ]
+  ],
+  "levels": [
+   "*Easier:* put the tires on the wheels before class.",
+   "*Easier:* build the arms in class, and hand out the body already joined.",
+   "*Harder:* measure the tallest bump, and compare it with the height of a wheel.",
+   "*Harder:* design a bumpy moon course for another team."
+  ],
+  "fair": "Change one thing at a time. Use the same books, the same floor and the same slow push. Try each bump three times.",
+  "labels": [
+   {
+    "text": "Tires on or off",
+    "at": [
+     2.1,
+     -2.7,
+     0.75
+    ],
+    "move": [
+     -190,
+     25
+    ]
+   },
+   {
+    "text": "Cargo on the deck",
+    "at": [
+     1.3,
+     0.6,
+     2.95
+    ],
+    "move": [
+     200,
+     -170
+    ]
+   },
+   {
+    "text": "Arm that swings",
+    "at": [
+     1.35,
+     1.2,
+     2.0
+    ],
+    "move": [
+     260,
+     -70
+    ]
+   }
+  ],
+  "picture": {
+   "view": {
+    "toward": [
+     1,
+     -0.75,
+     0.6
+    ]
+   },
+   "pad": 0.13
+  },
+  "experiments": [
+   [
+    "Bump height",
+    "Stack 1, 2, then 3 books",
+    "Did it get over?",
+    "A step taller than the middle of the wheel should be much harder"
+   ],
+   [
+    "Tires",
+    "Take the tires off all six wheels",
+    "Tallest bump it climbs",
+    "Hard, smooth wheels should grip less"
+   ],
+   [
+    "Cargo",
+    "Add coins to the deck, a few at a time",
+    "Tallest bump, and how it leans",
+    "More weight presses the wheels down, but takes a harder push"
+   ],
+   [
+    "Ramp",
+    "Let it roll from a ramp of 1, 2, then 3 books",
+    "Distance",
+    "A taller ramp gives it more energy, so it should roll farther"
+   ],
+   [
+    "Free arms",
+    "Take off one side, remove the second pin and ring, and put it back",
+    "Does the deck stay level?",
+    "With both big arms free, the body should tip to one end"
+   ]
+  ],
+  "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
+  "extra": [
+   [
+    "Both arms locked",
+    "One more short pin, ring and screw, for the arm that swings",
+    "What the swinging arm does for climbing"
+   ],
+   [
+    "Other tires",
+    "TPU tires printed smooth, or with deeper ridges",
+    "How tread changes grip"
+   ],
+   [
+    "Rough ground",
+    "A tray of sand or gravel, and a brush to clean the pins",
+    "How wheels act on loose ground"
+   ]
+  ],
+  "record": {
+   "note": "Copy this table to the board, one row for each rover.",
+   "head": [
+    "Name",
+    "What I changed",
+    "Try 1",
+    "Try 2",
+    "Try 3",
+    "Tallest bump"
+   ],
+   "rows": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "help": [
+   "*Step 1, tires:* start at one edge and stretch around, like a bike tire.",
+   "*Step 3, the star:* it marks the back wheel end. Check it before the wheel goes on.",
+   "*Steps 2 and 3, wheel screws:* the head of the pin turns with the screw. Hold it with a finger.",
+   "*Steps 4 to 8, rings:* each short pin gets one ring, between the two pieces of wood.",
+   "*Step 8, two screws:* both pins must reach their holes before you turn a screw.",
+   "*Step 10, second side:* a partner can hold the first side up."
+  ],
+  "before": [
+   "Build one kit yourself. Nobody has built or tested this design yet.",
+   "Have someone qualified check the design before children use it.",
+   "Screws, pins, rings and caps are small parts. They are choking hazards for children under 3."
+  ]
+ }
+}
