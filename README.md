@@ -39,3 +39,5 @@ A folder appears once that kit's files are ready.
 
 Every screw in every kit is an **M3 x 12 mm pan head**. A longer screw would poke through the
 printed parts. Axles are 3/16 in wood dowel.
+
+Working on this repo with an AI agent? Its requirements and constraints are in `CLAUDE.md`.
