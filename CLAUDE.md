@@ -14,6 +14,8 @@ Do not relax these without asking.
 - **One screw size across every kit.** Share as much other bought hardware as possible.
 - Wooden parts are laser cut from 1/8 in plywood, and must fit on **12 x 12 in sheets**.
 - Printed parts can be rigid (PLA) or flexible (95A TPU).
+- **Every printed part must print without slicer supports.** If a part absolutely can't, model
+  break-away supports into the part itself.
 - Always show wooden parts in natural wood color. Bright colors go on printed and bought parts only.
 - Electronics must be safe and easy for kids.
 - Use the PTFE tube the owner already has (3 mm inside, 4 mm outside) as wheel bushings, with a jig
