@@ -1,5 +1,5 @@
-import{fileURLToPath}from'node:url';
 // node make_jig.mjs OUTDIR [project]: the staff tube cutter's files and how-to sheet
+import{fileURLToPath}from'node:url';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import{execFileSync}from'node:child_process';import{load,draw,box}from'./render.mjs';import*as X from'./exports.mjs';
 const OUT=path.resolve(process.argv[2]),src=process.argv[3]||fileURLToPath(new URL('../model',import.meta.url)),work=fs.mkdtempSync(path.join(os.tmpdir(),'jig-')),log=work+'/log.txt',problems=[];fs.mkdirSync(OUT,{recursive:true});for(const d of['stl','print'])fs.rmSync(`${OUT}/${d}`,{recursive:true,force:true});
 const P=X.kitProject(src,'ptfe_jig',work),M=load(X.built(P,work,log)),st=X.step(P,OUT+'/assembly.step',M,work,log,problems);

@@ -4,7 +4,6 @@ part "Hanger" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Carries the motor and both pulleys. The long slot leaves room for the small peg on some motors. The foot catches under the roof
   sketch plan on yz(-0.41 inch) {
     body = polygon([[-0.9 inch, 3.4 inch], [0.9 inch, 3.4 inch], [0.9 inch, 4.3 inch], [1.33 inch, 5.45 inch], [1.33 inch, 6.3 inch], [0.8 inch, 6.85 inch], [-0.8 inch, 6.85 inch], [-1.33 inch, 6.3 inch], [-1.33 inch, 5.45 inch], [-0.9 inch, 4.3 inch]], corner: 0.12 inch)
@@ -18,6 +17,7 @@ part "Hanger" {
     opening_7 = circle(d: 0.134 inch, center: [0.05 inch, 3.97 inch])
     outline = (body + tab_1) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

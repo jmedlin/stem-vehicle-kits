@@ -1,0 +1,20 @@
+partdown 3
+part "Firmer let-go link" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#d43f8c"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: a soft hook that bends open and lets the cord go when somebody pulls or runs into it. Meant to open below 22 N (5 lb)
+  // why: TPU differs from spool to spool, so staff hang weights on it first. 4.3 mm thick
+  sketch side on yz(-5 mm) {
+    ring = circle(d: 0.56 inch)
+    hook = stroke([0, -5.5 mm], line([16 mm, -5.5 mm]), arc([16 mm, 5.5 mm], through: [21.5 mm, 0]), line([12.5 mm, 5.5 mm]), width: 4.3 mm)
+    bore = circle(d: 0.315 inch)
+    marks = repeat(circle(d: 1.2 mm), at: [[9 mm, -5.5 mm], [11.6 mm, -5.5 mm], [14.2 mm, -5.5 mm]])
+    outline = ring + hook - bore - marks
+  }
+  link = extrude(side, 10 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [-0.1969 inch, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

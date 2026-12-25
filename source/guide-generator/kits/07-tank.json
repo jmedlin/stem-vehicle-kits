@@ -238,11 +238,25 @@
     }
    ],
    "say": [
-    "Hold the nose behind the *front* hole.",
-    "Put a screw in from the outside.",
-    "Turn it until it is snug."
+    "The front is the end with the long *slope*.",
+    "Hold the nose behind the front hole with *no dot*.",
+    "Put a screw in from the outside until it is snug."
    ],
-   "check": "The smile is at the front."
+   "check": "The smile is at the front.",
+   "labels": [
+    {
+     "text": "Front",
+     "at": [
+      -1.08,
+      -2.3,
+      1.55
+     ],
+     "move": [
+      -90,
+      -110
+     ]
+    }
+   ]
   },
   {
    "need": [
@@ -281,7 +295,7 @@
     }
    ],
    "say": [
-    "Hold the white post behind the back hole.",
+    "Hold the white post behind the back hole with *no dot*.",
     "Put a screw in from the outside."
    ],
    "check": "The post and the nose are on the *same* side."
@@ -408,7 +422,7 @@
    ],
    "say": [
     "Slide three white tubes on a metal stick.",
-    "Push it all through the big holes.",
+    "Push it all through the holes *with a dot*.",
     "Do this with all four sticks."
    ],
    "check": "The same amount pokes out on each side."
@@ -505,7 +519,7 @@
     "Put a wheel on each end of each stick.",
     "Push until the wheel *stops*."
    ],
-   "check": "All eight wheels spin."
+   "check": "Pull on each wheel. It stays on. They all spin."
   },
   {
    "need": [
@@ -723,10 +737,24 @@
    ],
    "say": [
     "Drop the deck onto the four tabs.",
-    "The peg points to the *front*.",
+    "The *triangle* and the peg point to the front.",
     "Push a green cap onto each tab."
    ],
-   "check": "The deck stays on when you lift it."
+   "check": "The deck stays on when you lift it.",
+   "labels": [
+    {
+     "text": "Triangle",
+     "at": [
+      0,
+      -1.4,
+      3.5
+     ],
+     "move": [
+      -190,
+      60
+     ]
+    }
+   ]
   },
   {
    "need": [
@@ -918,20 +946,22 @@
    "price": "About 32¢ (similar doll)"
   }
  ],
- "cost": "Bought parts come to about *$2.80* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver and markers.",
+ "cost": "Bought parts come to about *$2.80* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, and markers.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them.",
    "Laser cut the file in *laser/* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA and TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Print the PLA and TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
    "Cut twelve 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
    "Start every screw hole for the kids: drive a screw into the nose, the post and the dome, then take it out.",
-   "Try one tread on four wheels before you print a class set. It is drawn about 1% short, so it should stretch on and stay snug. If it is too tight or too loose, print it 1% bigger or smaller.",
+   "Try one tread on four wheels before you print a class set. It is drawn 0.3% short, so it should stretch on by hand and stay snug, with the wheels still turning. The fit test finds the best number.",
    "Pack the parts in a bag, using the counts on page 2."
   ],
   "watch": [
    "*Small parts.* Screws, caps, tubes, the peg and the driver are choking hazards. Keep the kit away from children under 3.",
    "*Stick ends.* The wheels cover them. Until step 5, the ends are bare, so check them for burrs before you pack.",
+   "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*Pinch points.* Treads can pull in hair and small fingers.",
    "*Strong hands.* Eight snug wheels and two stretchy treads take a strong push. Steps 5 and 6 are the hardest.",
    "*The theme.* Some schools and families may not want an army toy. You could call it a tractor or a snow crawler instead.",
@@ -1037,7 +1067,7 @@
   "levels": [
    "*Easier:* hand out the wheels already on the sticks at one end.",
    "*Easier:* only compare the towel and the smooth floor.",
-   "*Harder:* find the steepest ramp it can sit on without sliding.",
+   "*Harder:* tape the treads so they can’t turn, and find the steepest ramp it can sit on without sliding.",
    "*Harder:* build a bump course, and predict which bumps will stop it."
   ],
   "fair": "Change one thing at a time. Use the same ramp, the same start line and the same bumps. Run each setup three times, since no two rolls match.",
@@ -1096,10 +1126,10 @@
     "Soft ground takes more energy, so it should stop sooner"
    ],
    [
-    "Ramp",
-    "Raise the ramp one book at a time",
-    "When it starts to slide or roll",
-    "Steeper means a bigger pull along the ramp"
+    "Grip on a ramp",
+    "Tape both treads to the wood so they can’t turn. Raise the ramp one book at a time",
+    "Height of the ramp when it *slides*",
+    "Treads that turn just roll away, so tape them. More grip holds on to a steeper ramp"
    ],
    [
     "Weight",
@@ -1198,8 +1228,8 @@
    [
     "Smooth treads",
     "Peel off the treads that are on it. Stretch the smooth ones on, ridge in the grooves, as in step 6",
-    "How far it rolls from the same ramp, on tile, a towel and over pencils",
-    "On tile there may be little change. The bumps should bite into a towel and climb over pencils better"
+    "Tape both treads to the wood so they can’t turn. Raise a ramp slowly. Measure its height when the tank *slides*, on bare board and on a towel",
+    "Free treads just roll, so tape them. On a smooth board there may be little change. On a towel the bumps should bite and hold on to a steeper ramp"
    ]
   ],
   "swapCare": [
@@ -1209,15 +1239,15 @@
  },
  "swapCard": {
   "title": "Swap parts: Toy tank",
-  "lead": "These treads are the same, but with *no bumps*.",
+  "lead": "These treads have *no bumps*. Which kind grips best? *Tape* the treads so they can’t turn. Tip the ramp up until the tank slides.",
   "head": [
-   "Roll it over",
-   "Bumpy treads",
-   "Smooth treads"
+   "On the ramp",
+   "Bumpy treads slide at",
+   "Smooth treads slide at"
   ],
   "rows": [
    [
-    "Smooth floor",
+    "Bare board",
     "",
     ""
    ],
@@ -1227,12 +1257,12 @@
     ""
    ],
    [
-    "Three pencils",
+    "Paper",
     "",
     ""
    ]
   ],
-  "ask": "Let it roll down the same ramp. Where do the bumps help?",
+  "ask": "Measure how high the ramp is when it slides. Where do the bumps help?",
   "safe": [
    "Keep fingers and hair out of the treads."
   ]

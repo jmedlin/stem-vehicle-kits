@@ -203,7 +203,7 @@
    "size": 0.6
   },
   {
-   "name": "Big ball",
+   "name": "Soft top",
    "count": 1,
    "bodies": [
     "mast_cap"
@@ -211,15 +211,15 @@
    "view": {
     "toward": [
      0.6,
-     -1,
-     -0.5
+     1,
+     0.5
     ]
    },
-   "size": 0.75
+   "size": 0.9
   },
   {
    "name": "Screw",
-   "count": 12,
+   "count": 13,
    "bodies": [
     "screw_1"
    ],
@@ -491,24 +491,10 @@
      ]
     }
    ],
-   "labels": [
-    {
-     "text": "Side hole",
-     "at": [
-      0,
-      -0.02,
-      3.89
-     ],
-     "move": [
-      230,
-      10
-     ]
-    }
-   ],
    "say": [
     "Turn the deck *upside down*.",
     "Hold the blue post under it, behind the slot.",
-    "The side hole faces the back. Put in two screws."
+    "Put in two screws until they are snug."
    ],
    "check": "The post does not wiggle."
   },
@@ -665,7 +651,7 @@
     "The hole faces the car.",
     "Push both wheels until they *stop*."
    ],
-   "check": "Give them a spin. They turn easily."
+   "check": "They spin, and stay on when you pull."
   },
   {
    "need": [
@@ -722,7 +708,8 @@
     "Slide a metal stick through a front block.",
     "Go through the wheel and the other block."
    ],
-   "check": "The wheel sits in the middle."
+   "check": "The wheel sits in the middle.",
+   "note": "The blue post and white cup are hidden here, so you can see in."
   },
   {
    "need": [
@@ -844,18 +831,20 @@
    "view": {
     "toward": [
      1,
-     0.8,
-     0.5
+     0.35,
+     0.45
     ]
    },
    "add": [
     {
      "body": "screw_12",
      "from": [
+      1.6,
       0,
-      1.5,
       0
-     ]
+     ],
+     "start": 0.1,
+     "end": 0.75
     }
    ],
    "focus": [
@@ -1005,21 +994,17 @@
     }
    ],
    "say": [
-    "Draw a picture on the sail.",
-    "Bend it so the middle points to the front.",
-    "Poke the wood sticks through the four holes."
+    "Draw a picture on the sail. Bend it like a *belly*.",
+    "Poke the wood sticks through the four holes.",
+    "Slide the clips until the holes match."
    ],
-   "check": "The sail is curved like a big belly."
+   "check": "The belly points to the front."
   },
   {
    "need": [
     [
      "Small ball",
      4
-    ],
-    [
-     "Big ball",
-     1
     ]
    ],
    "view": {
@@ -1061,7 +1046,41 @@
       0,
       0
      ]
-    },
+    }
+   ],
+   "say": [
+    "Push a small ball on each wood stick end.",
+    "Push hard. Twist it a little."
+   ],
+   "check": "All four stick ends have a soft ball."
+  },
+  {
+   "need": [
+    [
+     "Soft top",
+     1
+    ],
+    [
+     "Screw",
+     1
+    ]
+   ],
+   "view": {
+    "toward": [
+     0.75,
+     1,
+     0.35
+    ]
+   },
+   "focus": [
+    "mast_cap",
+    "high_yard",
+    "high_clip",
+    "high_cap_right",
+    "high_cap_left"
+   ],
+   "pad": 0.12,
+   "add": [
     {
      "body": "mast_cap",
      "from": [
@@ -1069,13 +1088,24 @@
       0,
       1.5
      ]
+    },
+    {
+     "body": "screw_13",
+     "from": [
+      0,
+      1.9,
+      0
+     ],
+     "start": 0.05,
+     "end": 0.6
     }
    ],
    "say": [
-    "Push a small ball on each wood stick end.",
-    "Push the big ball on top of the mast."
+    "Push the soft top down on the mast until it *stops*.",
+    "Find the hole in its side.",
+    "Put in a screw until it is snug."
    ],
-   "check": "Every stick end has a soft ball."
+   "check": "Pull up on it. It does not come off."
   },
   {
    "need": [
@@ -1186,9 +1216,9 @@
   },
   "say": [
    "Set the car on a smooth, clear floor.",
-   "Put a fan *behind* the car, 3 big steps away.",
+   "Put a fan *behind* the car, 2 big steps away.",
    "Point the front away from the fan.",
-   "Turn the fan on low. Let go!"
+   "Turn the fan on *medium*. Let go!"
   ],
   "safe": [
    "*Stay safe:* Keep fingers and hair away from the fan.",
@@ -1233,11 +1263,11 @@
  "fix": [
   [
    "It does not move.",
-   "Move the fan closer. Spin each wheel to check it is free."
+   "Move the fan closer, or turn it up. Spin each wheel to check it is free."
   ],
   [
    "It turns to one side.",
-   "Make the wood sticks straight across. Check the front caps."
+   "Make the wood sticks straight across. Check the end caps."
   ],
   [
    "It tips over.",
@@ -1282,7 +1312,7 @@
   },
   {
    "name": "Wood stick",
-   "spec": "Wood dowel, 3/16 in, cut to 5.04 in. One dowel makes both",
+   "spec": "Wood dowel, 3/16 in, cut to 5.28 in. One dowel makes both",
    "price": "18¢ for a 12 in dowel",
    "way": "Buy, then cut"
   },
@@ -1293,23 +1323,23 @@
    "file": "sail-template.pdf"
   }
  ],
- "cost": "Bought parts come to about *$2.90* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver, markers, and a fan with a guard.",
+ "cost": "Bought parts come to about *$3.00* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, markers, and a fan with a guard.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
    "Laser cut *laser/sheet-1* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
    "Cut five 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
    "Start every screw hole for the kids: drive a screw into each block, the blue post and the cup, then take it out.",
-   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
-   "Add a brim to the small balls, since they barely touch the bed.",
-   "Cut the dowels: one at 7.2 in and two at 5.04 in. Two 12 in dowels make one kit. Sand the ends smooth.",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them. Then try one wheel on a metal stick. It should be snug, but go on by hand.",
+   "Cut the dowels: one at 7.2 in and two at 5.28 in. Two 12 in dowels make one kit. Sand the ends smooth.",
    "Print page 2 of *sail-template.pdf* right onto the card at 100%, and cut it out. Then punch the four holes.",
    "Pack the parts in a bag, using the counts on page 2."
   ],
   "watch": [
    "*Small parts.* Screws, caps, balls, tubes and the sailor are choking hazards. Keep the kit away from children under 3.",
-   "*Stick ends.* The soft balls are meant to cover every wood end, and they can pull off. Check them before each run.",
+   "*Stick ends.* The soft balls are meant to cover every wood end, and they can pull off. Check them, and the screw in the soft top, before each run.",
+   "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*The fan.* Use one with a guard and a steady base. Keep the cord out of the path.",
    "*Metal ends.* They are bare until steps 6 and 8, so check them for burrs before you pack.",
    "*Strong hands.* Wheels, clips and the first turns of a screw can be hard for small hands.",
@@ -1474,7 +1504,7 @@
     "Wind",
     "Fan on low, medium, then high",
     "Distance",
-    "Faster air pushes harder, so it should go farther. It may tip on high"
+    "Faster air pushes harder, so it should go farther. Low may not move it. It may tip on high"
    ],
    [
     "Fan spot",
@@ -1502,7 +1532,7 @@
    ],
    [
     "No sail",
-    "Take the balls and the sail off",
+    "Take off the balls and the sail. *Put every ball back on* before the car runs",
     "Distance",
     "Almost no push. This shows what the sail does"
    ]
@@ -1594,15 +1624,15 @@
    "Build one kit yourself. Nobody has built or tested this design yet.",
    "Have someone qualified check the design before children use it.",
    "Screws, caps, balls, tubes and the sailor are small parts. They are choking hazards for children under 3.",
-   "Check that a soft ball is on every wood end before each run. Keep faces away from the mast.",
+   "Check that a soft ball is on every wood end, and that the soft top is screwed on, before each run. Keep faces away from the mast.",
    "Use a fan with a guard, and keep hair and fingers away from it."
   ],
   "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
   "swaps": [
    [
     "Small sail",
-    "Take off the four small balls and the card sail. Slide the top clip down until the holes match, about 2 in above the low clip",
-    "Distance on the same fan speed",
+    "Print both sails standing up, with a brim. Take off the four small balls and the card sail. Slide the top clip down until the holes match, about 2 in above the low clip",
+    "Distance, with the fan on medium and close. These small sails need more wind to start",
     "It is a little over half the size of the card sail, so it should catch about half the push. It is also stiffer and a few grams heavier"
    ],
    [
@@ -1642,7 +1672,7 @@
     ""
    ]
   ],
-  "ask": "Use the same fan speed and start line. What did the holes do?",
+  "ask": "Fan on *medium*, same start line. What did the holes do?",
   "safe": [
    "Keep fingers and hair away from the fan."
   ]

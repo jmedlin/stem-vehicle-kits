@@ -1,0 +1,34 @@
+partdown 3
+part "Gear guard" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  // why: a box round the gears, so no finger, hair or string gets in. It goes up from below, snaps onto the axle tubes, and two screws hold it
+  sketch outer_plan on xy(0.06 inch) { outer = rect(1.48 inch, 1.4 inch, center: [0, 0.6 inch], corner: 0.05 inch) }
+  box = extrude(outer_plan, 1.37 inch)
+  sketch inner_plan on xy(2 inch) { inner = rect(1.32 inch, 1.24 inch, center: [0, 0.6 inch]) }
+  room = cut(inner_plan, depth: 1.86 inch)
+  // Two arms reach forward to the screws. 45 degrees underneath, so they need no supports
+  sketch arm_plan on yz { arm = polygon([[-0.09 inch, 0.24 inch], [-0.76 inch, 0.91 inch], [-0.76 inch, 1.14 inch], [-0.69 inch, 1.21 inch], [-0.09 inch, 1.21 inch]]) }
+  arms_right = extrude(arm_plan, 0.42 inch, from: 0.32 inch)
+  arms_left = extrude(arm_plan, 0.42 inch, from: 0.32 inch, down: true)
+  mounts = hole(arms_right.end, at: [-0.6 inch, 1.05 inch], d: 2.6 mm)
+  // The axle tubes snap into these slots. The two bumps keep the guard up
+  sketch slot_plan on yz {
+    seat_hole = circle(d: 0.176 inch, center: [0.6 inch, 0.745 inch])
+    way_in = rect(0.176 inch, 0.855 inch, center: [0.6 inch, 1.1725 inch])
+    right_bump = circle(d: 0.06 inch, center: [0.705 inch, 0.86 inch])
+    left_bump = circle(d: 0.06 inch, center: [0.495 inch, 0.86 inch])
+    axle_slot = seat_hole + way_in - right_bump - left_bump
+  }
+  axle_slot = cut(slot_plan)
+  // why: windows 4 mm wide show the gears, and are too narrow for a finger
+  sketch window_plan on xz(0.2 inch) { front_windows = repeat(rect(4 mm, 0.9 inch, center: [0, 0.78 inch]), at: [[-0.2 inch, 0], [0, 0], [0.2 inch, 0]]) }
+  front_windows = cut(window_plan, depth: 0.3 inch)
+  sketch back_window_plan on xz(-1.1 inch) { back_windows = repeat(rect(4 mm, 0.9 inch, center: [0, 0.78 inch]), at: [[-0.5 inch, 0], [-0.3 inch, 0], [-0.1 inch, 0], [0.1 inch, 0], [0.3 inch, 0], [0.5 inch, 0]]) }
+  back_windows = cut(back_window_plan, depth: 0.3 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 0.6 inch, 0.06 inch], z: [0, 0, -1], x: [1, 0, 0])
+}

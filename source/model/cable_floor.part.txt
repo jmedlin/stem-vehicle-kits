@@ -4,7 +4,6 @@ part "Cable car floor" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Carries the battery box low down, for balance
   sketch plan on xy(2.1 inch) {
     body = rect(1.9 inch, 2.8 inch, center: [0, 0])
@@ -14,6 +13,7 @@ part "Cable car floor" {
     opening_2 = rect(0.09 inch, 0.42 inch, center: [-0.665 inch, 0])
     outline = (body + tab_1 + tab_2) - opening_1 - opening_2
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -3,8 +3,8 @@ part "Paddle rubber band" {
   material "Rubber" (density: 930 kg/m3)
   color "#c98f4a"
   bought
-  designation "#33 rubber band, 3-1/2 x 1/8 in, one per boat"
-  // rough: one band, folded double. It runs down both sides of the crossed blades and hooks on both arms
+  designation "#19 rubber band, 3-1/2 x 1/16 in, two per boat"
+  // rough: two bands together, folded double. It runs down both sides of the crossed blades and hooks on both arms
   sketch strand_plan on yz(-0.8 inch) { strands = circle(d: 0.075 inch, center: [0.102 inch, 0.102 inch]) + circle(d: 0.075 inch, center: [-0.102 inch, -0.102 inch]) }
   strands = extrude(strand_plan, 1.6 inch)
   sketch right_plan on yz(0.72 inch) { right_link = slot(from: [-0.102 inch, -0.102 inch], to: [0.102 inch, 0.102 inch], width: 0.075 inch) }

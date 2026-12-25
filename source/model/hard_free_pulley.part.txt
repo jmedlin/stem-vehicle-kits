@@ -2,10 +2,10 @@ partdown 3
 part "Hard free pulley" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Hard PLA, the same size as the soft pulley
-  sketch half on xy { section = polygon([[-0.27 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.56 inch], [0.13 inch, 0.56 inch], [0.04 inch, 0.4 inch], [-0.04 inch, 0.4 inch], [-0.13 inch, 0.56 inch], [-0.18 inch, 0.56 inch], [-0.18 inch, 0.28 inch], [-0.27 inch, 0.28 inch]]) }
+  sketch half on xy { section = polygon([[-0.27 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.56 inch], [0.13 inch, 0.56 inch], [0.04 inch, 0.4 inch], [-0.02 inch, 0.4 inch], [-0.17 inch, 0.55 inch], [-0.2 inch, 0.55 inch], [-0.2 inch, 0.28 inch], [-0.27 inch, 0.28 inch]]) }
   pulley = revolve(half, axis: x)
   // A round hole that spins on the pin
   sketch bore_plan on yz { bore = circle(d: 0.315 inch) }

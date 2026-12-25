@@ -4,7 +4,6 @@ part "Upper deck" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Holds the top of the rotor shaft. The tail boom locks into the small slot
   sketch plan on xy(2.75 inch) {
     body = rect(1.5 inch, 2.6 inch, center: [0, 0.3 inch])
@@ -14,6 +13,7 @@ part "Upper deck" {
     opening_2 = rect(0.125 inch, 0.4 inch, center: [0, 1.2 inch])
     outline = (body + tab_1 + tab_2) - opening_1 - opening_2
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

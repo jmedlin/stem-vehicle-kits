@@ -51,6 +51,8 @@ assembly "Light-up night bus" {
   use stop_sign = part("stop_sign.part")
   use sign_pin = part("pivot_pin.part", length: 0.13 inch, head: 0.24 inch)
   use screw_9 = part("m3_screw.part")
+  use fuse = part("fuse_link.part")
+  use fuse_strap = part("fuse_strap.part")
 
   // Where each piece goes. The front is toward -Y
   frame kit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
@@ -98,6 +100,8 @@ assembly "Light-up night bus" {
   frame stop_sign_spot = place(origin: [1.33 inch, 0, 1.6 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame sign_pin_spot = place(origin: [1.325 inch, 0, 1.6 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_9_spot = place(origin: [1.2 inch, 0, 1.6 inch], z: [-1, 0, 0], x: [0, 1, 0])
+  frame fuse_spot = place(origin: [0.82 inch, -1.25 inch, 1.275 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuse_strap_spot = place(origin: [0.82 inch, -1.25 inch, 1.275 inch], z: [0, 0, 1], x: [0, 1, 0])
 
   joint side_right_fix = fixed(side_right_spot, side_right.seat, same_way: true)
   joint side_left_fix = fixed(side_left_spot, side_left.seat, same_way: true)
@@ -150,6 +154,8 @@ assembly "Light-up night bus" {
   joint stop_sign_turn = revolute(stop_sign_spot, stop_sign.hub, same_way: true, limit: 0..180 deg)
   joint sign_pin_fix = fixed(sign_pin_spot, sign_pin.hub, same_way: true)
   joint screw_9_fix = fixed(screw_9_spot, screw_9.seat, same_way: true)
+  joint fuse_fix = fixed(fuse_spot, fuse.seat, same_way: true)
+  joint fuse_strap_fix = fixed(fuse_strap_spot, fuse_strap.seat, same_way: true)
   fit grip_1 = pressed(rear_axle, rear_axle_right, by: 0.1 mm)
   fit grip_2 = pressed(rear_axle, rear_axle_left, by: 0.1 mm)
   fit grip_3 = pressed(front_axle, front_axle_right, by: 0.1 mm)
@@ -174,4 +180,5 @@ assembly "Light-up night bus" {
   fit thread_7 = threaded(screw_7, standoff_2)
   fit thread_8 = threaded(screw_8, standoff_2)
   fit thread_9 = threaded(screw_9, sign_pin)
+  fit hold_fuse = pinched(fuse, fuse_strap, by: 0.35 mm)
 }

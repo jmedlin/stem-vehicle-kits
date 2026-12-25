@@ -2,19 +2,21 @@ partdown 3
 part "Mast step" {
   material "PLA"
   color "#35a0dc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Holds the mast upright. Two screws through the deck
-  sketch foot_plan on xy(1.475 inch) { foot = slot(from: [-0.35 inch, -0.6 inch], to: [0.35 inch, -0.6 inch], width: 0.6 inch)
-    screw_boss = rect(0.36 inch, 0.56 inch, center: [0, -0.32 inch], corner: 0.05 inch) }
-  foot = extrude(foot_plan, 0.36 inch)
+  sketch foot_plan on xy(1.475 inch) { foot = slot(from: [-0.35 inch, -0.6 inch], to: [0.35 inch, -0.6 inch], width: 0.6 inch) }
+  foot = extrude(foot_plan, 0.39 inch)
   sketch low on xy(1.6 inch) { low = circle(d: 0.56 inch, center: [0, -0.6 inch]) }
   sketch high on xy(2.6 inch) { high = circle(d: 0.36 inch, center: [0, -0.6 inch]) }
   tower = loft([low, high])
   bore = hole(tower.end, at: [0, -0.6 inch, 2.6 inch], d: 0.19 inch, depth: 1.02 inch)
-  // why: one side screw bites the mast, so it needs no glue and lifts out for storage
-  sketch lock_plan on xz(0.6 inch) { lock = circle(d: 2.6 mm, center: [0, 1.69 inch]) }
-  lock = cut(lock_plan, depth: 0.65 inch)
+  // why: one side screw bites the mast, so it needs no glue and lifts out for storage. It points to the right, where nothing blocks the driver
+  sketch boss_plan on xy(1.8 inch) { boss = rect(0.56 inch, 0.34 inch, center: [0.28 inch, -0.6 inch], corner: 0.04 inch) }
+  boss = extrude(boss_plan, 0.4 inch)
+  bore_again = hole(xy(2.3 inch), at: [[0, -0.6 inch]], d: 0.19 inch, depth: 0.7 inch)
+  sketch lock_plan on yz(0.6 inch) { lock = circle(d: 2.6 mm, center: [-0.6 inch, 2.02 inch]) }
+  lock = cut(lock_plan, depth: 0.6 inch)
   mounts = hole(foot.bottom, at: [[-0.35 inch, -0.6 inch, 1.475 inch], [0.35 inch, -0.6 inch, 1.475 inch]], d: 2.6 mm, depth: 0.355 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

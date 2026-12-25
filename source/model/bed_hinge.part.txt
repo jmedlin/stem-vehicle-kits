@@ -2,7 +2,7 @@ partdown 3
 part "Bed hinge" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Screws under the bed and turns on a dowel through the rails
   sketch side on yz(-0.56 inch) {
@@ -15,4 +15,6 @@ part "Bed hinge" {
   sketch mount_plan on xy(1.8 inch) { mounts = circle(d: 2.6 mm, center: [0.35 inch, 2.34 inch]) + circle(d: 2.6 mm, center: [-0.35 inch, 2.34 inch]) }
   mounts = cut(mount_plan)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0.56 inch, 2.6 inch, 1.5 inch], z: [1, 0, 0], x: [0, 1, 0])
 }

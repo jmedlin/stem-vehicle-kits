@@ -2,16 +2,24 @@ partdown 3
 part "Camera head" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#d43f8c"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // Two eyes on a neck that turns on the mast
-  sketch plan on xy { head = rect(1.5 inch, 0.7 inch, corner: 0.2 inch) }
+  // why: it prints lying on its back, so the eyes point up and nothing needs supports
+  sketch plan on xy { head = polygon([[-0.75 inch, -0.35 inch], [0.75 inch, -0.35 inch], [0.75 inch, 0.2 inch], [0.6 inch, 0.35 inch], [-0.6 inch, 0.35 inch], [-0.75 inch, 0.2 inch]], corner: [0.2 inch, 0.2 inch, 0, 0, 0, 0]) }
   head = extrude(plan, 0.75 inch)
-  soft = fillet(edges(head.top + head.bottom, head.sides), 0.1 inch)
+  soft = chamfer(edges(head.top + head.bottom, head.sides), 0.08 inch)
   sketch eye_plan on xz(0.33 inch) { eyes = circle(d: 0.56 inch, center: [0.36 inch, 0.38 inch]) + circle(d: 0.56 inch, center: [-0.36 inch, 0.38 inch]) }
   eyes = extrude(eye_plan, 0.14 inch)
   sketch pupil_plan on xz(0.6 inch) { pupils = circle(d: 0.3 inch, center: [0.36 inch, 0.38 inch]) + circle(d: 0.3 inch, center: [-0.36 inch, 0.38 inch]) }
   pupils = cut(pupil_plan, depth: 0.25 inch)
-  bore = hole(head.bottom, at: [0, 0], d: 0.243 inch, depth: 0.45 inch)
+  sketch bore_plan on xy(0.45 inch) {
+    round_hole = circle(d: 0.243 inch)
+    roof = polygon([[0, 0], [0.0859 inch, -0.0859 inch], [0.0503 inch, -0.1215 inch], [-0.0503 inch, -0.1215 inch], [-0.0859 inch, -0.0859 inch]])
+    bore = round_hole + roof
+  }
+  bore = cut(bore_plan, depth: 0.6 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 0.35 inch, 0.38 inch], z: [0, 1, 0], x: [1, 0, 0])
 }

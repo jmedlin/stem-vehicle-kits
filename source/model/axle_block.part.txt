@@ -2,7 +2,7 @@ partdown 3
 part "Axle block" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Hangs under a deck and holds an axle 0.35 in below it
   sketch side on yz(-0.2 inch) {

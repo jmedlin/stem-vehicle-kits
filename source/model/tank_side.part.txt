@@ -4,20 +4,24 @@ part "Tank side" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Holds four axles. Tabs take the deck
   sketch plan on yz(0 inch) {
     body = polygon([[-2.75 inch, 1.05 inch], [-2.2 inch, 0.3 inch], [2.2 inch, 0.3 inch], [2.7 inch, 1.05 inch], [2.45 inch, 1.9 inch], [-2 inch, 1.9 inch]], corner: 0.15 inch)
     tab_1 = polygon([[-1.3 inch, 1.8 inch], [-0.9 inch, 1.8 inch], [-0.9 inch, 2.025 inch], [-0.935 inch, 2.065 inch], [-0.9 inch, 2.155 inch], [-0.93 inch, 2.225 inch], [-1.27 inch, 2.225 inch], [-1.3 inch, 2.155 inch], [-1.265 inch, 2.065 inch], [-1.3 inch, 2.025 inch]])
     tab_2 = polygon([[1.3 inch, 1.8 inch], [1.7 inch, 1.8 inch], [1.7 inch, 2.025 inch], [1.665 inch, 2.065 inch], [1.7 inch, 2.155 inch], [1.67 inch, 2.225 inch], [1.33 inch, 2.225 inch], [1.3 inch, 2.155 inch], [1.335 inch, 2.065 inch], [1.3 inch, 2.025 inch]])
     opening_1 = circle(d: 0.1693 inch, center: [-1.8 inch, 0.65 inch])
-    opening_2 = circle(d: 0.1693 inch, center: [-0.6 inch, 0.65 inch])
-    opening_3 = circle(d: 0.1693 inch, center: [0.6 inch, 0.65 inch])
-    opening_4 = circle(d: 0.1693 inch, center: [1.8 inch, 0.65 inch])
-    opening_5 = circle(d: 0.134 inch, center: [-2.2 inch, 1.15 inch])
-    opening_6 = circle(d: 0.134 inch, center: [2.1 inch, 1.35 inch])
-    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6
+    opening_2 = circle(d: 0.07 inch, center: [-1.8 inch, 0.87 inch])
+    opening_3 = circle(d: 0.1693 inch, center: [-0.6 inch, 0.65 inch])
+    opening_4 = circle(d: 0.07 inch, center: [-0.6 inch, 0.87 inch])
+    opening_5 = circle(d: 0.1693 inch, center: [0.6 inch, 0.65 inch])
+    opening_6 = circle(d: 0.07 inch, center: [0.6 inch, 0.87 inch])
+    opening_7 = circle(d: 0.1693 inch, center: [1.8 inch, 0.65 inch])
+    opening_8 = circle(d: 0.07 inch, center: [1.8 inch, 0.87 inch])
+    opening_9 = circle(d: 0.134 inch, center: [-2.2 inch, 1.15 inch])
+    opening_10 = circle(d: 0.134 inch, center: [2.1 inch, 1.35 inch])
+    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8 - opening_9 - opening_10
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

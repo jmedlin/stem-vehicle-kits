@@ -2,7 +2,7 @@ partdown 3
 part "Tube cutter base" {
   material "PLA"
   color "#e9e4d8"
-  made by print(walls: 4, infill: 30)
+  made by print(walls: 4, infill: 30, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // The tube goes in at the left. The blade drops down the slot, so it stays inside
   sketch plan on xy { block = rect(60 mm, 76 mm, center: [-5 mm, 0], corner: 4 mm) }

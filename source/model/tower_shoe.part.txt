@@ -1,0 +1,22 @@
+partdown 3
+part "Tower shoe" {
+  material "PLA"
+  color "#a8c62f"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  // why: staff clamp this foot to the table, so the pull of the cord can't tip the tower
+  sketch slab_plan on xy { slab = rect(2.2 inch, 2.8 inch, center: [0.05 inch, -0.2 inch], corner: 0.2 inch) }
+  slab = extrude(slab_plan, 0.2 inch)
+  slab_edge = chamfer(edges(slab.end, slab.sides), 0.06 inch)
+  // The tower stands between these two ribs
+  sketch rib_plan on yz { rib = polygon([[1 inch, 0.15 inch], [1 inch, 0.75 inch], [0.8 inch, 0.95 inch], [-1.2 inch, 0.95 inch], [-1.4 inch, 0.75 inch], [-1.4 inch, 0.15 inch]]) }
+  near_rib = extrude(rib_plan, 0.16 inch, down: true)
+  far_rib = extrude(rib_plan, 0.27 inch, from: 0.129 inch)
+  sketch pass_plan on yz(0.05 inch) { pass = repeat(circle(d: 3.4 mm), at: [[0.7 inch, 0.6 inch], [-1.1 inch, 0.6 inch]]) }
+  pass = cut(pass_plan, depth: 0.4 inch)
+  sketch bite_plan on yz(0.375 inch) { bite = repeat(circle(d: 2.6 mm), at: [[0.7 inch, 0.6 inch], [-1.1 inch, 0.6 inch]]) }
+  bite = cut(bite_plan, depth: 0.25 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -4,20 +4,21 @@ part "Bogie arm" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // The small arm. It tips so both front wheels stay on the ground
   sketch plan on yz(0 inch) {
-    body = stroke([[-1.35 inch, -0.7 inch], [0, 0], [1.35 inch, -0.7 inch]], width: 0.32 inch)
-    tab_1 = circle(d: 0.46 inch, center: [-1.35 inch, -0.7 inch])
-    tab_2 = circle(d: 0.6 inch, center: [0, 0])
-    tab_3 = circle(d: 0.46 inch, center: [1.35 inch, -0.7 inch])
+    body = slot(from: [0, 0], to: [-1.35 inch, -0.35 inch], width: 0.62 inch, end_width: 0.46 inch)
+    tab_1 = slot(from: [0, 0], to: [1.35 inch, -0.35 inch], width: 0.62 inch, end_width: 0.46 inch)
+    tab_2 = circle(d: 0.46 inch, center: [-1.35 inch, -0.35 inch])
+    tab_3 = circle(d: 0.6 inch, center: [0, 0])
+    tab_4 = circle(d: 0.46 inch, center: [1.35 inch, -0.35 inch])
     opening_1 = circle(d: 0.315 inch, center: [0, 0])
-    opening_2 = circle(d: 0.134 inch, center: [-1.35 inch, -0.7 inch])
-    opening_3 = circle(d: 0.134 inch, center: [1.35 inch, -0.7 inch])
-    outline = (body + tab_1 + tab_2 + tab_3) - opening_1 - opening_2 - opening_3
+    opening_2 = circle(d: 0.134 inch, center: [-1.35 inch, -0.35 inch])
+    opening_3 = circle(d: 0.134 inch, center: [1.35 inch, -0.35 inch])
+    outline = (body + tab_1 + tab_2 + tab_3 + tab_4) - opening_1 - opening_2 - opening_3
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame wheel_front = place(origin: [0, -1.35 inch, -0.7 inch], z: [1, 0, 0], x: [0, 1, 0])
-  frame wheel_middle = place(origin: [0, 1.35 inch, -0.7 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame wheel_front = place(origin: [0, -1.35 inch, -0.35 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame wheel_middle = place(origin: [0, 1.35 inch, -0.35 inch], z: [1, 0, 0], x: [0, 1, 0])
 }

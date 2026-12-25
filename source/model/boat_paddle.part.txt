@@ -4,13 +4,13 @@ part "Paddle blade" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Two of these slide together to make the paddle wheel
   sketch plan on xy(-0.0625 inch) {
     body = rect(1.4 inch, 2.3 inch, center: [0, 0], corner: 0.1 inch)
     opening_1 = rect(0.8 inch, 0.125 inch, center: [0.4 inch, 0])
     outline = body - opening_1
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

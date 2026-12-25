@@ -2,9 +2,10 @@ partdown 3
 part "Cowcatcher" {
   material "PLA"
   color "#2f59b8"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // A sloped plow with slats, and a tongue that the side screws hold
+  // why: the tongue slopes at 45 degrees underneath, so it prints without supports
   sketch side on yz(-1.35 inch) { wedge = polygon([[-3.02 inch, 0.2 inch], [-3.9 inch, 0.2 inch], [-3.9 inch, 0.3 inch], [-3.25 inch, 1.4 inch], [-3.02 inch, 1.4 inch]]) }
   plow = extrude(side, 2.7 inch)
   sketch corner_cut on xy(2 inch) { left_corner = polygon([[-1.6 inch, -4 inch], [-0.6 inch, -4 inch], [-1.35 inch, -3.1 inch], [-1.6 inch, -3.1 inch]])
@@ -12,8 +13,10 @@ part "Cowcatcher" {
   corners = cut(corner_cut)
   sketch slat_plan on xz(4 inch) { slats = repeat(rect(0.12 inch, 0.8 inch, center: [0, 0.62 inch], corner: 0.05 inch), at: [[-0.45 inch, 0], [-0.15 inch, 0], [0.15 inch, 0], [0.45 inch, 0]]) }
   slats = cut(slat_plan, depth: 0.8 inch)
-  sketch tongue_plan on yz(-1.3 inch) { tongue = rect(0.6 inch, 0.4 inch, center: [-2.8 inch, 1 inch]) }
+  sketch tongue_plan on yz(-1.3 inch) { tongue = polygon([[-3.1 inch, 0.3 inch], [-3.02 inch, 0.28 inch], [-2.5 inch, 0.8 inch], [-2.5 inch, 1.2 inch], [-3.1 inch, 1.2 inch]]) }
   tongue = extrude(tongue_plan, 2.6 inch)
   bore = hole(tongue.end, at: [-2.7 inch, 1 inch], d: 2.6 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, -3.4 inch, 0.2 inch], z: [0, 0, -1], x: [1, 0, 0])
 }

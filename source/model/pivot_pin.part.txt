@@ -2,7 +2,7 @@ partdown 3
 part "Pivot pin" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   param length = 0.3 inch in 0.1..1 inch "Shaft length"
   param head = 0.1 inch in 0.06..0.3 inch "Head thickness"

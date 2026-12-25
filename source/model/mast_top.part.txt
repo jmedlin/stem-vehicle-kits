@@ -1,0 +1,23 @@
+partdown 3
+part "Mast top" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#35a0dc"
+  made by print(walls: 2, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: too wide to go into an eye, soft, and held by a screw, so it can't be pulled off the mast
+  sketch half on xz { half = path([0, 0], line([0.86 inch, 0]), line([0.9 inch, 0.04 inch]), line([0.9 inch, 0.08 inch]), arc([0, 0.8 inch], through: [0.5 inch, 0.6528 inch])) }
+  dome = revolve(half, axis: y)
+  bore = hole(dome.bottom, at: [0, 0], d: 0.178 inch, depth: 0.58 inch)
+  // The screw goes in from the back. Its head sits deep in this pocket
+  sketch pocket_plan on xz(-0.55 inch) {
+    round_pocket = circle(d: 0.25 inch, center: [0, 0.29 inch])
+    roof = polygon([[0, 0.29 inch], [-0.0884 inch, 0.3784 inch], [-0.0518 inch, 0.415 inch], [0.0518 inch, 0.415 inch], [0.0884 inch, 0.3784 inch]])
+    pocket = round_pocket + roof
+  }
+  pocket = cut(pocket_plan, depth: 0.5 inch)
+  sketch lock_plan on xz { lock = circle(d: 2.6 mm, center: [0, 0.29 inch]) }
+  lock = cut(lock_plan, depth: 0.6 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Cord tower" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  // Both towers are the same. The cord weaves through the two top holes and jams in a thin slot. On the other tower, the link hangs from the bigger top hole
+  sketch plan on yz(0 inch) {
+    body = polygon([[1 inch, 0.2 inch], [1 inch, 0.95 inch], [0.5 inch, 2 inch], [0.32 inch, 7.3 inch], [0.15 inch, 7.55 inch], [-0.4 inch, 7.55 inch], [-0.55 inch, 7.3 inch], [-0.85 inch, 2 inch], [-1.4 inch, 0.95 inch], [-1.4 inch, 0.2 inch]], corner: 0.08 inch)
+    opening_1 = circle(d: 0.1 inch, center: [0.13 inch, 7.2 inch])
+    opening_2 = circle(d: 0.134 inch, center: [-0.15 inch, 7.2 inch])
+    opening_3 = slot(from: [-0.9 inch, 6.6 inch], to: [-0.32 inch, 6.6 inch], width: 0.045 inch)
+    opening_4 = slot(from: [-0.9 inch, 6.3 inch], to: [-0.32 inch, 6.3 inch], width: 0.045 inch)
+    opening_5 = circle(d: 0.134 inch, center: [0.7 inch, 0.6 inch])
+    opening_6 = circle(d: 0.134 inch, center: [-1.1 inch, 0.6 inch])
+    opening_7 = polygon([[0.25 inch, 1.5 inch], [0.12 inch, 5.8 inch], [-0.3 inch, 5.8 inch], [-0.55 inch, 1.5 inch]], corner: 0.08 inch)
+    outline = body - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7
+  }
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

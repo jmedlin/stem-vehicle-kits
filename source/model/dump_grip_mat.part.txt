@@ -2,7 +2,7 @@ partdown 3
 part "Grip mat" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#454a52"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // why: soft TPU with ridges across the way things slide
   sketch plan on xy(1.875 inch) {

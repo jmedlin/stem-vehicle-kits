@@ -2,15 +2,15 @@ partdown 3
 part "Helicopter nose" {
   material "PLA"
   color "#7b4fc2"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // The side view, made as wide as the body
-  sketch side on yz(-0.74 inch) { profile = polygon([[-1.92 inch, 0.62 inch], [-2.6 inch, 0.75 inch], [-3.25 inch, 1.25 inch], [-3.3 inch, 1.65 inch], [-2.9 inch, 2.1 inch], [-2.25 inch, 2.35 inch], [-1.92 inch, 2.35 inch]], corner: 0.18 inch) }
+  sketch side on yz(-0.74 inch) { profile = polygon([[-1.92 inch, 0.62 inch], [-2.6 inch, 0.75 inch], [-3.25 inch, 1.25 inch], [-3.3 inch, 1.65 inch], [-2.9 inch, 2.1 inch], [-2.25 inch, 2.35 inch], [-1.92 inch, 2.35 inch]], corner: [0, 0.18 inch, 0.18 inch, 0.18 inch, 0.18 inch, 0.18 inch, 0]) }
   body = extrude(side, 1.48 inch)
-  // Soft edges for small hands
-  soft = fillet(edges(body.start + body.end, body.sides), 0.08 inch)
+  // Bevels for small hands. 45 degrees prints without supports
+  soft = chamfer(edges(body.start + body.end + body.side(profile.edge[6]), body.sides), 0.08 inch)
   mount = hole(body.end, at: [-2.45 inch, 1.4 inch], d: 2.6 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  // This face goes on the printer bed, so it prints with little or no support
+  // This face goes on the printer bed, so it prints without supports
   frame print_bed = place(origin: [0, -48.77 mm, 38.2 mm], z: [0, 1, 0], x: [1, 0, 0])
 }

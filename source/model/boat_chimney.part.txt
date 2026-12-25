@@ -2,10 +2,12 @@ partdown 3
 part "Boat chimney" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#f3ecdc"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // Half the shape, spun round
-  sketch half on xz { section = polygon([[0, -0.3 inch], [0.15 inch, -0.3 inch], [0.225 inch, -0.17 inch], [0.225 inch, -0.14 inch], [0.195 inch, -0.1 inch], [0.195 inch, 0.005 inch], [0.28 inch, 0.005 inch], [0.25 inch, 0.9 inch], [0.32 inch, 0.92 inch], [0.32 inch, 1.05 inch], [0.2 inch, 1.05 inch], [0.2 inch, 0.8 inch], [0, 0.8 inch]]) }
+  sketch half on xz { section = polygon([[0, -0.3 inch], [0.15 inch, -0.3 inch], [0.225 inch, -0.17 inch], [0.225 inch, -0.14 inch], [0.195 inch, -0.1 inch], [0.195 inch, 0.005 inch], [0.28 inch, 0.005 inch], [0.25 inch, 0.9 inch], [0.32 inch, 0.92 inch], [0.32 inch, 1.05 inch], [0.2 inch, 1.05 inch], [0.2 inch, 0.8 inch], [0, 0.6 inch]]) }
   body = revolve(half, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 0, 1.05 inch], z: [0, 0, 1], x: [1, 0, 0])
 }

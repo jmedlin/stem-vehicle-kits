@@ -2,7 +2,7 @@ partdown 3
 part "Bed hinge pin" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // why: a smooth printed pin on each side, held by the same M3 x 12 screw, so the hinge needs no rod
   sketch end on yz { pin = circle(d: 0.3 inch) }

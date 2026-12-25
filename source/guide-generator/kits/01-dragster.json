@@ -201,7 +201,7 @@
        0
       ]
      ],
-     "d": 0.12,
+     "d": 0.08,
      "closed": true
     }
    ],
@@ -237,6 +237,10 @@
   {
    "name": "Screwdriver",
    "icon": "screwdriver"
+  },
+  {
+   "name": "Safety glasses",
+   "icon": "glasses"
   },
   {
    "name": "Markers",
@@ -315,7 +319,7 @@
     "Match up the two holes.",
     "Put in one screw. Turn it until it is snug."
    ],
-   "check": "The floor does not wiggle.",
+   "check": "The edges line up.",
    "pad": 0.12
   },
   {
@@ -394,9 +398,9 @@
     }
    ],
    "say": [
-    "Hold a white post behind a small hole.",
-    "Put a screw in from the other side.",
-    "Do this for all three posts."
+    "Find the three holes with *no dot*.",
+    "Hold a white post behind each one.",
+    "Put a screw in from the other side."
    ],
    "check": "All three posts are on the *same* side.",
    "hide": [
@@ -463,7 +467,7 @@
        0.2
       ]
      ],
-     "d": 0.11,
+     "d": 0.07,
      "closed": true
     }
    ],
@@ -570,7 +574,7 @@
        0.2
       ]
      ],
-     "d": 0.11,
+     "d": 0.07,
      "closed": true,
      "fade": 0.4
     }
@@ -666,7 +670,7 @@
     }
    ],
    "say": [
-    "Put a screw in each small hole.",
+    "Put a screw in each hole with *no dot*.",
     "Turn all three until they are snug."
    ],
    "check": "Give it a wiggle. It feels strong."
@@ -737,7 +741,7 @@
     ],
     [
      "Hook",
-     1
+     0
     ]
    ],
    "view": {
@@ -776,7 +780,7 @@
    ],
    "say": [
     "Hold the hook between the sides, at the back.",
-    "Slide a metal stick through the big holes.",
+    "Slide a metal stick in the hole *with a dot*.",
     "It goes through the hook too."
    ],
    "check": "The stick pokes out on both sides.",
@@ -867,7 +871,7 @@
    ],
    "say": [
     "Slide three white tubes on the other stick.",
-    "Push it all through the front holes."
+    "Push it all through the front holes, by the *dots*."
    ],
    "check": "The same amount pokes out on each side."
   },
@@ -974,7 +978,7 @@
     "The hole faces the car.",
     "Push both wheels until they *stop*."
    ],
-   "check": "The wheels spin together."
+   "check": "Pull on each wheel. It stays on."
   },
   {
    "need": [
@@ -1026,7 +1030,7 @@
     "Put a small wheel on each end in front.",
     "Push both wheels until they stop."
    ],
-   "check": "Give them a spin. They turn easily."
+   "check": "They turn easily, and stay on when you pull."
   },
   {
    "view": {
@@ -1342,16 +1346,16 @@
    "pad": 0.13
   },
   "say": [
+   "Put on your *safety glasses*.",
    "Set the car on a smooth, clear floor.",
    "Press down a little and roll it *backward*.",
    "Stop when the big wheels turn *4 times*.",
-   "Point the front where you want it to go.",
-   "Let go!"
+   "Point the front where you want it to go. Let go!"
   ],
   "safe": [
-   "*Stay safe:* Keep your face away from the band.",
-   "Keep fingers and hair away from the wheels.",
-   "Never wind it more than 5 turns."
+   "*Stay safe:* The band can snap. Keep your glasses on.",
+   "Keep your face, fingers and hair away from the band and wheels.",
+   "Never wind it more than *6 turns*."
   ]
  },
  "why": {
@@ -1376,12 +1380,12 @@
     ""
    ],
    [
-    "3",
+    "4",
     "",
     ""
    ],
    [
-    "4",
+    "6",
     "",
     ""
    ]
@@ -1391,7 +1395,7 @@
  "fix": [
   [
    "It goes backward.",
-   "Take the band off. Turn the peg to the wing side. Hook the band again."
+   "Roll it *backward* to wind it. The peg must point up when you hook the band."
   ],
   [
    "The wheels turn, but the hook does not.",
@@ -1429,8 +1433,8 @@
   },
   {
    "name": "Rubber band",
-   "spec": "Size 33, 3-1/2 x 1/8 in",
-   "price": "$4.99 for about 200 (3¢ each)"
+   "spec": "Size 19, 3-1/2 x 1/16 in",
+   "price": "$6.49 for 1,250 (1¢ each)"
   },
   {
    "name": "Driver",
@@ -1438,20 +1442,22 @@
    "price": "About 32¢ (similar doll)"
   }
  ],
- "cost": "Bought parts come to about *$2.10* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver and markers.",
+ "cost": "Bought parts come to about *$2.10* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, markers, and safety glasses for everyone.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
    "Laser cut *laser/sheet-1* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA plate and the TPU plate. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Print the PLA plate and the TPU plate. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
    "Cut five 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
    "Start every screw hole for the kids: drive a screw into each post end, the seat and the hook, then take it out.",
-   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them. Then try one wheel on a metal stick. It should be snug, but go on by hand.",
    "Pack the parts in a bag, using the counts on page 2."
   ],
   "watch": [
    "*Small parts.* Screws, caps, tubes and the driver are choking hazards. Keep the kit away from children under 3.",
-   "*The rubber band.* It can snap. Look for cracks before each class. Glasses are a good idea.",
+   "*The rubber band.* It can snap. Everyone near it wears safety glasses. Check it for cracks. Four turns is plenty, and never more than 6. We found no simple stop that would not lock the wheels, so count out loud.",
+   "*Latex.* Most rubber bands contain it. Ask about allergies first.",
+   "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*Stick ends.* The wheels cover them. Until step 13, the ends are bare, so check them for burrs before you pack.",
    "*Strong hands.* Tires, wheels and the first turns of a screw can be hard for small hands. Steps 2, 11 and 12 are the hardest.",
    "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
@@ -1462,7 +1468,7 @@
    "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
    "*Time:* plan 60 minutes. This is a guess until your first class",
    "*Groups:* one kit for each child or pair",
-   "*Room:* 10 ft of smooth, clear floor"
+   "*Room:* 25 ft of smooth, clear floor, like a hallway. 15 ft is enough for 2 and 4 turns"
   ],
   "idea": "Winding the wheels stretches the rubber band and stores energy in it. When the car is let go, the band pulls the hook, the hook turns the axle, and the tires push back on the floor. Stored energy becomes motion.",
   "goals": [
@@ -1528,7 +1534,7 @@
    [
     "15 min",
     "Test",
-    "Try 2, 3 and 4 turns. Mark each stop with tape, and measure."
+    "Glasses on. Try 2, 4 and 6 turns. Mark each stop with tape, and measure."
    ],
    [
     "10 min",
@@ -1562,7 +1568,7 @@
    "*Easier:* hand out the posts already screwed to one side, and the tires already on.",
    "*Easier:* only compare 2 turns with 4 turns.",
    "*Harder:* run each test three times, and find the middle result.",
-   "*Harder:* graph turns against distance. Predict 5 turns before trying it."
+   "*Harder:* graph turns against distance. Predict 3 turns before trying it."
   ],
   "fair": "Change one thing at a time. Use the same start line, the same floor and the same number of turns. Run each setup three times, since no two rolls match.",
   "labels": [
@@ -1618,9 +1624,9 @@
   "experiments": [
    [
     "Turns",
-    "Wind 2, 3, then 4 turns. Stop at 5",
+    "Wind 2, 4, then 6 turns. Never more",
     "Distance",
-    "More turns store more energy, so it should go farther. Too many can spin the tires"
+    "More turns store more energy. Our sums say about 5, 11 and 20 to 25 ft, but nobody has measured it. At 6 turns the tires may spin"
    ],
    [
     "Tires",
@@ -1649,11 +1655,6 @@
   ],
   "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
   "extra": [
-   [
-    "Other rubber bands",
-    "A thicker or shorter band, for example size 64 or 32. Try it yourself first",
-    "A stiffer band stores more energy, but it can spin the tires"
-   ],
    [
     "Plain axle",
     "A 3 mm rod with no white tubes would wobble in the 4.3 mm holes. It needs new sides with smaller holes",
@@ -1723,7 +1724,7 @@
    "Build one kit yourself. Nobody has built or tested this design yet.",
    "Have someone qualified check the design before children use it.",
    "Screws, caps, tubes and the driver are small parts. They are choking hazards for children under 3.",
-   "Check each rubber band for cracks. Keep faces away from the band and fingers away from the wheels."
+   "Check each rubber band for cracks, and ask about latex. Safety glasses for everyone near a wound car."
   ],
   "picture": {
    "pad": 0.13
@@ -1731,7 +1732,7 @@
   "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
   "swaps": [
    [
-    "Small wheels",
+    "Small back wheels",
     "Pull off both big wheels, with their tires. Push on the small ones until they stop",
     "Distance after 4 turns, and time over the first 3 ft",
     "Each turn of the axle rolls the car about 7 in, not 9-1/2 in, so 4 turns should push for a shorter way. The push at the floor is stronger, so it may start faster, or spin"
@@ -1763,7 +1764,7 @@
     ""
    ],
    [
-    "Small wheels",
+    "Small back wheels",
     "",
     ""
    ],
@@ -1775,16 +1776,16 @@
   ],
   "ask": "Use *4 turns* each time. Which one went the farthest?",
   "safe": [
-   "Keep your face away from the band. Never wind it more than 5 turns."
+   "Wear your *safety glasses*. Never wind it more than 6 turns."
   ]
  },
  "swaps": [
   {
-   "name": "Small wheels",
+   "name": "Small back wheels",
    "fitted": "dragster_small",
    "parts": [
     [
-     "Small wheel",
+     "Small back wheel",
      "small_rim_1",
      2
     ],
@@ -1822,7 +1823,7 @@
    },
    "say": [
     "Unhook the band. Pull off both big wheels.",
-    "Stretch a small tire onto each small wheel.",
+    "Stretch a small tire onto each small back wheel.",
     "Push one on each end until it *stops*."
    ]
   },

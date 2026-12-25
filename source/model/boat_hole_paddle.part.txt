@@ -4,7 +4,6 @@ part "Paddle blade with holes" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // The kit blade with a quarter of it cut away
   sketch plan on xy(-0.0625 inch) {
     body = rect(1.4 inch, 2.3 inch, center: [0, 0], corner: 0.1 inch)
@@ -12,6 +11,7 @@ part "Paddle blade with holes" {
     opening_2 = repeat(circle(d: 0.5 inch), at: [[0.35 inch, 0.75 inch], [-0.35 inch, 0.75 inch], [0.35 inch, -0.75 inch], [-0.35 inch, -0.75 inch]])
     outline = body - opening_1 - opening_2
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

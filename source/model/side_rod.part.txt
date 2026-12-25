@@ -4,7 +4,6 @@ part "Side rod" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Joins the three crank screws on one side
   sketch plan on yz(0 inch) {
     body = slot(from: [0, 0], to: [3.4 inch, 0], width: 0.44 inch)
@@ -13,6 +12,7 @@ part "Side rod" {
     opening_3 = circle(d: 0.27 inch, center: [3.4 inch, 0])
     outline = body - opening_1 - opening_2 - opening_3
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

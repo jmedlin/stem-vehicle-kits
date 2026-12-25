@@ -2,7 +2,7 @@ partdown 3
 part "Blade clamp" {
   material "PLA"
   color "#e07b28"
-  made by print(walls: 4, infill: 30)
+  made by print(walls: 4, infill: 30, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Two screws pull this against the blade
   sketch plan on yz(0.3 mm) {

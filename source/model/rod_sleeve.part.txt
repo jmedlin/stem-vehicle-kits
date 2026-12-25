@@ -2,7 +2,7 @@ partdown 3
 part "Rod sleeve" {
   material "PLA"
   color "#2f59b8"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // why: a tight screw clamps this sleeve to the wheel. The sleeve is longer than the wood is thick, so the bar always turns
   sketch half on xy { section = polygon([[0, 0.067 inch], [0.24 inch, 0.067 inch], [0.24 inch, 0.19 inch], [0.165 inch, 0.19 inch], [0.165 inch, 0.12 inch], [0, 0.12 inch]]) }

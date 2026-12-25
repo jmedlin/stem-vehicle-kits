@@ -2,7 +2,7 @@ partdown 3
 part "Spacer" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   param length = 1 inch in 0.05..3 inch "Length"
   // A plain tube, printed standing up

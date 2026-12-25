@@ -4,12 +4,13 @@ part "Boat cross frame" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Snaps down over both foam floats
   sketch plan on xz(0 inch) {
     body = rect(8.1 inch, 1.85 inch, center: [0, 1.725 inch], corner: 0.3 inch)
-    tab_1 = polygon([[0.95 inch, 2.6 inch], [1.35 inch, 2.6 inch], [1.35 inch, 2.775 inch], [1.315 inch, 2.815 inch], [1.35 inch, 2.905 inch], [1.32 inch, 2.975 inch], [0.98 inch, 2.975 inch], [0.95 inch, 2.905 inch], [0.985 inch, 2.815 inch], [0.95 inch, 2.775 inch]])
-    tab_2 = polygon([[-1.35 inch, 2.6 inch], [-0.95 inch, 2.6 inch], [-0.95 inch, 2.775 inch], [-0.985 inch, 2.815 inch], [-0.95 inch, 2.905 inch], [-0.98 inch, 2.975 inch], [-1.32 inch, 2.975 inch], [-1.35 inch, 2.905 inch], [-1.315 inch, 2.815 inch], [-1.35 inch, 2.775 inch]])
+    tab_1 = rect(2.3 inch, 1.3 inch, center: [2.9 inch, 2.25 inch], corner: 0.25 inch)
+    tab_2 = rect(2.3 inch, 1.3 inch, center: [-2.9 inch, 2.25 inch], corner: 0.25 inch)
+    tab_3 = polygon([[0.95 inch, 2.6 inch], [1.35 inch, 2.6 inch], [1.35 inch, 2.775 inch], [1.315 inch, 2.815 inch], [1.35 inch, 2.905 inch], [1.32 inch, 2.975 inch], [0.98 inch, 2.975 inch], [0.95 inch, 2.905 inch], [0.985 inch, 2.815 inch], [0.95 inch, 2.775 inch]])
+    tab_4 = polygon([[-1.35 inch, 2.6 inch], [-0.95 inch, 2.6 inch], [-0.95 inch, 2.775 inch], [-0.985 inch, 2.815 inch], [-0.95 inch, 2.905 inch], [-0.98 inch, 2.975 inch], [-1.32 inch, 2.975 inch], [-1.35 inch, 2.905 inch], [-1.315 inch, 2.815 inch], [-1.35 inch, 2.775 inch]])
     opening_1 = circle(d: 2.6 inch, center: [2.35 inch, 1.1 inch])
     opening_2 = circle(d: 2.6 inch, center: [-2.35 inch, 1.1 inch])
     opening_3 = rect(1.3 inch, 1.2 inch, center: [0, 1.1 inch], corner: 0.1 inch)
@@ -20,8 +21,9 @@ part "Boat cross frame" {
     tooth_4 = slot(from: [-2.35 inch, 2.52 inch], to: [-2.35 inch, 2.3 inch], width: 0.2 inch)
     tooth_5 = slot(from: [-0.9378 inch, 0.9516 inch], to: [-1.1566 inch, 0.9746 inch], width: 0.2 inch)
     tooth_6 = slot(from: [-3.7622 inch, 0.9516 inch], to: [-3.5434 inch, 0.9746 inch], width: 0.2 inch)
-    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 + tooth_1 + tooth_2 + tooth_3 + tooth_4 + tooth_5 + tooth_6
+    outline = (body + tab_1 + tab_2 + tab_3 + tab_4) - opening_1 - opening_2 - opening_3 + tooth_1 + tooth_2 + tooth_3 + tooth_4 + tooth_5 + tooth_6
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

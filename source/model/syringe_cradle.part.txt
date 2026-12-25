@@ -2,7 +2,7 @@ partdown 3
 part "Syringe cradle" {
   material "PLA"
   color "#f07f1e"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Holds the hand syringe on the table
   sketch foot_plan on xy { foot = rect(1.3 inch, 1.9 inch, center: [0, 1.25 inch], corner: 0.15 inch) }

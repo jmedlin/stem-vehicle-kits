@@ -4,23 +4,24 @@ part "Rocker arm" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // The big arm. The star marks the end for the back wheel, and it goes right through, so it shows on both faces
   sketch plan on yz(0 inch) {
-    body = stroke([[2.1 inch, -1.45 inch], [0, 0], [-1.95 inch, -0.75 inch]], width: 0.36 inch)
-    tab_1 = circle(d: 0.5 inch, center: [2.1 inch, -1.45 inch])
-    tab_2 = circle(d: 1.06 inch, center: [0.26 inch, 0])
-    tab_3 = circle(d: 0.5 inch, center: [-1.95 inch, -0.75 inch])
-    tab_4 = circle(d: 0.56 inch, center: [1.302 inch, -0.899 inch])
+    body = slot(from: [0, 0], to: [2.1 inch, -1.45 inch], width: 0.85 inch, end_width: 0.5 inch)
+    tab_1 = slot(from: [0, 0], to: [-1.95 inch, -1.1 inch], width: 0.85 inch, end_width: 0.5 inch)
+    tab_2 = circle(d: 0.5 inch, center: [2.1 inch, -1.45 inch])
+    tab_3 = circle(d: 1.06 inch, center: [0.26 inch, 0])
+    tab_4 = circle(d: 0.5 inch, center: [-1.95 inch, -1.1 inch])
+    tab_5 = circle(d: 0.56 inch, center: [1.302 inch, -0.899 inch])
     opening_1 = circle(d: 0.315 inch, center: [0, 0])
     opening_2 = circle(d: 0.315 inch, center: [0.52 inch, 0])
     opening_3 = circle(d: 0.134 inch, center: [2.1 inch, -1.45 inch])
-    opening_4 = circle(d: 0.134 inch, center: [-1.95 inch, -0.75 inch])
-    opening_5 = polygon([[1.302 inch, -0.709 inch], [1.3523 inch, -0.8298 inch], [1.4827 inch, -0.8403 inch], [1.3833 inch, -0.9254 inch], [1.4137 inch, -1.0527 inch], [1.302 inch, -0.9845 inch], [1.1903 inch, -1.0527 inch], [1.2207 inch, -0.9254 inch], [1.1213 inch, -0.8403 inch], [1.2517 inch, -0.8298 inch]])
-    outline = (body + tab_1 + tab_2 + tab_3 + tab_4) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5
+    opening_4 = circle(d: 0.134 inch, center: [-1.95 inch, -1.1 inch])
+    opening_5 = polygon([[1.302 inch, -0.739 inch], [1.3443 inch, -0.8408 inch], [1.4542 inch, -0.8496 inch], [1.3705 inch, -0.9212 inch], [1.396 inch, -1.0284 inch], [1.302 inch, -0.971 inch], [1.208 inch, -1.0284 inch], [1.2335 inch, -0.9212 inch], [1.1498 inch, -0.8496 inch], [1.2597 inch, -0.8408 inch]])
+    outline = (body + tab_1 + tab_2 + tab_3 + tab_4 + tab_5) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame bogie = place(origin: [0, -1.95 inch, -0.75 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame bogie = place(origin: [0, -1.95 inch, -1.1 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame wheel = place(origin: [0, 2.1 inch, -1.45 inch], z: [1, 0, 0], x: [0, 1, 0])
 }

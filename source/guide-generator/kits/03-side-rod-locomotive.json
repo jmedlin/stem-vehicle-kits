@@ -536,9 +536,9 @@
     }
    ],
    "say": [
-    "Hold a white post behind a small hole.",
-    "Put a screw in from the other side.",
-    "Do this for both posts."
+    "Find the holes with *no dot*. Skip the front one.",
+    "Hold a white post behind each of the other two.",
+    "Put a screw in from the other side."
    ],
    "check": "The front hole is still empty."
   },
@@ -594,7 +594,7 @@
     }
    ],
    "say": [
-    "Hold the plow behind the front hole.",
+    "Hold the plow behind the front hole with *no dot*.",
     "The pointy end faces the front.",
     "Put a screw in from the other side."
    ],
@@ -767,7 +767,7 @@
     }
    ],
    "say": [
-    "Put a screw in each small hole.",
+    "Put a screw in each hole with *no dot*.",
     "Turn all three until they are snug."
    ],
    "check": "Give it a wiggle. It feels strong."
@@ -854,7 +854,7 @@
    ],
    "say": [
     "Slide three white tubes on each metal stick.",
-    "Push each stick through a pair of big holes."
+    "Push each stick through a hole *with a dot*."
    ],
    "check": "The same amount pokes out on each side."
   },
@@ -920,11 +920,25 @@
     }
    ],
    "say": [
-    "Do one side first. The *big* hole faces the train.",
-    "Push on three wheels until they stop.",
-    "Turn each one so its *small* hole is on top."
+    "The *big* hole faces the train. Do one side first.",
+    "Hold the far end of the stick. Push until the wheel stops.",
+    "Turn each wheel so its *small hole* is on top."
    ],
-   "check": "All three small holes are at the top."
+   "check": "All three small holes are at the top.",
+   "labels": [
+    {
+     "text": "Small hole",
+     "at": [
+      4.24,
+      -1.5,
+      1.17
+     ],
+     "move": [
+      -60,
+      -120
+     ]
+    }
+   ]
   },
   {
    "need": [
@@ -1099,10 +1113,11 @@
     }
    ],
    "say": [
-    "Turn the train around. Push on three wheels.",
-    "Turn each one so its small hole points *back*."
+    "Roll it until the side bar is at the *top*. Turn the train around.",
+    "Hold a wheel with its small hole pointing *back*.",
+    "Push it on until it stops. Do all three."
    ],
-   "check": "All three small holes point the same way."
+   "check": "On the other side, the bar is still at the top."
   },
   {
    "need": [
@@ -1196,10 +1211,11 @@
    ],
    "say": [
     "Put three sleeves in the last side bar.",
-    "Twist a wheel if a hole does not line up.",
+    "Hold the bar over the three small holes.",
     "Put in three screws until they are snug."
    ],
-   "check": "Roll the train. All six wheels turn together."
+   "check": "Roll the train. All six wheels turn together.",
+   "note": "If a hole does not line up, twist that wheel a little."
   },
   {
    "need": [
@@ -1357,7 +1373,7 @@
   ],
   "safe": [
    "*Stay safe:* Keep fingers away from the moving bars.",
-   "Keep hair and sleeves away from the wheels."
+   "Keep hair and loose clothes away from the wheels."
   ]
  },
  "why": {
@@ -1439,32 +1455,32 @@
    "price": "About 32¢ (similar doll)"
   }
  ],
- "cost": "Bought parts come to about *$3.20* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver and markers.",
+ "cost": "Bought parts come to about *$3.20* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, and markers.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
    "Laser cut *laser/sheet-1 and laser/sheet-2* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
    "Cut nine 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
    "Start every screw hole for the kids: drive a screw into each post end, the boiler, the plow, the cup and the wheels, then take it out.",
-   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them. Then try one wheel on a metal stick. It should be snug, but go on by hand.",
    "Try one sleeve in a side bar. It should turn freely. If it is tight, print it 2% smaller.",
-   "The plow and the dome need supports, which are already on in the print files. Add a brim to the two white posts: they print standing up.",
    "Pack the parts in a bag, using the counts on page 2."
   ],
   "watch": [
    "*Small parts.* Screws, sleeves, caps, tubes and the driver are choking hazards. Keep the kit away from children under 3.",
    "*Pinch points.* The side bars pass close to the wheels. Keep fingers out while it rolls.",
    "*Stick ends.* They are bare until steps 11 and 13, so check them for burrs before you pack.",
+   "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*Strong hands.* Six wheels and 15 screws are a lot for small hands. Steps 8, 11 and 14 are the hardest.",
    "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
   ]
  },
  "instructor": {
   "facts": [
-   "*Grades:* 4 and 5 alone, 3 with a partner",
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
    "*Time:* plan 75 minutes. This is a guess until your first class",
-   "*Groups:* one kit for each pair",
+   "*Groups:* one kit for each child or pair",
    "*Room:* a table, or 6 ft of smooth floor"
   ],
   "idea": "A linkage is a set of stiff parts, joined at pins, that passes motion from place to place. Here a wooden bar joins three wheels, so turning one turns them all. Steam trains used bars like this to share the engine’s push between many wheels.",
@@ -1507,7 +1523,6 @@
   ],
   "standards": [
    "*3-PS2-2:* measure motion and use the pattern to predict",
-   "*4-PS3-4:* design, test and improve a device that changes energy from one form to another",
    "*3-5-ETS1-1:* describe a problem, and what a good answer must do",
    "*3-5-ETS1-3:* run fair tests to find what to improve"
   ],
@@ -1613,7 +1628,7 @@
     "Side bars",
     "Try two, one, then no bars",
     "How many wheels turn when you turn one",
-    "With any bar on, all six. With no bars, only the two on that stick"
+    "With any bar on, all six. With *one* bar, the wheels can stick when that bar is all the way forward or back. Roll the train a bit, and try again"
    ],
    [
     "Mark a dot",
@@ -1635,7 +1650,7 @@
    ],
    [
     "Cargo",
-    "Tape coins to the deck",
+    "Set coins on the cab floor, by the driver",
     "Distance on the ramp",
     "Try it and see. More weight adds push down the ramp, and more rubbing"
    ]
@@ -1715,7 +1730,8 @@
    "*Steps 1 to 5, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
    "*Step 8, second side:* five tabs and three small holes line up at once. A partner should hold the train.",
    "*Steps 11 and 13, wheels:* hold the other end of the stick, so it does not slide out. A snug wheel may need a push against the table.",
-   "*Steps 12 and 14, side bars:* the sleeves are tiny, so hand them out in a cup. If the wheels bind, check that each sleeve sits flat, then twist the wheels until they roll."
+   "*Steps 12 and 14, side bars:* the sleeves are tiny, so hand them out in a cup. If the wheels bind, check that each sleeve sits flat, then twist the wheels until they roll.",
+   "*One bar off:* with one side bar, there is a dead spot at each end of its swing, about 26 degrees each way (35 with the yellow wheels). That is why the two sides point different ways."
   ],
   "before": [
    "Build one kit yourself. Nobody has built or tested this design yet.",
@@ -1727,7 +1743,7 @@
   "swaps": [
    [
     "Short-crank wheels",
-    "Take off both side bars, then all six wheels. Push on the yellow wheels, line up the small holes as in steps 11 to 14, and put the bars back",
+    "Take off both side bars, then all six wheels. Push on the yellow wheels as in steps 11 to 14: on the second side, set each wheel’s angle *before* you push it on. Then put the bars back",
     "How far the bar moves up and down, and how hard the train is to turn by pushing on one bar",
     "The small hole is 1/4 in from the middle, not 7/16 in. The bar should rise and fall about 1/2 in, not 7/8 in. Turning the wheels by the bar should take a harder push, like a short wrench"
    ]
@@ -1827,9 +1843,9 @@
    },
    "say": [
     "Take out the bar screws. Pull off all six wheels.",
-    "Push on the yellow wheels until they *stop*.",
-    "On one side, turn every small hole to the *top*.",
-    "On the other side, point them *back*. Add the bars."
+    "On one side, push on yellow wheels. Turn the small holes to the *top*.",
+    "On the other side, point each small hole *back*. Then push it on.",
+    "Check the first side. Still at the top? Add the bars."
    ]
   }
  ]

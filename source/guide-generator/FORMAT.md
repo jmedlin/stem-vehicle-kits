@@ -4,7 +4,7 @@
 2. `node info.mjs ASSEMBLY` lists each body's name, center and size in inches (x right, y back, z up; the front is -y).
 3. Fill in the data. Copy `kits/01-dragster.json`: it uses every feature.
 4. `node make_kit.mjs kits/NN-name.json OUTDIR` makes everything. Add `files-only` or `--pdf-only` for half of it.
-5. Fix every line that starts with CHECK. Then run `./look.sh OUTDIR` and look at every page (`PG=pg-tank ./look.sh OUTDIR` gives each kit its own picture folder).
+5. Fix every line that starts with CHECK. Then run `../look.sh OUTDIR` and look at every page (`PG=pg-tank ../look.sh OUTDIR` gives each kit its own picture folder).
 
 Runs are safe side by side: each works in its own temporary folder, and writes only to its OUTDIR. Use one OUTDIR and one data file per kit. Always end the command with `</dev/null`.
 
@@ -14,7 +14,7 @@ Runs are safe side by side: each works in its own temporary folder, and writes o
 - `unshown[]`: bodies drawn some other way in the parts list, like a rubber band
   - List a bought part's extra bodies after its first one, as in `["motor", "motor_shaft"]`: they're drawn with it and get no row of their own
 - Long lists fit by themselves, with no wrapper script: over 16 parts, page 2 uses five columns and shorter pictures, and a parts list over 20 rows gets tighter rows. If a CHECK line still says a page is too full, shorten the `spec` texts
-- `tools[]`: `name`, `icon` (screwdriver, marker, scissors)
+- `tools[]`: `name`, `icon` (screwdriver, cross, glasses, marker, scissors)
 - `steps[]`: `need` [[part name, how many]] (0 hides the number), `view`, `say` (up to 3), `check`, `note` (gray line under the picture), `adult` (only when a 3rd grader really can't), `times`
   - `add[]`: `body` (name or list), `from` [x, y, z] inches it is pulled out by (leave out to show it in place, in full color), `at` where the arrow ends, `start`/`end` 0 to 1 along the way, `arrow: false`, `color`
   - earlier parts are drawn faded by themselves. `hide[]` drops some, `with: []` draws none, `also[]` counts a body as added without drawing it
@@ -22,7 +22,7 @@ Runs are safe side by side: each works in its own temporary folder, and writes o
   - `labels[]` {text, at, move [px, px]}, `turns[]` {at, r, back} for a turning arrow, `arrows[]` {from, to, color}
 - `view`: right, left, front, top, back, or {toward: from the model to your eye, up, zoom}. Upside down: `up: [0,0,-1]` and a negative z in `toward`
 - `go` {title, picture (as a step), say, safe}, `why` {title, say}, `test` {head, rows, ask}, `fix` [[problem, answer]]
-- `buy[]` {name (as in parts), spec, price, way, count, file}. Names not in parts become extra rows. `cost`
+- `buy[]` {name (as in parts), spec, price, way, count (replaces the counted number), file}. Names not in parts become extra rows. `cost`
 - `grownups` {ready, watch}, `instructor` {facts, idea, goals, words, standards, lesson, ask, levels, fair, labels, picture, experiments, extraNote, extra, record, help, before}
 - `*stars*` make bold text
 

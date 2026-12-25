@@ -204,19 +204,18 @@
    "size": 0.7
   },
   {
-   "name": "White post",
+   "name": "Gear guard",
    "count": 1,
    "bodies": [
-    "standoff"
+    "gear_guard"
    ],
    "view": {
     "toward": [
-     0.7,
-     -1,
-     0.5
+     1,
+     -0.8,
+     0.6
     ]
-   },
-   "size": 0.8
+   }
   },
   {
    "name": "Tail fan",
@@ -444,58 +443,10 @@
     }
    ],
    "say": [
-    "Hold the nose behind the front hole.",
+    "Hold the nose behind the front hole with *no dot*.",
     "Put a screw in from the other side."
    ],
    "check": "The nose lines up with the front of the side."
-  },
-  {
-   "need": [
-    [
-     "White post",
-     1
-    ],
-    [
-     "Screw",
-     1
-    ]
-   ],
-   "view": {
-    "toward": [
-     0.8,
-     -1,
-     0.45
-    ]
-   },
-   "hide": [
-    "tail_boom",
-    "gear_plate_top",
-    "cap_1",
-    "tail_clamp"
-   ],
-   "add": [
-    {
-     "body": "standoff",
-     "from": [
-      -2.4,
-      0,
-      0
-     ]
-    },
-    {
-     "body": "screw_9",
-     "from": [
-      1.6,
-      0,
-      0
-     ]
-    }
-   ],
-   "say": [
-    "Hold the white post behind the next small hole.",
-    "Put a screw in from the other side."
-   ],
-   "check": "The post sticks out straight."
   },
   {
    "need": [
@@ -590,7 +541,7 @@
     ],
     [
      "Screw",
-     3
+     2
     ]
    ],
    "view": {
@@ -620,16 +571,6 @@
      "end": 0.36
     },
     {
-     "body": "screw_10",
-     "from": [
-      -2.9,
-      0,
-      0
-     ],
-     "start": 0.05,
-     "end": 0.36
-    },
-    {
      "body": "screw_8",
      "from": [
       -2.9,
@@ -643,9 +584,79 @@
    "say": [
     "Line up the four tabs with the slots.",
     "Press the other side on *flat*.",
-    "Put a screw in each small hole."
+    "Put a screw in the *front* hole and the *back* hole."
    ],
-   "check": "Give it a wiggle. It feels strong."
+   "check": "Give it a wiggle. It feels strong.",
+   "note": "The hole in the middle stays empty for now."
+  },
+  {
+   "need": [
+    [
+     "Big blades",
+     1
+    ],
+    [
+     "Blade hub",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "with": [],
+   "view": {
+    "toward": [
+     1,
+     -0.7,
+     0.7
+    ]
+   },
+   "add": [
+    {
+     "body": "rotor_hub"
+    },
+    {
+     "body": "rotor",
+     "from": [
+      0,
+      0,
+      0.7
+     ],
+     "arrow": false
+    },
+    {
+     "body": "screw_1",
+     "from": [
+      0,
+      0,
+      2.2
+     ],
+     "start": 0.1,
+     "end": 0.55
+    },
+    {
+     "body": "screw_2",
+     "from": [
+      0,
+      0,
+      2.2
+     ],
+     "start": 0.1,
+     "end": 0.55
+    }
+   ],
+   "focus": [
+    "rotor_hub",
+    "rotor"
+   ],
+   "pad": 0.03,
+   "say": [
+    "Set the big blades on top of the blade hub.",
+    "Match up the two holes.",
+    "Put in two screws."
+   ],
+   "check": "The blades and the hub turn as one."
   },
   {
    "need": [
@@ -741,7 +752,10 @@
     "side_right",
     "screw_5",
     "screw_6",
-    "screw_9"
+    "rotor",
+    "rotor_hub",
+    "screw_1",
+    "screw_2"
    ],
    "add": [
     {
@@ -784,81 +798,16 @@
    "say": [
     "Push the stick *up* through both decks.",
     "Slide a white tube down over the top.",
-    "Hold the gear so it can’t fall."
+    "Keep one hand under the gear."
    ],
    "check": "The white tube goes through the top deck."
   },
   {
    "need": [
     [
-     "Big blades",
-     1
-    ],
-    [
      "Blade hub",
-     1
+     0
     ],
-    [
-     "Screw",
-     2
-    ]
-   ],
-   "with": [],
-   "view": {
-    "toward": [
-     1,
-     -0.7,
-     0.7
-    ]
-   },
-   "add": [
-    {
-     "body": "rotor_hub"
-    },
-    {
-     "body": "rotor",
-     "from": [
-      0,
-      0,
-      0.7
-     ],
-     "arrow": false
-    },
-    {
-     "body": "screw_1",
-     "from": [
-      0,
-      0,
-      2.2
-     ],
-     "start": 0.1,
-     "end": 0.55
-    },
-    {
-     "body": "screw_2",
-     "from": [
-      0,
-      0,
-      2.2
-     ],
-     "start": 0.1,
-     "end": 0.55
-    }
-   ],
-   "focus": [
-    "rotor_hub",
-    "rotor"
-   ],
-   "pad": 0.03,
-   "say": [
-    "Set the big blades on top of the blade hub.",
-    "Match up the two holes.",
-    "Put in two screws."
-   ],
-   "check": "The blades and the hub turn as one."
-  },
-  {
-   "need": [
     [
      "Screw",
      1
@@ -910,7 +859,7 @@
     }
    ],
    "say": [
-    "Push the blade hub down over the stick.",
+    "Keep one hand under the gear. Push the hub onto the stick.",
     "Stop when it sits on the top deck.",
     "Put a screw in the side of the hub. Make it snug."
    ],
@@ -937,8 +886,7 @@
    "hide": [
     "side_right",
     "screw_5",
-    "screw_6",
-    "screw_9"
+    "screw_6"
    ],
    "add": [
     {
@@ -969,7 +917,7 @@
    "say": [
     "Hold the wheel gear *under* the stick gear.",
     "Fit the teeth together.",
-    "Push a metal stick through the side and the gear."
+    "Push a metal stick in the back hole *with a dot*."
    ],
    "check": "Turn the stick. The blades spin!"
   },
@@ -1022,6 +970,66 @@
   {
    "need": [
     [
+     "Gear guard",
+     1
+    ],
+    [
+     "Screw",
+     2
+    ]
+   ],
+   "view": {
+    "toward": [
+     1,
+     -0.8,
+     -0.45
+    ]
+   },
+   "focus": [
+    "side_right",
+    "side_left",
+    "gear_guard"
+   ],
+   "pad": 0.08,
+   "add": [
+    {
+     "body": "gear_guard",
+     "from": [
+      0,
+      0,
+      -1.9
+     ],
+     "start": 0.15,
+     "end": 0.8
+    },
+    {
+     "body": "screw_9",
+     "from": [
+      1.6,
+      0,
+      0
+     ]
+    },
+    {
+     "body": "screw_10",
+     "from": [
+      -1.6,
+      0,
+      0
+     ],
+     "arrow": false
+    }
+   ],
+   "say": [
+    "Tip the helicopter back. Push the guard *up* around the gears.",
+    "It snaps onto the white tubes.",
+    "Put in two screws, one on each side."
+   ],
+   "check": "Turn the blades. The gears still spin."
+  },
+  {
+   "need": [
+    [
      "Metal stick",
      1
     ],
@@ -1066,7 +1074,7 @@
    ],
    "say": [
     "Slide three white tubes on the last stick.",
-    "Push it all through the front holes."
+    "Push it all in the front holes *with a dot*."
    ],
    "check": "The same amount pokes out on each side."
   },
@@ -1233,7 +1241,7 @@
     "The hole faces the wood.",
     "Push until it *stops*."
    ],
-   "check": "Roll it. The big blades spin."
+   "check": "Pull on each wheel. It stays on. Roll it: the blades spin!"
   },
   {
    "need": [
@@ -1294,7 +1302,7 @@
    ],
    "say": [
     "Put the white peg through the tail fan.",
-    "Hold it on the hole in the tail.",
+    "Hold the peg on the hole in the tail.",
     "Put a screw in from the other side."
    ],
    "check": "Blow on the tail fan. It spins."
@@ -1352,14 +1360,15 @@
    "pad": 0.08
   },
   "say": [
-   "Set it on a floor or a thin rug.",
-   "Hold the tail and press down a little.",
+   "Set it on a thin rug, or a floor with some grip.",
+   "Press down on the body, over the *back wheels*.",
+   "Keep your hand *below* the blades.",
    "Push it *slowly*. Watch the blades.",
    "Now pull it back. Which way do they spin?"
   ],
   "safe": [
    "*Stay safe:* Keep faces and fingers away from the blades.",
-   "Keep fingers and hair away from the gears.",
+   "Keep the gear guard on. Keep hair away from the gears.",
    "This one stays on the ground. Please do not throw it."
   ]
  },
@@ -1400,7 +1409,7 @@
  "fix": [
   [
    "The wheels slide.",
-   "Press down a little. Try a thin rug."
+   "Press down over the back wheels. Try a thin rug."
   ],
   [
    "The blades do not turn.",
@@ -1437,32 +1446,34 @@
    "price": "$9.34 for 100 (9¢ each)"
   }
  ],
- "cost": "Bought parts come to about *$2.40* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver.",
+ "cost": "Bought parts come to about *$2.40* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
-   "Laser cut *laser/sheet-1 and laser/sheet-2* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Laser cut *laser/sheet-1* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
+   "*Grain.* Wood is stronger along its grain. Lay the sheet so the outer grain runs left to right on the drawing. That is along the tail. Use a flat piece with no knots or gaps for the big blades.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
    "Cut seven 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
-   "Start every screw hole for the kids: drive a screw into the nose, post, tail block, hub and peg, then take it out.",
-   "Try one wheel on a metal stick. It should be snug, but go on by hand. If not, print it 1% bigger or smaller.",
-   "Add a brim to the white post: it prints standing up. Clean any strings off the gear teeth. Turn the two gears together by hand before you pack them.",
+   "Start every screw hole for the kids: drive a screw into the nose, guard, tail block, hub and peg, then take it out.",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them. Then try one wheel on a metal stick. It should be snug, but go on by hand.",
+   "Clean any strings off the gear teeth. Turn the two gears together by hand before you pack them.",
    "Pack the parts in a bag, using the counts on page 2."
   ],
   "watch": [
    "*Small parts.* Screws, caps, tubes and the peg are choking hazards. Keep the kit away from children under 3.",
-   "*Spinning blades.* They are thin wood at a child’s eye level when it sits on a table. Use it on the floor.",
-   "*Gears.* They can pinch a fingertip or catch hair through the open sides.",
+   "*Spinning blades.* The ring around them is meant to keep the blade tips off fingers and faces. Use it on the floor, not on a table at eye level.",
+   "*Gears.* The guard is meant to keep fingertips out. Do not run it with the guard off.",
+   "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*Stick ends.* They are bare until step 15, so check them for burrs before you pack.",
-   "*Strong hands.* Gears, tires and wheels are snug. Steps 7, 11 and 14 are the hardest.",
+   "*Strong hands.* Gears, tires and wheels are snug. Steps 7, 10 and 14 are the hardest.",
    "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
   ]
  },
  "instructor": {
   "facts": [
-   "*Grades:* 4 and 5 alone, 3 with a partner",
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
    "*Time:* plan 75 minutes. This is a guess until your first class",
-   "*Groups:* one kit for each pair",
+   "*Groups:* one kit for each child or pair",
    "*Room:* 6 ft of floor with some grip, such as a thin rug"
   ],
   "idea": "Gears pass turning from one place to another. The two gears here meet at a right angle, so rolling wheels turn an upright stick. Both have 16 teeth, so the blades make one turn for each turn of the wheels.",
@@ -1505,7 +1516,6 @@
   ],
   "standards": [
    "*3-PS2-2:* measure motion and use the pattern to predict",
-   "*4-PS3-4:* design, test and improve a device that changes energy from one form to another",
    "*3-5-ETS1-1:* describe a problem, and what a good answer must do",
    "*3-5-ETS1-3:* run fair tests to find what to improve"
   ],
@@ -1523,7 +1533,7 @@
    [
     "40 min",
     "Build",
-    "Kids follow the guide. Check that the gears meet at step 11."
+    "Kids follow the guide. Check that the gears meet at step 10."
    ],
    [
     "15 min",
@@ -1559,7 +1569,7 @@
    ]
   ],
   "levels": [
-   "*Easier:* hand out the body already built, and start at step 7.",
+   "*Easier:* hand out the body already built, and start at step 6.",
    "*Easier:* skip the tail fan.",
    "*Harder:* count the teeth on both gears, and use them to predict the turns.",
    "*Harder:* draw a gear pair that would spin the blades twice as fast."
@@ -1633,13 +1643,13 @@
    ],
    [
     "Weight",
-    "Tape a coin near the end of each blade",
+    "Loop a strip of paper around each blade, near the ring. Tape the strip to itself",
     "How long they spin after you stop",
     "Heavier blades are harder to start. Rubbing in the gears may still stop them fast"
    ],
    [
     "Flip the gear",
-    "Take off a back wheel and turn the wheel gear around",
+    "Take off the gear guard and a back wheel. Turn the wheel gear around, and put the guard back on",
     "Which way the blades spin",
     "It now pushes on the other side, so they should spin the other way. It works in the 3D model, but nobody has tried it for real"
    ]
@@ -1716,11 +1726,12 @@
    ]
   },
   "help": [
-   "*Steps 3, 9 and 16, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
-   "*Step 6, second side:* four tabs and three small holes line up at once. A partner can hold it.",
+   "*Steps 3, 6 and 16, screws:* the first turns cut a thread in the plastic. Start the holes before class.",
+   "*Step 5, second side:* four tabs line up at once. Start at one end.",
    "*Step 7, stick gear:* it is a tight push. Press the stick down with a block of wood.",
-   "*Steps 8 and 10:* one hand has to hold the gear up while the other adds the hub. A partner helps.",
-   "*Step 11, wheel gear:* the teeth must meet before the stick goes in. Look from the side.",
+   "*Steps 8 and 9:* keep one hand under the gear until the hub’s screw is snug. The blades are already on the hub, so the other hand is free.",
+   "*Step 10, wheel gear:* the teeth must meet before the stick goes in. Look from the side.",
+   "*Step 12, guard:* the gears must be in the middle first. If it will not snap on, slide the white tubes in.",
    "*Step 14, tires:* stretching TPU takes strong fingers."
   ],
   "before": [
@@ -1733,15 +1744,16 @@
   "swaps": [
    [
     "Speed-up gears",
-    "Undo steps 12 to 7 of the kid guide. The small yellow gear goes on the tall stick, and the big one on the wheel stick. Then build steps 7 to 12 again and push the wheel back on. Allow 10 minutes",
+    "Take a back wheel off, then undo steps 12 to 7 of the kid guide. The gear guard comes off first, with its two screws. The small yellow gear goes on the tall stick, and the big one on the wheel stick. Then build steps 7 to 12 again and push the wheel back on. Allow 10 minutes",
     "Blade turns for 1, 2 and 4 turns of the wheels",
-    "24 teeth turn 12, so the blades should go around twice for each turn of the wheels. The blades are harder to start, so the tires may slip on a slick floor"
+    "24 teeth turn 12, so the blades should go around twice for each turn of the wheels. The blades are harder to start, so the tires slip unless you press down over the back wheels"
    ]
   ],
   "swapCare": [
    "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
    "*Faster blades:* they turn twice as fast for the same push. Try it yourself first, keep a clear space around it, and have kids push at a slow walk.",
-   "Print the big gear with supports on, and pick them off its teeth. The 3MF plate already has them turned on.",
+   "Add a brim to the small gear when you print it. Nothing here needs supports.",
+   "Put the gear guard back on before anyone runs it.",
    "The two yellow gears only work as a pair. A yellow gear does not fit a purple one.",
    "Wheels, gears and pulleys grip with a tight push. After many swaps they can work loose. Print a new one when that happens."
   ]
@@ -1799,7 +1811,7 @@
     "main_axle_tire_left",
     "main_axle_tube_1",
     "nose",
-    "standoff",
+    "gear_guard",
     "screw_1",
     "screw_2",
     "screw_3",
@@ -1865,9 +1877,9 @@
     ]
    },
    "say": [
-    "Pull off a back wheel. Pull out its stick and gear.",
-    "Loosen the hub screw. Lift off the blades.",
-    "Slide the tall stick down and out. Trade the gears.",
+    "Take off the gear guard: two screws. Pull off a back wheel.",
+    "Pull out its stick and gear. Loosen the hub screw. Lift off the blades.",
+    "Trade the gears. The *small* one goes on the tall stick.",
     "Do steps *7* to *12* again. Push the wheel on."
    ]
   }

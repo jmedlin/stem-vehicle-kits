@@ -4,7 +4,6 @@ part "Dragster floor" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Tabs lock into both side rails
   sketch plan on xy(1.49 inch) {
     body = rect(1.1 inch, 1.5 inch, center: [0, -0.15 inch])
@@ -13,6 +12,7 @@ part "Dragster floor" {
     opening_1 = circle(d: 0.134 inch, center: [0, -0.5 inch])
     outline = (body + tab_1 + tab_2) - opening_1
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

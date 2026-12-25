@@ -399,11 +399,11 @@
     "screw_12"
    ],
    "say": [
-    "Push a long pin through a wheel.",
-    "Push it into the hole at the end of the arm.",
-    "Put a screw in from the other side. Do both ends."
+    "Put a long pin through a wheel. The side that *sticks out* faces the arm.",
+    "Hold the pin against the hole at the end of the arm.",
+    "Hold the pin *still*. Put a screw in from the other side."
    ],
-   "check": "Both wheels spin.",
+   "check": "Do both ends. Both wheels spin.",
    "pad": 0.06
   },
   {
@@ -533,7 +533,7 @@
    ],
    "say": [
     "Find the *star* on each big arm.",
-    "Add a wheel to the end with the star.",
+    "Add a wheel to that end, just like step 2.",
     "Put the wheels on *opposite* sides, like the picture."
    ],
    "check": "The two arms look like mirror twins.",
@@ -639,11 +639,11 @@
     "screw_13"
    ],
    "say": [
-    "Push a short pin through a small arm. Add a *ring*.",
+    "Push a short pin through a small arm, from the *wheel* side. Add a ring.",
     "Hold it on the end of a big arm with *no* star.",
-    "Put a screw in from the back. Do both arms."
+    "Hold the pin *still*. Put a screw in from the back."
    ],
-   "check": "The small arm rocks up and down.",
+   "check": "All three wheels are on the same side. Do both arms.",
    "pad": 0.06
   },
   {
@@ -776,7 +776,7 @@
    "say": [
     "Set a side on the pin.",
     "Its *triangles* go by the small arm.",
-    "Put a screw in the hole next to the triangles."
+    "Put a screw in the hole *over the pin*."
    ],
    "check": "The big arm swings.",
    "labels": [
@@ -1432,25 +1432,290 @@
     {
      "points": [
       [
-       -2.7,
-       -3.75,
-       0.26
+       -2.9,
+       -3.55,
+       0.065
       ],
       [
-       0,
-       -3.75,
-       0.26
-      ],
-      [
-       2.7,
-       -3.75,
-       0.26
+       2.9,
+       -3.55,
+       0.065
       ]
      ],
-     "d": 0.5,
-     "color": "#8fb4e8",
-     "closed": false,
-     "fade": 0
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.69,
+       0.065
+      ],
+      [
+       2.9,
+       -3.69,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.83,
+       0.065
+      ],
+      [
+       2.9,
+       -3.83,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.9699999999999998,
+       0.065
+      ],
+      [
+       2.9,
+       -3.9699999999999998,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.109999999999999,
+       0.065
+      ],
+      [
+       2.9,
+       -4.109999999999999,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.25,
+       0.065
+      ],
+      [
+       2.9,
+       -4.25,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.39,
+       0.065
+      ],
+      [
+       2.9,
+       -4.39,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.53,
+       0.065
+      ],
+      [
+       2.9,
+       -4.53,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.67,
+       0.065
+      ],
+      [
+       2.9,
+       -4.67,
+       0.065
+      ]
+     ],
+     "d": 0.13,
+     "color": "#c9a36a"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.55,
+       0.195
+      ],
+      [
+       2.9,
+       -3.55,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.69,
+       0.195
+      ],
+      [
+       2.9,
+       -3.69,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.83,
+       0.195
+      ],
+      [
+       2.9,
+       -3.83,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -3.9699999999999998,
+       0.195
+      ],
+      [
+       2.9,
+       -3.9699999999999998,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.109999999999999,
+       0.195
+      ],
+      [
+       2.9,
+       -4.109999999999999,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.25,
+       0.195
+      ],
+      [
+       2.9,
+       -4.25,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.39,
+       0.195
+      ],
+      [
+       2.9,
+       -4.39,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.53,
+       0.195
+      ],
+      [
+       2.9,
+       -4.53,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
+    },
+    {
+     "points": [
+      [
+       -2.9,
+       -4.67,
+       0.195
+      ],
+      [
+       2.9,
+       -4.67,
+       0.195
+      ]
+     ],
+     "d": 0.13,
+     "color": "#dfc194"
     }
    ],
    "arrows": [
@@ -1482,26 +1747,26 @@
      ]
     },
     {
-     "text": "Bump",
+     "text": "Two boards",
      "at": [
-      -2.3,
-      -3.75,
-      0.5
+      -2.4,
+      -4.4,
+      0.26
      ],
      "move": [
       0,
-      -110
+      -95
      ]
     }
    ],
    "pad": 0.05
   },
   "say": [
-   "Put a flat book on the floor.",
-   "Push the rover slowly from behind.",
-   "Roll it up and over the book.",
+   "Stack two thin wood boards on the floor.",
+   "Push the rover *low*, by the back wheels.",
+   "Roll it slowly up and over.",
    "Look at the wheels. Do they all touch?",
-   "Add one more book. Try again!"
+   "Add one more board. Try again!"
   ],
   "safe": [
    "*Good to know:* Roll it on the floor, not on a table.",
@@ -1520,16 +1785,11 @@
  },
  "test": {
   "head": [
-   "Books",
+   "Boards",
    "My guess",
    "Did it get over?"
   ],
   "rows": [
-   [
-    "1",
-    "",
-    ""
-   ],
    [
     "2",
     "",
@@ -1537,6 +1797,11 @@
    ],
    [
     "3",
+    "",
+    ""
+   ],
+   [
+    "4",
     "",
     ""
    ]
@@ -1572,14 +1837,16 @@
    "price": "$9.34 for 100 (9¢ each)"
   }
  ],
- "cost": "Bought parts come to about *$1.60* for each kit: just the 17 screws. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver.",
+ "cost": "Bought parts come to about *$1.60* for each kit: just the 17 screws. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them.",
    "Laser cut the sheets in *laser/* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Print the PLA plates and the TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
    "Start every screw hole for the kids: drive a screw into each pin, post, foot and dish, then take it out.",
    "Try one tire on a wheel. It should stretch on by hand and stay put.",
+   "Save four flat scraps of 1/8 in plywood, 8 in wide or more, for each group. They are the bumps. Our sums say the rover climbs 3 boards (3/8 in) pushed low, and only 2 (1/4 in) pushed at the deck.",
    "Pack the parts in a bag, using the counts on page 2."
   ],
   "watch": [
@@ -1595,7 +1862,7 @@
    "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
    "*Time:* plan 75 minutes. This is a guess until your first class",
    "*Groups:* one kit for each child or pair",
-   "*Room:* clear floor, and flat books for bumps"
+   "*Room:* clear floor, and thin boards for bumps"
   ],
   "idea": "A rover has to keep its wheels on rough ground. The arms on this one swing, so a wheel can climb a rock while the others stay down. That shares the weight between the wheels, and keeps more of them gripping. Real Mars rovers use a similar set of arms, called a rocker-bogie.",
   "goals": [
@@ -1641,7 +1908,7 @@
    [
     "5 min",
     "Hook",
-    "Roll a toy car at a book. Ask why it stops."
+    "Roll a toy car at a board. Ask why it stops."
    ],
    [
     "5 min",
@@ -1656,7 +1923,7 @@
    [
     "15 min",
     "Test",
-    "Try 1, 2 and 3 books. Watch the wheels."
+    "Try 2, 3 and 4 boards. Watch the wheels."
    ],
    [
     "10 min",
@@ -1692,7 +1959,7 @@
    "*Harder:* measure the tallest bump, and compare it with the height of a wheel.",
    "*Harder:* design a bumpy moon course for another team."
   ],
-  "fair": "Change one thing at a time. Use the same books, the same floor and the same slow push. Try each bump three times.",
+  "fair": "Change one thing at a time. Use the same boards and floor, and the same slow push, *low* by the back wheels. Try each bump three times.",
   "labels": [
    {
     "text": "Tires on or off",
@@ -1744,15 +2011,15 @@
   "experiments": [
    [
     "Bump height",
-    "Stack 1, 2, then 3 books",
+    "Stack 2, 3, then 4 boards of 1/8 in plywood",
     "Did it get over?",
-    "A step taller than the middle of the wheel should be much harder"
+    "Pushed low, it should climb 3 boards. Four is close to the limit. Pushed at the deck, it stops sooner"
    ],
    [
     "Tires",
     "Take the tires off all six wheels",
     "Tallest bump it climbs",
-    "Hard, smooth wheels should grip less"
+    "Hard, smooth wheels grip less. The wheels also shrink from 1.5 to 1.2 in, so both changes count. It should climb less"
    ],
    [
     "Cargo",
@@ -1857,13 +2124,13 @@
    [
     "Lock plug",
     "Push it through the empty hole in the big arm that swings, into the small hole in the body. Pull it out by its knob",
-    "Most books it climbs, and how many wheels touch",
+    "Most boards it climbs, and how many wheels touch",
     "The arms can no longer share a bump, so a wheel should lift off and the body should lean more"
    ],
    [
     "Tall tires",
-    "Take the plug out first. Trade all six tires",
-    "Most books it climbs",
+    "Take the plug out first. Take each wheel off its arm (one screw) *before* you change its tire. Pulling on a tire can bend an arm",
+    "Most boards it climbs",
     "The wheels are 1.8 in tall, not 1.5 in, so their middles sit higher. It should climb a taller step. Each push also has to turn heavier wheels"
    ]
   ],
@@ -1880,7 +2147,7 @@
   "head": [
    "Rover",
    "My guess",
-   "Most books it climbed"
+   "Most boards it climbed"
   ],
   "rows": [
    [
@@ -1901,7 +2168,7 @@
   ],
   "ask": "Watch from the side. When do all six wheels touch?",
   "safe": [
-   "Keep fingers away from the arms when they swing."
+   "Push it *low*, by the back wheels. Keep fingers away from the arms."
   ]
  },
  "swaps": [
@@ -1991,9 +2258,9 @@
     ]
    },
    "say": [
-    "Pull the plug out. Pull off all six tires.",
-    "Stretch a tall tire onto each wheel.",
-    "Push until it sits flat all the way around."
+    "Pull the plug out. Take one wheel off: undo its screw.",
+    "Trade its tire. Push until it sits flat all the way around.",
+    "Hold the pin still. Put the wheel back. Do all six."
    ]
   }
  ]

@@ -3,9 +3,11 @@ part "Cord" {
   material "Nylon" (density: 1140 kg/m3)
   color "#eceae0"
   bought
-  designation "1/16 in braided nylon cord, 12 ft"
-  // Drawn short here. Tie the real one across the room
-  sketch end on xz(-4.3 inch) { cord = circle(d: 0.0625 inch) }
-  cord = extrude(end, 8.6 inch)
+  designation "1/16 in braided nylon cord, 5 ft"
+  // Drawn short here. The real one runs about 1 m between the towers, on one table. The loop hooks on the link
+  sketch end on xz(-3 inch) { cord = circle(d: 0.0625 inch) }
+  cord = extrude(end, 7.17 inch)
+  sketch loop_plan on xy(-0.0312 inch) { loop = stroke([0, 2.98 inch], line([0.235 inch, 3.35 inch]), line([0.235 inch, 3.74 inch]), line([-0.235 inch, 3.74 inch]), line([-0.235 inch, 3.35 inch]), line([0, 2.98 inch]), width: 0.0625 inch) }
+  loop = extrude(loop_plan, 0.0625 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

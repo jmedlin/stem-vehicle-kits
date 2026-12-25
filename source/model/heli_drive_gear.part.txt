@@ -2,7 +2,7 @@ partdown 3
 part "Axle gear" {
   material "PLA"
   color "#7b4fc2"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Two of these mesh at a right angle. The points of both cones meet at the axle
   sketch small on yz(0.32 inch) { teeth = gear(16, module: 0.04 inch, cone: 45 deg, backlash: 0.008 inch) }
@@ -16,8 +16,8 @@ part "Axle gear" {
   // Three crush ribs, 2.9 mm across, grip the smooth 3 mm rod
   sketch rib_plan on yz(0.34 inch) { ribs = spin(circle(d: 0.04 inch, center: [0.0771 inch, 0]), count: 3) }
   ribs = extrude(rib_plan, 0.14 inch)
-  // The end of the tube sits in this shallow ring
-  sketch seat_plan on yz(0.51 inch) { seat_ring = circle(d: 0.19 inch) }
-  seat_ring = cut(seat_plan, depth: 0.028 inch)
+  // The end of the tube sits in this shallow cone
+  sketch seat_plan on xy { seat_ring = polygon([[0.51 inch, 0], [0.51 inch, 0.107 inch], [0.468 inch, 0.065 inch], [0.468 inch, 0]]) }
+  seat_ring = cut(seat_plan, axis: x)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

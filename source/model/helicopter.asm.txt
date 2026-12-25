@@ -40,7 +40,7 @@ assembly "Gear helicopter" {
   use screw_6 = part("m3_screw.part")
   use screw_7 = part("m3_screw.part")
   use screw_8 = part("m3_screw.part")
-  use standoff = part("standoff.part", length: 1.5 inch)
+  use gear_guard = part("heli_guard.part")
   use screw_9 = part("m3_screw.part")
   use screw_10 = part("m3_screw.part")
 
@@ -68,7 +68,6 @@ assembly "Gear helicopter" {
   frame screw_6_spot = place(origin: [0.875 inch, 1.9 inch, 2.15 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_7_spot = place(origin: [-0.875 inch, -2.45 inch, 1.4 inch], z: [-1, 0, 0], x: [0, 1, 0])
   frame screw_8_spot = place(origin: [-0.875 inch, 1.9 inch, 2.15 inch], z: [-1, 0, 0], x: [0, 1, 0])
-  frame standoff_spot = place(origin: [0, -0.6 inch, 1.05 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_9_spot = place(origin: [0.875 inch, -0.6 inch, 1.05 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame screw_10_spot = place(origin: [-0.875 inch, -0.6 inch, 1.05 inch], z: [-1, 0, 0], x: [0, 1, 0])
 
@@ -112,7 +111,7 @@ assembly "Gear helicopter" {
   joint screw_6_fix = fixed(screw_6_spot, screw_6.seat, same_way: true)
   joint screw_7_fix = fixed(screw_7_spot, screw_7.seat, same_way: true)
   joint screw_8_fix = fixed(screw_8_spot, screw_8.seat, same_way: true)
-  joint standoff_fix = fixed(standoff_spot, standoff.hub, same_way: true)
+  joint gear_guard_fix = fixed(kit, gear_guard.seat, same_way: true)
   joint screw_9_fix = fixed(screw_9_spot, screw_9.seat, same_way: true)
   joint screw_10_fix = fixed(screw_10_spot, screw_10.seat, same_way: true)
   fit grip_1 = pressed(main_axle, main_axle_right, by: 0.1 mm)
@@ -131,6 +130,6 @@ assembly "Gear helicopter" {
   fit thread_6 = threaded(screw_6, tail_clamp)
   fit thread_7 = threaded(screw_7, nose)
   fit thread_8 = threaded(screw_8, tail_clamp)
-  fit thread_9 = threaded(screw_9, standoff)
-  fit thread_10 = threaded(screw_10, standoff)
+  fit thread_9 = threaded(screw_9, gear_guard)
+  fit thread_10 = threaded(screw_10, gear_guard)
 }

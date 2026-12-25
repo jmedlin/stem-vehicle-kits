@@ -5,15 +5,21 @@ assembly "Swap parts for the motor cable car" {
   use small_free_pulley = part("small_free_pulley.part")
   use hard_motor_pulley = part("hard_drive_pulley.part")
   use hard_free_pulley = part("hard_free_pulley.part")
+  use soft_link = part("cord_link_soft.part")
+  use firm_link = part("cord_link_firm.part")
 
   frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame small_motor_pulley_spot = place(origin: [-2.4 inch, 0, 0.18 inch], z: [0, 0, -1], x: [1, 0, 0])
   frame small_free_pulley_spot = place(origin: [-1.2 inch, 0, 0.18 inch], z: [0, 0, -1], x: [1, 0, 0])
   frame hard_motor_pulley_spot = place(origin: [0.4 inch, 0, 0.18 inch], z: [0, 0, -1], x: [1, 0, 0])
   frame hard_free_pulley_spot = place(origin: [1.9 inch, 0, 0.18 inch], z: [0, 0, -1], x: [1, 0, 0])
+  frame soft_link_spot = place(origin: [-2 inch, -1.3 inch, 0.197 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame firm_link_spot = place(origin: [0.2 inch, -1.3 inch, 0.197 inch], z: [0, 0, 1], x: [1, 0, 0])
 
   joint small_motor_pulley_fix = fixed(small_motor_pulley_spot, small_motor_pulley.hub, same_way: true)
   joint small_free_pulley_fix = fixed(small_free_pulley_spot, small_free_pulley.hub, same_way: true)
   joint hard_motor_pulley_fix = fixed(hard_motor_pulley_spot, hard_motor_pulley.hub, same_way: true)
   joint hard_free_pulley_fix = fixed(hard_free_pulley_spot, hard_free_pulley.hub, same_way: true)
+  joint soft_link_fix = fixed(soft_link_spot, soft_link.hub, same_way: true)
+  joint firm_link_fix = fixed(firm_link_spot, firm_link.hub, same_way: true)
 }

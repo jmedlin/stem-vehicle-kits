@@ -4,7 +4,6 @@ part "Stern arm" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // The band goes in at the back and drops down into the hook, so it can not fall out
   sketch plan on yz(0 inch) {
     body = polygon([[0.4 inch, 2.65 inch], [0.4 inch, 2.15 inch], [2.2 inch, 0.72 inch], [3.05 inch, 0.72 inch], [3.15 inch, 1.35 inch], [2.3 inch, 2.65 inch]], corner: 0.12 inch)
@@ -13,6 +12,7 @@ part "Stern arm" {
     opening_1 = stroke([[2.75 inch, 0.965 inch], [2.75 inch, 1.4 inch], [3.6 inch, 1.4 inch]], width: 0.16 inch)
     outline = (body + tab_1 + tab_2) - opening_1
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

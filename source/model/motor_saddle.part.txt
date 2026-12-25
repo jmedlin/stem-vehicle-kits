@@ -2,7 +2,7 @@ partdown 3
 part "Motor saddle" {
   material "PLA"
   color "#a8c62f"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // why: hugs the motor with two M3 x 12 screws, so it needs no long screws and no glue
   sketch plan on xy(-0.85 inch) {

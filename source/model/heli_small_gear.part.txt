@@ -2,7 +2,7 @@ partdown 3
 part "12-tooth shaft gear" {
   material "PLA"
   color "#f7b81c"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Turned by the 24-tooth gear on the axle
   sketch small on yz(0.32 inch) { teeth = gear(12, module: 0.02667 inch, pressure_angle: 25 deg, cone: 26.565 deg, backlash: 0.008 inch) }

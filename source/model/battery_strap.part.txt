@@ -2,7 +2,7 @@ partdown 3
 part "Battery strap" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#f7b81c"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // why: arches over the battery box and snaps into two slots. The box slides out under it, so nothing comes apart to change the batteries
   sketch arch on xz(-0.2 inch) {
@@ -14,4 +14,6 @@ part "Battery strap" {
   }
   strap = extrude(arch, 0.4 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Printed on its side, so it needs no supports and bends along its layers
+  frame print_bed = place(origin: [0, 0.2 inch, 0.3 inch], z: [0, 1, 0], x: [1, 0, 0])
 }

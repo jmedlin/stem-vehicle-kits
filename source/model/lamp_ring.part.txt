@@ -2,7 +2,7 @@ partdown 3
 part "Lamp ring" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#f3ecdc"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // why: pushes over the LED from outside and holds it, so it needs no glue
   sketch end on yz { ring = circle(d: 0.38 inch)

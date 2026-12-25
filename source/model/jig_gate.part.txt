@@ -2,7 +2,7 @@ partdown 3
 part "Tube cutter gate" {
   material "PLA"
   color "#e07b28"
-  made by print(walls: 4, infill: 30)
+  made by print(walls: 4, infill: 30, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Closed, it stops the tube at 25 mm. Swing it up and the next push drops the piece out
   sketch plan on yz {

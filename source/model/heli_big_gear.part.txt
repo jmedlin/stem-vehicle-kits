@@ -2,7 +2,7 @@ partdown 3
 part "24-tooth axle gear" {
   material "PLA"
   color "#f7b81c"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // why: 24 teeth here turn 12 teeth on the shaft, so the blades go round twice for each turn of the wheels
   sketch small on yz(0.16 inch) { teeth = gear(24, module: 0.02667 inch, pressure_angle: 25 deg, cone: 63.435 deg, backlash: 0.008 inch) }
@@ -15,8 +15,10 @@ part "24-tooth axle gear" {
     trim = around - keep
   }
   trim = cut(trim_plan)
-  // why: a wide foot to print on. It stays clear of the small gear, so the teeth still need a few supports
-  sketch foot_plan on xy { section = polygon([[0.2 inch, 0.03 inch], [0.2 inch, 0.28 inch], [0.5 inch, 0.28 inch], [0.5 inch, 0.03 inch]]) }
+  // why: a wide foot to print on. A 45 degree cone joins it to the teeth, so they need no supports, and it stays clear of the small gear
+  sketch back_plan on xy { back = polygon([[0.26 inch, 0.445 inch], [0.26 inch, 0.7 inch], [0.005 inch, 0.7 inch]]) }
+  back = cut(back_plan, axis: x)
+  sketch foot_plan on xy { section = polygon([[0.2 inch, 0.03 inch], [0.2 inch, 0.3 inch], [0.25 inch, 0.43 inch], [0.4 inch, 0.28 inch], [0.5 inch, 0.28 inch], [0.5 inch, 0.03 inch]]) }
   foot = revolve(foot_plan, axis: x)
   // why: this sleeve fills the space between the two tubes, so the gear can't slide out of mesh
   sketch hub_plan on yz(-0.492 inch) { boss = circle(d: 0.36 inch) }
@@ -26,9 +28,9 @@ part "24-tooth axle gear" {
   // Three crush ribs, 2.9 mm across, grip the smooth 3 mm rod
   sketch rib_plan on yz(0.34 inch) { ribs = spin(circle(d: 0.04 inch, center: [0.0771 inch, 0]), count: 3) }
   ribs = extrude(rib_plan, 0.14 inch)
-  // The end of the tube sits in this shallow ring
-  sketch seat_plan on yz(0.51 inch) { seat_ring = circle(d: 0.19 inch) }
-  seat_ring = cut(seat_plan, depth: 0.028 inch)
+  // The end of the tube sits in this shallow cone
+  sketch seat_plan on xy { seat_ring = polygon([[0.51 inch, 0], [0.51 inch, 0.107 inch], [0.468 inch, 0.065 inch], [0.468 inch, 0]]) }
+  seat_ring = cut(seat_plan, axis: x)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame print_bed = place(origin: [0.5 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -2,10 +2,10 @@ partdown 3
 part "Motor pulley" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#a8c62f"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // Flexible TPU grips the cord, and the V groove keeps it on
-  sketch half on xy { section = polygon([[-0.27 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.56 inch], [0.13 inch, 0.56 inch], [0.04 inch, 0.4 inch], [-0.04 inch, 0.4 inch], [-0.13 inch, 0.56 inch], [-0.18 inch, 0.56 inch], [-0.18 inch, 0.28 inch], [-0.27 inch, 0.28 inch]]) }
+  sketch half on xy { section = polygon([[-0.27 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.56 inch], [0.13 inch, 0.56 inch], [0.04 inch, 0.4 inch], [-0.02 inch, 0.4 inch], [-0.17 inch, 0.55 inch], [-0.2 inch, 0.55 inch], [-0.2 inch, 0.28 inch], [-0.27 inch, 0.28 inch]]) }
   pulley = revolve(half, axis: x)
   // why: the hole has two flat sides, like the motor shaft, so it can not slip round
   sketch bore_plan on yz { round_bore = circle(d: 5.3 mm)

@@ -2,7 +2,7 @@ partdown 3
 part "Tail rotor" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Spins loose on a screw
   sketch plan on yz { blades = spin(slot(from: [0, 0], to: [0.38 inch, 0], width: 0.2 inch, end_width: 0.26 inch), count: 3)

@@ -2,7 +2,7 @@ partdown 3
 part "Mast foot" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#f3ecdc"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // Soft, so it grips the mast with no glue. One screw comes up from below
   sketch plan on xy { foot = circle(d: 0.8 inch) }

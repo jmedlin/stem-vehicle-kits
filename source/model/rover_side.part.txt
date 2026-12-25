@@ -4,7 +4,6 @@ part "Rover body side" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Triangles keep it light and stiff
   sketch plan on yz(0 inch) {
     body = polygon([[-1.9 inch, 1.85 inch], [1.7 inch, 1.85 inch], [2 inch, 2.2 inch], [2 inch, 2.8 inch], [-1.9 inch, 2.8 inch]], corner: 0.15 inch)
@@ -17,6 +16,7 @@ part "Rover body side" {
     opening_6 = polygon([[0.2 inch, 2.6 inch], [-0.5 inch, 2.6 inch], [-0.15 inch, 2.05 inch]], corner: 0.06 inch)
     outline = (body + tab_1) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

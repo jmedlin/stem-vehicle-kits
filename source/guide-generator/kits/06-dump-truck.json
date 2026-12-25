@@ -61,7 +61,7 @@
       0.7
      ]
     ],
-    "d": 0.24,
+    "d": 0.2,
     "color": "#7fb9d6"
    }
   ]
@@ -497,7 +497,21 @@
     "Hold the hinge under them.",
     "Put in two screws until they are snug."
    ],
-   "check": "The round part sticks out past the back edge."
+   "check": "The round part sticks out past the back edge.",
+   "labels": [
+    {
+     "text": "Back edge",
+     "at": [
+      0.9,
+      2.9,
+      1.86
+     ],
+     "move": [
+      110,
+      -110
+     ]
+    }
+   ]
   },
   {
    "need": [
@@ -590,7 +604,7 @@
     }
    ],
    "say": [
-    "Push the tip of the syringe into the swing block.",
+    "Push the *swing block* onto the tip of the syringe.",
     "Stop when it will not go any more."
    ],
    "check": "The block holds on by itself."
@@ -639,7 +653,7 @@
        0.1
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6"
     }
    ],
@@ -660,7 +674,7 @@
    "say": [
     "Look in the front hole of the block.",
     "Find the tip of the syringe.",
-    "Push the hose onto the tip *hard*."
+    "Push the hose onto the tip *hard*. It is a tight squeeze."
    ],
    "check": "Give it a soft tug. It stays on."
   },
@@ -729,7 +743,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -818,7 +832,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -921,7 +935,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -950,9 +964,9 @@
    "with": [],
    "view": {
     "toward": [
-     -0.6,
-     -1,
-     0.4
+     -0.9,
+     -0.62,
+     0.35
     ]
    },
    "add": [
@@ -993,11 +1007,50 @@
     }
    ],
    "say": [
-    "Hold a white post behind each *small* hole shown.",
-    "Skip the bigger hole near the top.",
+    "Find the holes with *no dot* near each end, down low.",
+    "Hold a white post behind each one.",
     "Put in two screws from the outside."
    ],
-   "check": "The end with two tabs on top is the *front*."
+   "check": "The end with two tabs on top is the *front*.",
+   "labels": [
+    {
+     "text": "Post",
+     "at": [
+      -0.72,
+      -3.0,
+      1.15
+     ],
+     "move": [
+      -20,
+      -150
+     ]
+    },
+    {
+     "text": "Post",
+     "at": [
+      -0.72,
+      2.35,
+      1.0
+     ],
+     "move": [
+      -110,
+      120
+     ]
+    },
+    {
+     "text": "Not this one",
+     "at": [
+      -0.72,
+      2.7,
+      1.5
+     ],
+     "move": [
+      110,
+      -120
+     ]
+    }
+   ],
+   "pad": 0.12
   },
   {
    "need": [
@@ -1062,11 +1115,25 @@
    ],
    "say": [
     "Set the bed next to the rail.",
-    "The pin on the swing block goes in its hole.",
-    "Put a screw into the white pin."
+    "The swing block’s pin goes in the *round bump*.",
+    "Put a screw in the top back hole, into the white pin."
    ],
    "check": "The bed tips up and down.",
-   "note": "Let the hose hang out of the front."
+   "note": "Let the hose hang out of the front.",
+   "labels": [
+    {
+     "text": "Round bump",
+     "at": [
+      -0.72,
+      -2.0,
+      0.66
+     ],
+     "move": [
+      -150,
+      -15
+     ]
+    }
+   ]
   },
   {
    "need": [
@@ -1161,14 +1228,14 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
    ],
    "say": [
     "Hold the other rail on. Line up the holes.",
-    "The swing block pin goes in its hole.",
+    "The swing block’s pin goes in the *round bump* again.",
     "Put in three screws until they are snug."
    ],
    "check": "The bed still tips up and down."
@@ -1268,14 +1335,14 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
    ],
    "say": [
     "Slide three white tubes on each metal stick.",
-    "Push the sticks through the big holes.",
+    "Push the sticks through the holes *with a dot*.",
     "The front stick goes *over* the hose."
    ],
    "check": "The same amount pokes out on each side."
@@ -1441,7 +1508,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -1450,7 +1517,7 @@
     "Push a wheel on each end of each stick.",
     "Push until the wheel *stops*."
    ],
-   "check": "Push the truck. All four wheels spin."
+   "check": "Pull on each wheel. It stays on. They all spin."
   },
   {
    "need": [
@@ -1555,7 +1622,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -1579,9 +1646,9 @@
    ],
    "view": {
     "toward": [
-     0.8,
+     0.7,
      -1,
-     -0.35
+     -0.95
     ]
    },
    "add": [
@@ -1675,7 +1742,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -1798,7 +1865,7 @@
        0.15
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6",
      "fade": 0.65
     }
@@ -1896,7 +1963,7 @@
        0.86
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6"
     }
    ],
@@ -1957,9 +2024,9 @@
     }
    ],
    "say": [
-    "Dip the tip of the other syringe in the water.",
-    "Pull the plunger to fill it.",
-    "Set it in the tray."
+    "Dip the tip in the water. Pull the plunger to fill it.",
+    "Point the tip *up*. Push slowly until the bubble is gone.",
+    "Lay it in the tray."
    ],
    "check": "You see water and no big bubble."
   },
@@ -2027,7 +2094,7 @@
        0.7
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6"
     }
    ],
@@ -2112,7 +2179,7 @@
        0.7
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6"
     }
    ],
@@ -2224,7 +2291,7 @@
     ""
    ]
   ],
-  "ask": "Which one works better? Why?"
+  "ask": "*For air:* pull the hose off the hand syringe, empty both ends, and push it back on. Which works better? Why?"
  },
  "fix": [
   [
@@ -2273,39 +2340,42 @@
   {
    "name": "Hose",
    "count": "1",
-   "spec": "Silicone tube, 4 x 6 mm, 12 in long",
-   "price": "$11.79 for 10 ft",
+   "spec": "Silicone tube, 3 mm inside, 5 mm outside, 12 in long",
+   "price": "$13.45 for 5 ft ($2.69)",
    "way": "Buy, then cut"
   }
  ],
- "cost": "Bought parts come to about *$3.60* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Also have a 2 mm hex screwdriver, a cup of water and paper towels.",
+ "cost": "Bought parts come to about *$5.10* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. Also have a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, a cup of water and paper towels.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
+   "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them.",
    "Laser cut the files in *laser/* from 1/8 in plywood. Blue lines are holes: cut them first. Red lines are outlines.",
-   "Print the PLA and TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1.",
+   "Print the PLA and TPU plates. The files are set up for a 256 mm bed, like the Bambu P1 and X1. They need *no supports*.",
+   "Add a brim to the *white pins*: they stand up on a small foot.",
    "Cut six 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
-   "Cut 12 in of hose for each kit. Check that it grips the syringe tip and bends under the front stick. The 3D model shows only its first bit.",
+   "Cut 12 in of hose for each kit. It has *no clamp*: the 3 mm hose stretches over the syringe tip and squeezes in the swing block. Check that it holds, and bends under the front stick.",
    "Buy syringes *without needles*. *Measure one, pushed shut,* from the shoulder by the tip to the thumb plate. The slide clip is drawn for 2.71 in. If yours is not the same, set *shut* in the plunger_cap part and make a new file. Then try one in the tray.",
    "Start every screw hole for the kids: drive a screw in, then take it out.",
-   "Pack the parts in a bag, using the counts on page 2. Have a tray, a cup and paper towels for each group. Food color makes the water easy to see."
+   "Pack the parts in a bag, using the counts on page 2. For each group, set out a drip tray, a cup, paper towels, dry beans or buttons, coins, and a small wood block. Food color makes the water easy to see."
   ],
   "watch": [
    "*Small parts.* Screws, caps, pins and tubes are choking hazards. Keep the kit away from children under 3.",
    "*Stick ends.* The wheels cover them. Until step 13, the ends are bare, so check them for burrs before you pack.",
+   "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*Pinch points.* Fingers can get caught under the bed and between the rails.",
    "*Water.* Wipe the floor right away. Use fresh water, and let no one drink it.",
-   "*Missed screw.* If the screw in step 6 is loose, reach it through the 0.3 in hole in either rail, with the bed down.",
+   "*Missed screw.* If the screw in step 6 is loose, reach it through the round hole in either rail, with the bed down.",
    "*Long build.* Twenty steps may need two sessions. Step 10 is a good place to stop.",
    "This design has not been tested. Have someone who knows toys and tools check it before kids use it."
   ]
  },
  "instructor": {
   "facts": [
-   "*Grades:* 4 and 5 alone, 3 with a partner",
+   "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
    "*Time:* plan 90 minutes, or two sessions. This is a guess until your first class",
-   "*Groups:* one kit for each pair",
-   "*Room:* a table that can get wet, cups, trays and paper towels"
+   "*Groups:* one kit for each child or pair",
+   "*Room:* a table that can get wet, cups, drip trays and paper towels"
   ],
   "idea": "A push on one syringe travels through the water to the other. Water barely squeezes, so the plunger at the far end moves almost as far as the one you push. This is hydraulics. Air does squeeze, so an air-filled hose feels springy and slow.",
   "goals": [
@@ -2351,7 +2421,7 @@
    [
     "5 min",
     "Hook",
-    "Push two joined syringes, one full of water and one of air. Ask what is different."
+    "Join four spare syringes in two pairs with hose: one pair full of water, one full of air. Kids push both, and say what is different."
    ],
    [
     "5 min",
@@ -2458,7 +2528,7 @@
        0.7
       ]
      ],
-     "d": 0.24,
+     "d": 0.2,
      "color": "#7fb9d6"
     }
    ],
@@ -2492,8 +2562,8 @@
      0.2
     ],
     "move": [
-     50,
-     70
+     60,
+     40
     ]
    },
    {
@@ -2555,7 +2625,7 @@
    ],
    [
     "Longer hose",
-    "3 ft of the same tube",
+    "3 ft of the same hose",
     "The push still travels, but bubbles are harder to clear"
    ]
   ],

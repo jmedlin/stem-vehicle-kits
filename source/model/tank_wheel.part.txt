@@ -2,7 +2,7 @@ partdown 3
 part "Tank wheel" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Half the wheel, spun round the axle. One side is flat, so it prints without supports
   // why: the hub is closed, so the wheel stops in the right place and no rod end is left bare
@@ -19,7 +19,8 @@ part "Tank wheel" {
   sketch rib_plan on yz(-0.185 inch) { ribs = spin(circle(d: 0.04 inch, center: [0.0771 inch, 0]), count: 3) }
   ribs = extrude(rib_plan, 0.4 inch)
   // The rib inside the rubber sits in this groove, so it can't walk off
-  sketch groove_plan on xy { groove = rect(0.16 inch, 0.125 inch, center: [0, 0.5375 inch]) }
+  // why: 45 degree sides, so the rim prints without supports
+  sketch groove_plan on xy { groove = polygon([[-0.16 inch, 0.6 inch], [-0.035 inch, 0.475 inch], [0.035 inch, 0.475 inch], [0.16 inch, 0.6 inch]]) }
   groove = cut(groove_plan, axis: x)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

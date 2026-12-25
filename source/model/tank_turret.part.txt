@@ -2,7 +2,7 @@ partdown 3
 part "Turret" {
   material "PLA"
   color "#569c48"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // One plain round dome. It turns by hand
   sketch half on xz { half = path([0, 0], line([1.08 inch, 0]), line([1.08 inch, 0.42 inch]), arc([0.5 inch, 0.95 inch], through: [0.93 inch, 0.8 inch]), line([0, 0.95 inch])) }
@@ -10,7 +10,11 @@ part "Turret" {
   // The peg doll looks out of the top
   hatch = hole(dome.top, at: [0, 0.18 inch], d: 0.64 inch, depth: 0.55 inch)
   // A blind hole for the peg at the front
-  sketch peg_plan on xz(1.3 inch) { socket = circle(d: 0.4 inch, center: [0, 0.62 inch]) }
+  sketch peg_plan on xz(1.3 inch) {
+    round_hole = circle(d: 0.4 inch, center: [0, 0.62 inch])
+    roof = polygon([[0, 0.62 inch], [-0.1414 inch, 0.7614 inch], [-0.0828 inch, 0.82 inch], [0.0828 inch, 0.82 inch], [0.1414 inch, 0.7614 inch]])
+    socket = round_hole + roof
+  }
   peg_socket = cut(peg_plan, depth: 0.72 inch)
   pivot = hole(dome.bottom, at: [0, 0], d: 2.6 mm, depth: 0.36 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

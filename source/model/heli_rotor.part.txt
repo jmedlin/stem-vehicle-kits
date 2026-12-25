@@ -4,15 +4,16 @@ part "Main rotor" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
-  // Four flat blades in one piece, with round tips
+  // Four flat blades with a ring round them, all one piece, so no blade end can poke
   sketch plan on yz(0 inch) {
-    body = spin(slot(from: [0, 0], to: [3.35 inch, 0], width: 0.42 inch, end_width: 0.6 inch), count: 4)
+    body = spin(slot(from: [0, 0], to: [2.7 inch, 0], width: 0.65 inch, end_width: 0.45 inch), count: 4)
     tab_1 = circle(d: 1.1 inch, center: [0, 0])
+    tab_2 = (circle(d: 5.62 inch, center: [0, 0]) - circle(d: 5.18 inch, center: [0, 0]))
     opening_1 = circle(d: 0.134 inch, center: [0.28 inch, 0])
     opening_2 = circle(d: 0.134 inch, center: [-0.28 inch, 0])
-    outline = (body + tab_1) - opening_1 - opening_2
+    outline = (body + tab_1 + tab_2) - opening_1 - opening_2
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

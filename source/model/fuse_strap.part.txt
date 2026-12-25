@@ -1,0 +1,19 @@
+partdown 3
+part "Fuse strap" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#f7b81c"
+  made by print(walls: 2, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: holds the fuse joint down
+  sketch arch on xz(-0.125 inch) {
+    outside = rect(0.69 inch, 0.395 inch, center: [0, 0.1975 inch], corner: 0.08 inch)
+    inside = rect(0.54 inch, 0.52 inch, center: [0, 0.06 inch])
+    right_foot = polygon([[0.27 inch, 0.1 inch], [0.27 inch, -0.25 inch], [0.315 inch, -0.25 inch], [0.4 inch, -0.16 inch], [0.4 inch, -0.13 inch], [0.34 inch, -0.13 inch], [0.34 inch, 0.1 inch]])
+    left_foot = polygon([[-0.27 inch, 0.1 inch], [-0.27 inch, -0.25 inch], [-0.315 inch, -0.25 inch], [-0.4 inch, -0.16 inch], [-0.4 inch, -0.13 inch], [-0.34 inch, -0.13 inch], [-0.34 inch, 0.1 inch]])
+    outline = outside - inside + right_foot + left_foot
+  }
+  strap = extrude(arch, 0.25 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Printed on its side, so it needs no supports and bends along its layers
+  frame print_bed = place(origin: [0, 0.125 inch, 0.3 inch], z: [0, 1, 0], x: [1, 0, 0])
+}

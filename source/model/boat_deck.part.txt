@@ -4,7 +4,6 @@ part "Boat deck" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Drops over the tabs on the frames and stern arms
   sketch plan on xy(2.65 inch) {
     body = polygon([[-1.6 inch, -2.4 inch], [0, -3.6 inch], [1.6 inch, -2.4 inch], [1.6 inch, 1.9 inch], [-1.6 inch, 1.9 inch]], corner: 0.3 inch)
@@ -19,6 +18,7 @@ part "Boat deck" {
     opening_9 = repeat(circle(d: 0.134 inch), at: [[0.6 inch, -1.35 inch], [-0.6 inch, -1.35 inch], [0, -2.5 inch]])
     outline = body - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8 - opening_9
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

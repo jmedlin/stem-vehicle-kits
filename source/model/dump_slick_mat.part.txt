@@ -2,7 +2,7 @@ partdown 3
 part "Slick mat" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // why: hard, smooth plastic. Lay the shiny side from the printer bed up
   sketch plan on xy(1.875 inch) {

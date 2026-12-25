@@ -4,7 +4,6 @@ part "Sail car deck" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // One flat deck. The front wheel turns in the long slot
   sketch plan on xy(1.35 inch) {
     body = polygon([[-1 inch, -3.95 inch], [1 inch, -3.95 inch], [1.5 inch, -3.4 inch], [1.5 inch, -1.6 inch], [1.4 inch, 1.4 inch], [1.4 inch, 2.7 inch], [0.7 inch, 3.4 inch], [-0.7 inch, 3.4 inch], [-1.4 inch, 2.7 inch], [-1.4 inch, 1.4 inch], [-1.5 inch, -1.6 inch], [-1.5 inch, -3.4 inch]], corner: 0.25 inch)
@@ -12,6 +11,7 @@ part "Sail car deck" {
     opening_2 = repeat(circle(d: 0.134 inch), at: [[1.1 inch, -3.02 inch], [1.1 inch, -2.18 inch], [-1.1 inch, -3.02 inch], [-1.1 inch, -2.18 inch], [1.13 inch, 1.58 inch], [1.13 inch, 2.42 inch], [-1.13 inch, 1.58 inch], [-1.13 inch, 2.42 inch], [0.35 inch, -0.6 inch], [-0.35 inch, -0.6 inch], [0, 1 inch]])
     outline = body - opening_1 - opening_2
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

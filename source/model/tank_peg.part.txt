@@ -2,7 +2,7 @@ partdown 3
 part "Front peg" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#f3ecdc"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // A short solid rubber peg with a fat flat end, all one piece. It pushes into the dome and grips
   sketch half on xy { half = polygon([[0, -0.6 inch], [0.185 inch, -0.6 inch], [0.206 inch, -0.65 inch], [0.206 inch, -1.4 inch], [0.28 inch, -1.45 inch], [0.28 inch, -1.7 inch], [0.23 inch, -1.75 inch], [0, -1.75 inch]]) }

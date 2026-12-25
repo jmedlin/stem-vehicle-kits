@@ -2,16 +2,17 @@ partdown 3
 part "Standoff" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   param length = 1 inch in 0.05..3 inch "Length"
-  // A plain tube, printed standing up
+  // why: eight flat sides, so it prints lying down. That is stronger than standing up, and needs no brim or supports
   sketch end on yz(-length / 2) {
-    wall = circle(d: 0.32 inch)
+    wall = polygon([[-0.0663 inch, -0.16 inch], [0.0663 inch, -0.16 inch], [0.16 inch, -0.0663 inch], [0.16 inch, 0.0663 inch], [0.0663 inch, 0.16 inch], [-0.0663 inch, 0.16 inch], [-0.16 inch, 0.0663 inch], [-0.16 inch, -0.0663 inch]])
     bore = circle(d: 2.6 mm)
     ring = wall - bore
   }
   tube = extrude(end, length)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame print_bed = place(origin: [length / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 0, -0.16 inch], z: [0, 0, -1], x: [1, 0, 0])
 }

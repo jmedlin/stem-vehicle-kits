@@ -2,7 +2,7 @@ partdown 3
 part "Sail car front roller" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Half the wheel, spun round the axle. One side is flat, so it prints without supports
   sketch half on xy {

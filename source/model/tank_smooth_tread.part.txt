@@ -2,22 +2,23 @@ partdown 3
 part "Smooth tread" {
   material "TPU 95A" (density: 1210 kg/m3)
   color "#454a52"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 2, infill: 15, supports: false)
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // The same belt with no bumps, printed on its side in TPU. 
-  // why: each end is drawn 0.5 mm short, so the belt stretches about 0.75 percent over the wheels and stays snug without dragging
+  // why: drawn a little short, so the belt stretches 0.3 percent over the wheels. More would drag, and the tank would slide with its treads still
   sketch side on yz(-0.25 inch) {
-    outside = slot(from: [-1.78 inch, 0.65 inch], to: [1.78 inch, 0.65 inch], width: 1.22 inch)
-    inside = slot(from: [-1.78 inch, 0.65 inch], to: [1.78 inch, 0.65 inch], width: 1.1 inch)
+    outside = slot(from: [-1.792 inch, 0.65 inch], to: [1.792 inch, 0.65 inch], width: 1.22 inch)
+    inside = slot(from: [-1.792 inch, 0.65 inch], to: [1.792 inch, 0.65 inch], width: 1.1 inch)
     outline = outside - inside
   }
   tread = extrude(side, 0.5 inch)
-  // A rib round the inside keeps the tread on the wheels as it runs
-  sketch rib_plan on yz(-0.05 inch) {
-    rib_outside = slot(from: [-1.78 inch, 0.65 inch], to: [1.78 inch, 0.65 inch], width: 1.12 inch)
-    rib_inside = slot(from: [-1.78 inch, 0.65 inch], to: [1.78 inch, 0.65 inch], width: 1 inch)
+  // A rib round the inside keeps the tread on the wheels as it runs. Its sides slope, so it prints without supports
+  sketch rib_plan on yz(-0.075 inch) {
+    rib_outside = slot(from: [-1.792 inch, 0.65 inch], to: [1.792 inch, 0.65 inch], width: 1.12 inch)
+    rib_inside = slot(from: [-1.792 inch, 0.65 inch], to: [1.792 inch, 0.65 inch], width: 1 inch)
     rib = rib_outside - rib_inside
   }
-  guide_rib = extrude(rib_plan, 0.1 inch)
+  guide_rib = extrude(rib_plan, 0.15 inch)
+  rib_slopes = chamfer(edges(guide_rib.start + guide_rib.end, guide_rib.side(rib_inside)), 0.047 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

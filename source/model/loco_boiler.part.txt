@@ -2,7 +2,7 @@ partdown 3
 part "Boiler" {
   material "PLA"
   color "#2f59b8"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // A round boiler with a flat foot, printed standing on its back end
   sketch end on xz(-1.45 inch) { round_end = circle(d: 1.6 inch, center: [0, 2.45 inch]) }
@@ -11,17 +11,26 @@ part "Boiler" {
   // Raised bands, like the straps on a real boiler
   sketch band_plan on xz(-1.1 inch) { band = circle(d: 1.68 inch, center: [0, 2.45 inch]) }
   band_back = extrude(band_plan, 0.14 inch)
+  band_back_edge = chamfer(edges(band_back.start, band_back.sides), 0.038 inch)
   sketch band_plan_2 on xz(0.9 inch) { band = circle(d: 1.68 inch, center: [0, 2.45 inch]) }
   band_front = extrude(band_plan_2, 0.14 inch)
+  band_front_edge = chamfer(edges(band_front.start, band_front.sides), 0.038 inch)
   // The headlamp
   sketch lamp_plan on xz(2.6 inch) { lamp = circle(d: 0.7 inch, center: [0, 2.45 inch]) }
   lamp = extrude(lamp_plan, 0.2 inch)
   lamp_edge = fillet(edges(lamp.end, lamp.sides), 0.08 inch)
   foot = cut(below: xy(1.75 inch))
   // Chimney and dome plug in here
-  sketch plug_plan on xy(3.4 inch) { plugs = circle(d: 0.41 inch, center: [0, -1.9 inch]) + circle(d: 0.41 inch, center: [0, -0.2 inch]) }
+  sketch plug_plan on xy(3.4 inch) {
+    holes = circle(d: 0.41 inch, center: [0, -1.9 inch]) + circle(d: 0.41 inch, center: [0, -0.2 inch])
+    // why: flat tops, so the holes print without supports
+    roofs = polygon([[0, -1.9 inch], [0.145 inch, -2.045 inch], [0.0849 inch, -2.105 inch], [-0.0849 inch, -2.105 inch], [-0.145 inch, -2.045 inch]]) + polygon([[0, -0.2 inch], [0.145 inch, -0.345 inch], [0.0849 inch, -0.405 inch], [-0.0849 inch, -0.405 inch], [-0.145 inch, -0.345 inch]])
+    plugs = holes + roofs
+  }
   plugs = cut(plug_plan, depth: 0.55 inch)
   sketch mount_plan on xy(2.2 inch) { mounts = circle(d: 2.6 mm, center: [0, -1.9 inch]) + circle(d: 2.6 mm, center: [0, 0.6 inch]) }
   mounts = cut(mount_plan, depth: 0.5 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 1.45 inch, 2.45 inch], z: [0, 1, 0], x: [1, 0, 0])
 }

@@ -4,7 +4,6 @@ part "Cab front wall" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Two round windows look out over the boiler
   sketch plan on xz(-1.625 inch) {
     body = rect(2.6 inch, 2.35 inch, center: [0, 2.925 inch])
@@ -14,6 +13,7 @@ part "Cab front wall" {
     opening_2 = circle(d: 0.45 inch, center: [-0.5 inch, 3.62 inch])
     outline = (body + tab_1 + tab_2) - opening_1 - opening_2
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -4,7 +4,6 @@ part "Bed side" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Slots take the floor and the front wall
   sketch plan on yz(0 inch) {
     body = polygon([[-1.05 inch, 1.62 inch], [2.95 inch, 1.62 inch], [3.1 inch, 2.75 inch], [-1.05 inch, 3 inch]], corner: 0.12 inch)
@@ -13,6 +12,7 @@ part "Bed side" {
     opening_3 = rect(0.125 inch, 0.4 inch, center: [-0.8625 inch, 2.4 inch])
     outline = body - opening_1 - opening_2 - opening_3
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

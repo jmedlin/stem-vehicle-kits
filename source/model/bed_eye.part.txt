@@ -2,7 +2,7 @@ partdown 3
 part "Bed eye" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // The plunger pushes here. Two ears hold the cross screw
   // why: the left ear is thicker and its hole stops short, so the end of the cross screw is covered
@@ -14,12 +14,14 @@ part "Bed eye" {
   ears = extrude(side, 0.54 inch)
   bore = hole(ears.end, at: [1.1 inch, 1.45 inch], d: 2.6 mm, depth: 0.49 inch)
   // A deep block behind the ears takes two screws from the bed
-  sketch block_plan on yz(-0.36 inch) { block = rect(0.6 inch, 0.36 inch, center: [1.63 inch, 1.57 inch], corner: 0.04 inch) }
+  sketch block_plan on yz(-0.36 inch) { block = polygon([[1.37 inch, 1.39 inch], [1.89 inch, 1.39 inch], [1.93 inch, 1.43 inch], [1.93 inch, 1.71 inch], [1.89 inch, 1.75 inch], [1.37 inch, 1.75 inch], [1.33 inch, 1.71 inch], [1.33 inch, 1.43 inch]]) }
   block = extrude(block_plan, 0.72 inch)
   sketch gap_plan on xy(1.68 inch) { gap = rect(0.2 inch, 0.6 inch, center: [0, 1.02 inch]) }
   gap = cut(gap_plan, depth: 0.6 inch)
   sketch mount_plan on xy(1.8 inch) { mounts = circle(d: 2.6 mm, center: [0, 1.5 inch]) + circle(d: 2.6 mm, center: [0, 1.75 inch]) }
   mounts = cut(mount_plan)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // This side goes on the printer bed, so nothing needs supports
+  frame print_bed = place(origin: [0, 1.6 inch, 1.75 inch], z: [0, 0, 1], x: [1, 0, 0])
   frame eye = place(origin: [0, 1.1 inch, 1.45 inch], z: [-1, 0, 0], x: [0, 1, 0])
 }

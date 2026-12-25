@@ -1,0 +1,17 @@
+partdown 3
+part "Fuse joint" {
+  mass 3 g
+  color "#c3c8cc"
+  bought
+  designation "2-wire lever connector and a 0.5 A resettable fuse (PTC), fitted by staff"
+  // why: if two wires ever touch, this fuse gets warm and cuts the current. It works again after a rest
+  // rough: the joint, the round fuse and its two sleeved legs
+  sketch plan on xy { joint = rect(18.6 mm, 13.2 mm, corner: 0.03 inch) }
+  joint = extrude(plan, 8.4 mm)
+  sketch leg_plan on yz(-0.85 inch) { legs = circle(d: 2 mm, center: [0, 0.16 inch]) }
+  legs = extrude(leg_plan, 0.6 inch)
+  sketch fuse_plan on xy(0.1 inch) { fuse = circle(d: 7.4 mm, center: [-0.62 inch, 0]) }
+  fuse = extrude(fuse_plan, 3.1 mm)
+  color fuse "#f0b429"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

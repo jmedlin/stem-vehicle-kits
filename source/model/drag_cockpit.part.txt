@@ -2,13 +2,13 @@ partdown 3
 part "Dragster cockpit" {
   material "PLA"
   color "#e4412f"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // The side view, made as wide as the body
-  sketch side on yz(-0.46 inch) { profile = polygon([[-0.88 inch, 1.615 inch], [0.58 inch, 1.615 inch], [0.58 inch, 2.39 inch], [0, 2.34 inch], [-0.3 inch, 2.17 inch], [-0.88 inch, 1.89 inch]], corner: 0.08 inch) }
+  sketch side on yz(-0.46 inch) { profile = polygon([[-0.88 inch, 1.615 inch], [0.58 inch, 1.615 inch], [0.58 inch, 2.39 inch], [0, 2.34 inch], [-0.3 inch, 2.17 inch], [-0.88 inch, 1.89 inch]], corner: [0, 0, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch]) }
   body = extrude(side, 0.92 inch)
-  // Soft edges for small hands
-  soft = fillet(edges(body.start + body.end, body.sides), 0.08 inch)
+  // Bevels for small hands. 45 degrees prints without supports
+  soft = chamfer(edges(body.start + body.end + body.side(profile.edge[0]), body.sides), 0.08 inch)
   // The peg doll drops in here
   sketch seat_plan on xy(2.59 inch) { seat_hole = circle(d: 0.65 inch, center: [0, 0.22 inch]) }
   seat_hole = cut(seat_plan, depth: 0.75 inch)

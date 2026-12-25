@@ -4,7 +4,6 @@ part "Bus front wall" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Windshield, and a hole above the floor for the headlamp wires
   sketch plan on xz(3.15 inch) {
     body = rect(2.4 inch, 2.7 inch, center: [0, 1.95 inch])
@@ -15,6 +14,7 @@ part "Bus front wall" {
     opening_4 = circle(d: 0.3 inch, center: [0, 1.44 inch])
     outline = (body + tab_1) - opening_1 - opening_2 - opening_3 - opening_4
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

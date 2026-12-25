@@ -4,7 +4,6 @@ part "Locomotive side" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Side and cab in one piece. Slots take the deck, cab wall and roof
   sketch plan on yz(0 inch) {
     body = rect(6.2 inch, 1.4 inch, center: [0.1 inch, 1.2 inch], corner: 0.12 inch)
@@ -12,18 +11,22 @@ part "Locomotive side" {
     tab_2 = polygon([[2.05 inch, 4 inch], [2.45 inch, 4 inch], [2.45 inch, 4.225 inch], [2.415 inch, 4.265 inch], [2.45 inch, 4.355 inch], [2.42 inch, 4.425 inch], [2.08 inch, 4.425 inch], [2.05 inch, 4.355 inch], [2.085 inch, 4.265 inch], [2.05 inch, 4.225 inch]])
     opening_1 = rect(0.95 inch, 0.85 inch, center: [2.275 inch, 3.175 inch], corner: 0.12 inch)
     opening_2 = circle(d: 0.1693 inch, center: [-1.5 inch, 0.75 inch])
-    opening_3 = circle(d: 0.1693 inch, center: [0.2 inch, 0.75 inch])
-    opening_4 = circle(d: 0.1693 inch, center: [1.9 inch, 0.75 inch])
-    opening_5 = rect(0.5 inch, 0.125 inch, center: [-2.25 inch, 1.6875 inch])
-    opening_6 = rect(0.5 inch, 0.125 inch, center: [0.65 inch, 1.6875 inch])
-    opening_7 = rect(0.5 inch, 0.125 inch, center: [2.65 inch, 1.6875 inch])
-    opening_8 = rect(0.125 inch, 0.4 inch, center: [1.5625 inch, 2.3 inch])
-    opening_9 = rect(0.125 inch, 0.4 inch, center: [1.5625 inch, 3.5 inch])
-    opening_10 = circle(d: 0.134 inch, center: [-2.7 inch, 1 inch])
-    opening_11 = circle(d: 0.134 inch, center: [1.05 inch, 1.15 inch])
-    opening_12 = circle(d: 0.134 inch, center: [2.85 inch, 1.1 inch])
-    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8 - opening_9 - opening_10 - opening_11 - opening_12
+    opening_3 = circle(d: 0.07 inch, center: [-1.5 inch, 0.97 inch])
+    opening_4 = circle(d: 0.1693 inch, center: [0.2 inch, 0.75 inch])
+    opening_5 = circle(d: 0.07 inch, center: [0.2 inch, 0.97 inch])
+    opening_6 = circle(d: 0.1693 inch, center: [1.9 inch, 0.75 inch])
+    opening_7 = circle(d: 0.07 inch, center: [1.9 inch, 0.97 inch])
+    opening_8 = rect(0.5 inch, 0.125 inch, center: [-2.25 inch, 1.6875 inch])
+    opening_9 = rect(0.5 inch, 0.125 inch, center: [0.65 inch, 1.6875 inch])
+    opening_10 = rect(0.5 inch, 0.125 inch, center: [2.65 inch, 1.6875 inch])
+    opening_11 = rect(0.125 inch, 0.4 inch, center: [1.5625 inch, 2.3 inch])
+    opening_12 = rect(0.125 inch, 0.4 inch, center: [1.5625 inch, 3.5 inch])
+    opening_13 = circle(d: 0.134 inch, center: [-2.7 inch, 1 inch])
+    opening_14 = circle(d: 0.134 inch, center: [1.05 inch, 1.15 inch])
+    opening_15 = circle(d: 0.134 inch, center: [2.85 inch, 1.1 inch])
+    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7 - opening_8 - opening_9 - opening_10 - opening_11 - opening_12 - opening_13 - opening_14 - opening_15
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

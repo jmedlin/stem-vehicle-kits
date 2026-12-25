@@ -2,7 +2,7 @@ partdown 3
 part "Rover rim" {
   material "PLA"
   color "#f3ecdc"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Half the wheel, spun round the axle. One side is flat, so it prints without supports
   sketch half on xy {
@@ -15,7 +15,8 @@ part "Rover rim" {
   }
   windows = cut(window_plan)
   // The rib inside the rubber sits in this groove, so it can't walk off
-  sketch groove_plan on xy { groove = rect(0.16 inch, 0.1 inch, center: [0, 0.6 inch]) }
+  // why: 45 degree sides, so the rim prints without supports
+  sketch groove_plan on xy { groove = polygon([[-0.135 inch, 0.65 inch], [-0.035 inch, 0.55 inch], [0.035 inch, 0.55 inch], [0.135 inch, 0.65 inch]]) }
   groove = cut(groove_plan, axis: x)
   frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

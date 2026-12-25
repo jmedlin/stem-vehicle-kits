@@ -2,7 +2,7 @@ partdown 3
 part "Bevel gear" {
   material "PLA"
   color "#7b4fc2"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Two of these mesh at a right angle. The points of both cones meet at the axle
   sketch small on yz(0.32 inch) { teeth = gear(16, module: 0.04 inch, cone: 45 deg, backlash: 0.008 inch) }

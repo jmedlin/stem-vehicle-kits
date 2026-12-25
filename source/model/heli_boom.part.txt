@@ -4,14 +4,14 @@ part "Tail boom" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Boom and fin in one piece. A tab locks it up into the deck
   sketch plan on yz(-0.0625 inch) {
-    body = polygon([[0.95 inch, 2.06 inch], [2.4 inch, 2.06 inch], [4.6 inch, 2.45 inch], [5 inch, 3.6 inch], [4.5 inch, 3.6 inch], [4 inch, 2.85 inch], [2.4 inch, 2.5 inch], [1.45 inch, 2.5 inch], [1.45 inch, 2.75 inch], [0.95 inch, 2.75 inch]], corner: [0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0, 0])
+    body = polygon([[0.95 inch, 2.06 inch], [2.4 inch, 2.06 inch], [4.6 inch, 2.45 inch], [5 inch, 3.6 inch], [4.5 inch, 3.6 inch], [4.05 inch, 3 inch], [2.6 inch, 2.75 inch], [0.95 inch, 2.75 inch]], corner: [0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0])
     tab_1 = polygon([[1 inch, 2.7 inch], [1.4 inch, 2.7 inch], [1.4 inch, 2.875 inch], [1.365 inch, 2.915 inch], [1.4 inch, 3.005 inch], [1.37 inch, 3.075 inch], [1.03 inch, 3.075 inch], [1 inch, 3.005 inch], [1.035 inch, 2.915 inch], [1 inch, 2.875 inch]])
     opening_1 = circle(d: 0.134 inch, center: [4.55 inch, 2.95 inch])
     outline = (body + tab_1) - opening_1
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

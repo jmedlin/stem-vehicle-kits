@@ -4,19 +4,22 @@ part "Cable car roof" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
-  // The hanger goes up through the long slot. The wire clips ride on top
+  // The hanger goes up through the long slot. The wire clips ride on top. The battery wires come up through the notch at the edge, clips and all. The triangle shows which way the car goes. That way the motor pulley comes last and grips best
   sketch plan on xy(3.6 inch) {
-    body = rect(1.9 inch, 3.5 inch, center: [0, 0])
+    body = rect(1.9 inch, 3.7 inch, center: [0, 0.1 inch])
     tab_1 = rect(2.15 inch, 0.45 inch, center: [0, -0.575 inch])
     tab_2 = rect(2.15 inch, 0.45 inch, center: [0, 0.575 inch])
     opening_1 = rect(0.125 inch, 2.72 inch, center: [-0.3475 inch, 0])
-    opening_2 = circle(d: 0.3 inch, center: [0.36 inch, -1.45 inch])
-    opening_3 = rect(0.32 inch, 0.09 inch, center: [0.36 inch, 0.8591 inch])
-    opening_4 = rect(0.32 inch, 0.09 inch, center: [0.36 inch, -0.8591 inch])
-    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 - opening_4
+    opening_2 = slot(from: [0.36 inch, -1.9 inch], to: [0.36 inch, -1.45 inch], width: 0.32 inch)
+    opening_3 = rect(0.25 inch, 0.09 inch, center: [0.36 inch, 0.8591 inch])
+    opening_4 = rect(0.25 inch, 0.09 inch, center: [0.36 inch, -0.8591 inch])
+    opening_5 = rect(0.27 inch, 0.09 inch, center: [0.2 inch, 1.815 inch])
+    opening_6 = rect(0.27 inch, 0.09 inch, center: [0.2 inch, 1.185 inch])
+    opening_7 = polygon([[-0.83 inch, -1.52 inch], [-0.53 inch, -1.52 inch], [-0.68 inch, -1.2 inch]])
+    outline = (body + tab_1 + tab_2) - opening_1 - opening_2 - opening_3 - opening_4 - opening_5 - opening_6 - opening_7
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame glide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

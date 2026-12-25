@@ -34,14 +34,15 @@
   "bus_side.part": "none",
   "bus_wheel.part": "none",
   "cable_floor.part": "none",
-  "cable_foot.part": "none",
   "cable_hanger.part": "none",
   "cable_roof.part": "none",
   "cable_side.part": "none",
-  "cable_stand.part": "none",
+  "cable_tower.part": "none",
   "clip_strap.part": "none",
   "cord.part": "none",
-  "cross_foot.part": "none",
+  "cord_link.part": "none",
+  "cord_link_firm.part": "none",
+  "cord_link_soft.part": "none",
   "doll_cup.part": "none",
   "dowel.part": "none",
   "drag_small_rim.part": "none",
@@ -58,12 +59,15 @@
   "dump_truck_cap.part": "none",
   "float.part": "none",
   "free_pulley.part": "none",
+  "fuse_link.part": "none",
+  "fuse_strap.part": "none",
   "gear_motor.part": "none",
   "hard_drive_pulley.part": "none",
   "hard_free_pulley.part": "none",
   "heli_big_gear.part": "none",
   "heli_boom.part": "none",
   "heli_drive_gear.part": "none",
+  "heli_guard.part": "none",
   "heli_low.part": "none",
   "heli_nose.part": "none",
   "heli_rim.part": "none",
@@ -98,6 +102,7 @@
   "m3_screw.part": "none",
   "mast_foot.part": "none",
   "mast_step.part": "none",
+  "mast_top.part": "none",
   "moon_rover_cap.part": "none",
   "motor_saddle.part": "none",
   "motor_shaft.part": "none",
@@ -159,6 +164,7 @@
   "tank_tread.part": "none",
   "tank_turret.part": "none",
   "tank_wheel.part": "none",
+  "tower_shoe.part": "none",
   "utility_blade.part": "none",
   "wire_clip.part": "none",
   "yard_clip.part": "none"
@@ -240,13 +246,10 @@
   "PTFE tube cutter (the staff tool in this design)",
   "Pencil or markers"
  ],
- "inputs": [
-  "0.115 inch <= drag_rail.ply <= 0.125 inch"
- ],
  "before": [
   {
    "title": "Order the small parts",
-   "note": "Prices seen on December 24, 2026, before shipping:\n20 steel rods, 3 x 100 mm, $9.88 (49 cents each)\n100 screws, $9.34 (9 cents each)\nAbout 200 size 33 rubber bands, $4.99 (2 to 3 cents each)\nThe doll's price wasn't listed. Similar ones cost about 32 cents.\nThat makes about $2.10 of bought parts for each kit, with tube you already have."
+   "note": "Prices seen on December 24, 2026, before shipping:\n20 steel rods, 3 x 100 mm, $9.88 (49 cents each)\n100 screws, $9.34 (9 cents each)\n1,250 size 19 rubber bands, $6.49 to $11.49 (about 1 cent each)\nThe doll's price wasn't listed. Similar ones cost about 32 cents.\nThat makes about $2.10 of bought parts for each kit, with tube you already have."
   },
   {
    "title": "Cut five tubes",
@@ -638,7 +641,7 @@
   },
   {
    "title": "Hook the band, wind it and let go",
-   "note": "Turn the big wheels until the hook's peg points up. Hold them still.\nStretch the band back, under the floor, and loop it over the peg.\nKeep your face away from the band.\nRoll the car backward until the big wheels turn 4 times.\nSet it on a smooth, clear floor, and let go.",
+   "note": "Turn the big wheels until the hook's peg points up. Hold them still.\nStretch the band back, under the floor, and loop it over the peg.\nPut on safety glasses, and keep your face away from the band.\nRoll the car backward until the big wheels turn 4 times, and never more than 6.\nSet it on a smooth, clear floor, and let go.",
    "show": [
     "dragster.band",
     "dragster.hook"

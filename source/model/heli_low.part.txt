@@ -4,7 +4,6 @@ part "Lower gear plate" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
   // Holds the bottom of the rotor shaft
   sketch plan on xy(1.45 inch) {
     body = rect(1.5 inch, 1.5 inch, center: [0, 0.6 inch])
@@ -13,6 +12,7 @@ part "Lower gear plate" {
     opening_1 = circle(d: 0.1693 inch, center: [0, 0.6 inch])
     outline = (body + tab_1 + tab_2) - opening_1
   }
-  panel = extrude(plan, ply)
+  // The measured thickness of the sheet, from sizes.py. Every slot and tab follows it
+  panel = extrude(plan, 0.125 inch)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
