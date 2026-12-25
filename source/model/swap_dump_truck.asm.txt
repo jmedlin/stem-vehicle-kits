@@ -1,0 +1,13 @@
+partdown 3
+assembly "Swap parts for the syringe dump truck" {
+  // Optional extras for experiments. They are not part of the kit
+  use slick_mat = part("dump_slick_mat.part")
+  use grip_mat = part("dump_grip_mat.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slick_mat_spot = place(origin: [-0.85 inch, 0, -1.875 inch], z: [0, 0, 1], x: [0, 1, 0])
+  frame grip_mat_spot = place(origin: [2.95 inch, 0, -1.875 inch], z: [0, 0, 1], x: [0, 1, 0])
+
+  joint slick_mat_fix = fixed(slick_mat_spot, slick_mat.seat, same_way: true)
+  joint grip_mat_fix = fixed(grip_mat_spot, grip_mat.seat, same_way: true)
+}

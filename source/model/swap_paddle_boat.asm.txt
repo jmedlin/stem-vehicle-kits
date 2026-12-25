@@ -1,0 +1,19 @@
+partdown 3
+assembly "Swap parts for the rubber-band paddle boat" {
+  // Optional extras for experiments. They are not part of the kit
+  use small_blade_1 = part("boat_small_paddle.part")
+  use small_blade_2 = part("boat_small_paddle.part")
+  use hole_blade_1 = part("boat_hole_paddle.part")
+  use hole_blade_2 = part("boat_hole_paddle.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_blade_1_spot = place(origin: [-2.4 inch, -0.3 inch, 0.0625 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame small_blade_2_spot = place(origin: [-1.4 inch, -0.3 inch, 0.0625 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame hole_blade_1_spot = place(origin: [0, -0.3 inch, 0.0625 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame hole_blade_2_spot = place(origin: [1.6 inch, -0.3 inch, 0.0625 inch], z: [1, 0, 0], x: [0, 1, 0])
+
+  joint small_blade_1_fix = fixed(small_blade_1_spot, small_blade_1.hub, same_way: true)
+  joint small_blade_2_fix = fixed(small_blade_2_spot, small_blade_2.hub, same_way: true)
+  joint hole_blade_1_fix = fixed(hole_blade_1_spot, hole_blade_1.hub, same_way: true)
+  joint hole_blade_2_fix = fixed(hole_blade_2_spot, hole_blade_2.hub, same_way: true)
+}

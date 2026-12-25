@@ -1,0 +1,15 @@
+partdown 3
+part "Small free pulley" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#35a0dc"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // Flexible TPU grips the cord, and the V groove keeps it on
+  sketch half on xy { section = polygon([[-0.27 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.44 inch], [0.13 inch, 0.44 inch], [0.04 inch, 0.28 inch], [-0.04 inch, 0.28 inch], [-0.13 inch, 0.44 inch], [-0.18 inch, 0.44 inch], [-0.18 inch, 0.24 inch], [-0.27 inch, 0.24 inch]]) }
+  pulley = revolve(half, axis: x)
+  // A round hole that spins on the pin
+  sketch bore_plan on yz { bore = circle(d: 0.315 inch) }
+  bore = cut(bore_plan)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0.18 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

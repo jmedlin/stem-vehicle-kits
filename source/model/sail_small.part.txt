@@ -1,0 +1,23 @@
+partdown 3
+part "Small sail" {
+  material "PLA"
+  color "#35a0dc"
+  made by print(walls: 2, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: half as tall as the card sail, so it catches about half the wind
+  sketch curve on xy(2.88 inch) {
+    curve = stroke([-2.2 inch, -0.66 inch], arc([2.2 inch, -0.66 inch], through: [0, -1.6 inch]), width: 0.8 mm)
+  }
+  sail = extrude(curve, 2.7 inch)
+  // Round top corners, for small hands
+  sketch trim_plan on xz(3 inch) {
+    around = rect(6 inch, 4 inch, center: [0, 4.23 inch])
+    keep = polygon([[-2.3 inch, 2.7 inch], [2.3 inch, 2.7 inch], [2.3 inch, 5.58 inch], [-2.3 inch, 5.58 inch]], corner: [0, 0, 0.3 inch, 0.3 inch])
+    trim = around - keep
+  }
+  trim = cut(trim_plan)
+  // The yards go through the same kind of holes as in the card sail
+  sketch yard_plan on yz { yard_holes = circle(d: 0.21 inch, center: [-0.82 inch, 3.25 inch]) + circle(d: 0.21 inch, center: [-0.82 inch, 5.21 inch]) }
+  yard_holes = cut(yard_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

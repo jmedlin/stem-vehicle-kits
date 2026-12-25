@@ -1690,11 +1690,6 @@
     "How stored energy changes the run"
    ],
    [
-    "Other blades",
-    "Pairs cut wider, narrower or with holes. Keep the same length so they clear the deck",
-    "How much water each blade moves"
-   ],
-   [
     "Longer floats",
     "Pieces of noodle longer than 7 in",
     "Longer floats carry more, but have more to push through the water"
@@ -1766,6 +1761,152 @@
    "Seal the plywood, or it will swell and split.",
    "Screws, caps and the captain are small parts. They are choking hazards for children under 3.",
    "Stay with the group at the water, and empty the tubs afterward."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Small blades",
+    "Unhook the band at both arms. Slide the two small blades together and put the band back on, as in steps 5 to 8",
+    "Distance and time after 5 turns",
+    "They push on a little over half as much water, so they should spin faster and run out sooner. The boat may go less far"
+   ],
+   [
+    "Blades with holes",
+    "The same way",
+    "Distance and time after 5 turns",
+    "They are as wide as the kit blades, but water slips through the holes. The result should land between the other two"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Bare plywood swells if it soaks. Dry the blades after each run, or coat them.",
+   "Put the kit parts back after the test, and count the swap parts in."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Paddle boat",
+  "lead": "Same rubber band, same turns. Change *only* the blades.",
+  "head": [
+   "Blades",
+   "My guess",
+   "How far it went"
+  ],
+  "rows": [
+   [
+    "Kit blades",
+    "",
+    ""
+   ],
+   [
+    "Small blades",
+    "",
+    ""
+   ],
+   [
+    "Blades with holes",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Wind it *5 times* each time. Which one spins the fastest?",
+  "safe": [
+   "Keep fingers and hair away from the paddle. Wipe up spills."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Small blades",
+   "fitted": "paddle_boat_small",
+   "parts": [
+    [
+     "Small blade",
+     "small_blade_1",
+     2
+    ]
+   ],
+   "partView": "top",
+   "picture": {
+    "view": {
+     "toward": [
+      0.8,
+      1,
+      0.75
+     ]
+    },
+    "focus": [
+     "paddle_1",
+     "paddle_2",
+     "arm_right",
+     "arm_left",
+     "deck"
+    ],
+    "add": [
+     {
+      "body": [
+       "paddle_1",
+       "paddle_2",
+       "band"
+      ],
+      "from": [
+       0,
+       2.0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Lift the band out of both hooks.",
+    "Slide the small blades into a *plus sign*.",
+    "Put the band on. Hook it like before."
+   ]
+  },
+  {
+   "name": "Blades with holes",
+   "fitted": "paddle_boat_holes",
+   "parts": [
+    [
+     "Blade with holes",
+     "hole_blade_1",
+     2
+    ]
+   ],
+   "partView": "top",
+   "picture": {
+    "view": {
+     "toward": [
+      0.8,
+      1,
+      0.75
+     ]
+    },
+    "focus": [
+     "paddle_1",
+     "paddle_2",
+     "arm_right",
+     "arm_left",
+     "deck"
+    ],
+    "add": [
+     {
+      "body": [
+       "paddle_1",
+       "paddle_2",
+       "band"
+      ],
+      "from": [
+       0,
+       2.0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Take the small blades off.",
+    "Slide the blades with holes together.",
+    "Put the band on. Hook it like before."
+   ]
+  }
+ ]
 }

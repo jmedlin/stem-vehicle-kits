@@ -41,6 +41,8 @@ One folder per kit, directly under the repo root:
 | `stl/` | One STL per different part, already oriented to print, quantity in the file name |
 | `print/` | 3MF with all the parts on the plate, for a Bambu Lab P1/X1 (256 x 256 mm) |
 
+| `swap-parts/` | Optional swap parts for experiments, and `swap-card.pdf`, a one-page card for kids |
+
 The repo stays **private**.
 
 ## Kits
@@ -78,6 +80,8 @@ These were made while designing, to meet the requirements above. They can change
   slides out so kids can change the batteries without taking the kit apart. No coin cells. The bus
   uses LEDs prewired for 3 V.
 - The dump truck uses needle-less syringes only.
+- Swap parts are printed or laser cut only and add no bought hardware. Keep them out of the basic
+  kit's counts, kids' steps and plates.
 - PLA and TPU go on separate 3MF plates, since they need different filament and settings.
 - Laser layouts leave a 1/4 in margin at the sheet edge.
 - The toy tank stays a chunky cartoon toy: a whole vehicle, with a plain turret and a short solid
@@ -99,6 +103,9 @@ change the model and export again.
   `kits/`. Read its `FORMAT.md` first: it has the commands, the data format and the wording rules.
   It needs Node 22+, Chrome, and the 3D Builds command from the artifact, whose path goes in the
   `CAD` environment variable. The artifact's instructions say how to set that command up.
+- To remake one kit's swap parts, run `python3 swapdata.py` there, then
+  `node make_kit.mjs kits/NN-name.json OUTDIR --swaps-only`, which leaves the basic kit's files alone.
+  `fitted/` holds each kit with a swap in place. If a kit changes, update those and check them again.
 - `tools/ptfe-cutting-jig/` is the staff tool for cutting the PTFE tube. It uses an ordinary utility
   knife blade, so it never goes to the kids.
 
@@ -128,8 +135,11 @@ change the model and export again.
 - Costs come from web search results on December 24, 2026, before shipping. The cable car ($8.90) and
   night bus ($8.30) are closest to the $10 limit.
 - The laser files have no kerf allowance.
-- The instructor guides list swaps that need parts the kits don't have. The owner hasn't chosen any,
-  so don't add them to the design unasked.
+- Swap parts were added at the owner's request, one or two per kit. The instructor guides also list
+  ideas that need other parts. The owner hasn't chosen those, so don't add them unasked.
+- Swap fits are untested, and repeated swapping may loosen them. The helicopter's swap gears turn the
+  blades twice as fast. The rover's swaps passed the exact collision check only at rest and, for the
+  tall tires, at the arms' extreme positions. The full-travel run timed out.
 - The model shows the tank's treads fixed, though the real ones are meant to run around the wheels.
 - Someone qualified should check the kits before children use them. They contain small parts, so
   they are not for children under 3.

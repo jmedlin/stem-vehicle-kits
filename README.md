@@ -35,6 +35,28 @@ PTFE tube. Check prices before you order.
 | `laser/` | DXF and SVG files for laser cutting |
 | `stl/` | Printed parts, already turned the right way up to print |
 | `print/` | 3MF plates for a Bambu Lab P1 or X1 series printer |
+| `swap-parts/` | Optional extra parts for experiments, with a one-page card for kids |
+
+## Swap parts
+
+Optional extras for experiments. They are printed or laser cut, so they add nothing to buy. The basic
+kits don't need them.
+
+| Kit | Swaps | What kids compare |
+|---|---|---|
+| Rubber-band dragster | Small back wheels, smooth tires | Distance after 4 turns |
+| Sail car | Small sail, sail with holes | Distance at one fan speed |
+| Side-rod locomotive | Six wheels with a shorter crank | How far the bar rises and falls |
+| Gear helicopter | 24- and 12-tooth gears | Blade turns for each wheel turn |
+| Light-up night bus | Glow caps, beam caps | Width of the light on a wall |
+| Syringe dump truck | Slick mat, grip mat | How far the bed tips before a block slides |
+| Toy tank | Smooth treads | Rolling on floor, towel and pencils |
+| Paddle boat | Small blades, blades with holes | Distance after 5 turns |
+| Moon rover | Lock plug, tall tires | How many books it climbs |
+| Cable car | Small pulleys, hard pulleys | Time to cross, and slipping |
+
+For the night bus, print plate 1 (glow caps) in white or clear TPU and plate 2 (beam caps) in black or
+dark TPU.
 
 ## Shared hardware
 

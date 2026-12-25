@@ -1117,11 +1117,6 @@
   "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
   "extra": [
    [
-    "Smooth treads",
-    "A pair printed with no lugs",
-    "What the lugs do"
-   ],
-   [
     "Slick treads",
     "Packing tape to wrap around the treads you have",
     "How material changes grip"
@@ -1197,6 +1192,88 @@
    "Screws, caps, tubes, the peg and the driver are small parts. They are choking hazards for children under 3.",
    "The peg is one solid piece and nothing launches. Keep it that way if kids decorate or change the tank.",
    "Keep fingers and hair away from moving treads."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Smooth treads",
+    "Peel off the treads that are on it. Stretch the smooth ones on, ridge in the grooves, as in step 6",
+    "How far it rolls from the same ramp, on tile, a towel and over pencils",
+    "On tile there may be little change. The bumps should bite into a towel and climb over pencils better"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Put the kit parts back after the test, and count the swap parts in."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Toy tank",
+  "lead": "These treads are the same, but with *no bumps*.",
+  "head": [
+   "Roll it over",
+   "Bumpy treads",
+   "Smooth treads"
+  ],
+  "rows": [
+   [
+    "Smooth floor",
+    "",
+    ""
+   ],
+   [
+    "A towel",
+    "",
+    ""
+   ],
+   [
+    "Three pencils",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Let it roll down the same ramp. Where do the bumps help?",
+  "safe": [
+   "Keep fingers and hair out of the treads."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Smooth treads",
+   "fitted": "tank_smooth",
+   "parts": [
+    [
+     "Smooth tread",
+     "smooth_tread_1",
+     2
+    ]
+   ],
+   "picture": {
+    "add": [
+     {
+      "body": "tread_right",
+      "from": [
+       1.7,
+       0,
+       0
+      ]
+     },
+     {
+      "body": "tread_left",
+      "from": [
+       -1.7,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Pull each bumpy tread off, one wheel at a time.",
+    "Hook a smooth tread on the front wheel.",
+    "Stretch it over the back wheel.",
+    "Push its ridge into the wheel grooves."
+   ]
+  }
+ ]
 }

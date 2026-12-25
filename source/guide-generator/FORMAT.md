@@ -35,4 +35,16 @@ Runs are safe side by side: each works in its own temporary folder, and writes o
 - Testing the boat is a normal kid step, in a shallow tub or bin on the floor or a table. No grown-up mark.
 - Don't call anything safe. Say what to keep away from what.
 - The tank is a cartoon toy with a solid peg. It shoots nothing, so don't write that it does.
-- In the instructor guide, experiments use parts in the kit. Anything that needs another part goes in `extra`, never in the design.
+- In the instructor guide, `experiments` use parts in the kit. `instructor.swaps` use the printed or laser-cut swap parts. Anything else that needs another part goes in `extra`, never in the design.
+
+## Swap parts
+
+Optional extras, made only by printing or laser cutting: no new bought parts or hardware. They stay out of the kit's counts, steps and plates.
+
+- All their words and picture settings are in `swapdata.py`. Change them there and run `python3 swapdata.py`, which writes `swaps`, `swapCard`, `swapByColor` and `instructor.swaps, swapNote, swapCare` into `kits/*.json`, and takes the ideas it lists in `gone` out of `instructor.extra`.
+- `node make_kit.mjs kits/NN.json OUTDIR --swaps-only` makes `OUTDIR/swap-parts/` (`stl/`, `print/`, `laser/` and `swap-card.pdf`) and the instructor guide, and leaves the kit's other files alone. A full run makes these too.
+- In the model, `swap_<assembly>.asm` holds a kit's swap parts, laid out loose in front of its sign. Body names there are the ones in `swaps[].parts` as `[label, body, count]`.
+- `fitted/NAME.asm.txt` is the whole kit with one swap in place. It's used for the card's pictures and to check fit and movement, and isn't in the model. `swaps[].fitted` names it. When a kit changes, change its fitted files too, then build each one with the model's parts and check it through full travel.
+- `swaps[]` {name, fitted, parts, partView, hide, picture (as in a step), say (4 at most)}, `swapCard` {title, lead, head, rows, ask, safe}. The card is one page, with one or two swaps.
+- `instructor.swaps` rows are swap, how to fit it, what to measure, what we expect and why. Nobody has tested them, so write "should".
+- `swapByColor` puts each color on its own plate. The bus caps need it: white and black TPU.

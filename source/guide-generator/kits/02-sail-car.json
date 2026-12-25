@@ -1596,6 +1596,129 @@
    "Screws, caps, balls, tubes and the sailor are small parts. They are choking hazards for children under 3.",
    "Check that a soft ball is on every wood end before each run. Keep faces away from the mast.",
    "Use a fan with a guard, and keep hair and fingers away from it."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Small sail",
+    "Take off the four small balls and the card sail. Slide the top clip down until the holes match, about 2 in above the low clip",
+    "Distance on the same fan speed",
+    "It is a little over half the size of the card sail, so it should catch about half the push. It is also stiffer and a few grams heavier"
+   ],
+   [
+    "Sail with holes",
+    "Trade it for the small sail, the same way",
+    "Distance, next to the small sail",
+    "Same outline, but a quarter of it is open. Air slips through, so the push should drop again. Compare it with the small sail, not the card one"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Put the kit parts back after the test, and count the swap parts in."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Sail car",
+  "lead": "Test your paper sail first. Then change *only* the sail.",
+  "head": [
+   "Sail",
+   "My guess",
+   "How far it went"
+  ],
+  "rows": [
+   [
+    "Big paper sail",
+    "",
+    ""
+   ],
+   [
+    "Small sail",
+    "",
+    ""
+   ],
+   [
+    "Sail with holes",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Use the same fan speed and start line. What did the holes do?",
+  "safe": [
+   "Keep fingers and hair away from the fan."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Small sail",
+   "fitted": "sail_car_small",
+   "parts": [
+    [
+     "Small sail",
+     "small_sail",
+     1
+    ]
+   ],
+   "partView": "front",
+   "picture": {
+    "focus": [
+     "sail",
+     "front_wheel",
+     "rear_axle_right",
+     "high_yard"
+    ],
+    "add": [
+     {
+      "body": "sail",
+      "color": "#e4412f",
+      "from": [
+       0,
+       -2.2,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Pull the small balls off. Take off the paper sail.",
+    "Slide the top clip *down* until the holes match.",
+    "Put the small sail on. Push the balls back on."
+   ]
+  },
+  {
+   "name": "Sail with holes",
+   "fitted": "sail_car_holes",
+   "parts": [
+    [
+     "Sail with holes",
+     "sail_with_holes",
+     1
+    ]
+   ],
+   "partView": "front",
+   "picture": {
+    "focus": [
+     "sail",
+     "front_wheel",
+     "rear_axle_right",
+     "high_yard"
+    ],
+    "add": [
+     {
+      "body": "sail",
+      "color": "#e4412f",
+      "from": [
+       0,
+       -2.2,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Pull the balls off. Take off the small sail.",
+    "Put this one on the same way.",
+    "Push the balls back on."
+   ]
+  }
+ ]
 }

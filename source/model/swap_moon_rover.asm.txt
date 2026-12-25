@@ -1,0 +1,28 @@
+partdown 3
+assembly "Swap parts for the rocker-bogie moon rover" {
+  // Optional extras for experiments. They are not part of the kit
+  use lock_plug = part("rover_lock.part")
+  use tall_tire_1 = part("rover_tall_tire.part")
+  use tall_tire_2 = part("rover_tall_tire.part")
+  use tall_tire_3 = part("rover_tall_tire.part")
+  use tall_tire_4 = part("rover_tall_tire.part")
+  use tall_tire_5 = part("rover_tall_tire.part")
+  use tall_tire_6 = part("rover_tall_tire.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_plug_spot = place(origin: [-3.4 inch, -0.95 inch, 0.15 inch], z: [0, 0, -1], x: [1, 0, 0])
+  frame tall_tire_1_spot = place(origin: [-1.7 inch, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame tall_tire_2_spot = place(origin: [0.3 inch, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame tall_tire_3_spot = place(origin: [2.3 inch, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame tall_tire_4_spot = place(origin: [-1.7 inch, -2 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame tall_tire_5_spot = place(origin: [0.3 inch, -2 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame tall_tire_6_spot = place(origin: [2.3 inch, -2 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint lock_plug_fix = fixed(lock_plug_spot, lock_plug.hub, same_way: true)
+  joint tall_tire_1_fix = fixed(tall_tire_1_spot, tall_tire_1.hub, same_way: true)
+  joint tall_tire_2_fix = fixed(tall_tire_2_spot, tall_tire_2.hub, same_way: true)
+  joint tall_tire_3_fix = fixed(tall_tire_3_spot, tall_tire_3.hub, same_way: true)
+  joint tall_tire_4_fix = fixed(tall_tire_4_spot, tall_tire_4.hub, same_way: true)
+  joint tall_tire_5_fix = fixed(tall_tire_5_spot, tall_tire_5.hub, same_way: true)
+  joint tall_tire_6_fix = fixed(tall_tire_6_spot, tall_tire_6.hub, same_way: true)
+}

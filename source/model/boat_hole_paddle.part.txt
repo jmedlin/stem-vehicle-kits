@@ -1,0 +1,17 @@
+partdown 3
+part "Paddle blade with holes" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dfc194"
+  made by laser
+  or made by cnc_router
+  param ply = 0.125 inch in 0.1..0.15 inch "Plywood thickness"
+  // The kit blade with a quarter of it cut away
+  sketch plan on xy(-0.0625 inch) {
+    body = rect(1.4 inch, 2.3 inch, center: [0, 0], corner: 0.1 inch)
+    opening_1 = rect(0.8 inch, 0.125 inch, center: [0.4 inch, 0])
+    opening_2 = repeat(circle(d: 0.5 inch), at: [[0.35 inch, 0.75 inch], [-0.35 inch, 0.75 inch], [0.35 inch, -0.75 inch], [-0.35 inch, -0.75 inch]])
+    outline = body - opening_1 - opening_2
+  }
+  panel = extrude(plan, ply)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

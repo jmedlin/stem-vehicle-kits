@@ -1,0 +1,17 @@
+partdown 3
+part "Grip mat" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#454a52"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: soft TPU with ridges across the way things slide
+  sketch plan on xy(1.875 inch) {
+    sheet = rect(2.32 inch, 3.62 inch, center: [0, 1.07 inch], corner: 0.12 inch)
+    heads = repeat(circle(d: 0.29 inch), at: [[0.35 inch, 2.34 inch], [-0.35 inch, 2.34 inch], [0, 1.5 inch], [0, 1.75 inch]])
+    outline = sheet - heads
+  }
+  mat = extrude(plan, 0.08 inch)
+  sketch ridge_plan on xy(1.945 inch) { ridges = repeat(rect(2.1 inch, 0.08 inch), at: [[0, -0.55 inch], [0, -0.3 inch], [0, -0.05 inch], [0, 0.2 inch], [0, 0.45 inch], [0, 0.7 inch], [0, 0.95 inch], [0, 1.2 inch], [0, 2 inch], [0, 2.65 inch]]) }
+  ridges = extrude(ridge_plan, 0.05 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

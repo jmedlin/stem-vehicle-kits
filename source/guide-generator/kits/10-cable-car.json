@@ -4196,16 +4196,6 @@
   "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
   "extra": [
    [
-    "Bigger or smaller pulleys",
-    "Pairs of pulleys printed in other sizes. Keep both the same",
-    "How pulley size trades speed for pull"
-   ],
-   [
-    "Hard pulleys",
-    "A pair printed in PLA",
-    "How soft and hard materials grip"
-   ],
-   [
     "Other cord",
     "Rough twine or smooth fishing line, 1/16 in or thinner",
     "How the cord changes the grip"
@@ -4278,6 +4268,199 @@
    "Look over each cord before the ride. Tie it low and keep it out of walkways.",
    "Take the batteries out before you store the kit.",
    "Screws, pins and clips are small parts. They are choking hazards for children under 3."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Small pulleys",
+    "Switch off. Pull the motor pulley off its shaft and push the small one on, flat sides lined up. Undo the long pin for the other one. Swap both",
+    "Time to cross, flat and then uphill",
+    "They are 7/10 as big where the cord sits, so the car should go 7/10 as fast. The motor has an easier job, so it should slow down less uphill"
+   ],
+   [
+    "Hard pulleys",
+    "The same way. These are the same size as the green ones, but hard plastic",
+    "Time to cross, and the slope where it starts to slip",
+    "Hard, smooth plastic grips the cord less, so it should slip on a lower slope"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Switch off, and take the car off the cord, before every swap.",
+   "If the hard motor pulley is loose on the shaft, print it again a little tighter. Do not glue it.",
+   "Wheels, gears and pulleys grip with a tight push. After many swaps they can work loose. Print a new one when that happens."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Cable car",
+  "lead": "Time the green pulleys first. Always swap *both* pulleys.",
+  "head": [
+   "Pulleys",
+   "My guess",
+   "Time to cross"
+  ],
+  "rows": [
+   [
+    "Green",
+    "",
+    ""
+   ],
+   [
+    "Small blue",
+    "",
+    ""
+   ],
+   [
+    "Hard white",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Put one book under a tower. Which pulleys slip? Which are slow?",
+  "safe": [
+   "Switch it *off* first. Keep hair, sleeves and fingers away."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Small blue pulleys",
+   "fitted": "cable_car_small",
+   "parts": [
+    [
+     "Motor pulley",
+     "small_motor_pulley",
+     1
+    ],
+    [
+     "Free pulley",
+     "small_free_pulley",
+     1
+    ]
+   ],
+   "hide": [
+    "stand_front",
+    "stand_back",
+    "foot_front_right",
+    "foot_front_left",
+    "foot_back_right",
+    "foot_back_left",
+    "pad_front_right",
+    "pad_front_left",
+    "pad_back_right",
+    "pad_back_left"
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      1,
+      -0.6,
+      0.3
+     ]
+    },
+    "focus": [
+     "hanger",
+     "motor",
+     "roof",
+     "drive_pulley",
+     "idler_pulley"
+    ],
+    "add": [
+     {
+      "body": "drive_pulley",
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     },
+     {
+      "body": [
+       "idler_pulley",
+       "idler_pin"
+      ],
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Switch it off. Lift the car off the cord.",
+    "Pull off the motor pulley. Push the small one on.",
+    "Take out the long pin. Trade the free pulley."
+   ]
+  },
+  {
+   "name": "Hard white pulleys",
+   "fitted": "cable_car_hard",
+   "parts": [
+    [
+     "Motor pulley",
+     "hard_motor_pulley",
+     1
+    ],
+    [
+     "Free pulley",
+     "hard_free_pulley",
+     1
+    ]
+   ],
+   "hide": [
+    "stand_front",
+    "stand_back",
+    "foot_front_right",
+    "foot_front_left",
+    "foot_back_right",
+    "foot_back_left",
+    "pad_front_right",
+    "pad_front_left",
+    "pad_back_right",
+    "pad_back_left"
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      1,
+      -0.6,
+      0.3
+     ]
+    },
+    "focus": [
+     "hanger",
+     "motor",
+     "roof",
+     "drive_pulley",
+     "idler_pulley"
+    ],
+    "add": [
+     {
+      "body": "drive_pulley",
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     },
+     {
+      "body": [
+       "idler_pulley",
+       "idler_pin"
+      ],
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Switch it off. Lift the car off the cord.",
+    "Take off both blue pulleys.",
+    "Put the white ones on the same way."
+   ]
+  }
+ ]
 }

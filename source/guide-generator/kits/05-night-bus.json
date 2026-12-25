@@ -4687,6 +4687,157 @@
    "Screws, caps, rings, lights and dolls are small parts. They are choking hazards for children under 3.",
    "Never join the red and black clips. That makes the batteries hot.",
    "Remove the batteries before you store the kit."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Glow caps",
+    "Hold each white light from the front while you pull off its ring. Push the cap on. Print them in white or clear TPU",
+    "How wide the light is on a wall 1 ft away, in a dark room",
+    "The thin cap spreads the light every way, so there should be a soft glow and no clear spot. It should look dimmer"
+   ],
+   [
+    "Beam caps",
+    "Trade them for the glow caps, the same way. Print them in black or dark TPU",
+    "The same width, and how far away it still makes a spot",
+    "The tube stops the light that goes sideways, so a small round spot should be left, about 4 or 5 in wide"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Hold the light, or it can slip back into the hood when its ring is off. If it does, unscrew the hood and push it out again.",
+   "Put the kit parts back after the test, and count the swap parts in."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Night bus",
+  "lead": "Trade the white rings on the *front* lights for these caps.",
+  "head": [
+   "Front lights",
+   "My guess",
+   "How wide is the light on the wall?"
+  ],
+  "rows": [
+   [
+    "White rings",
+    "",
+    ""
+   ],
+   [
+    "Glow caps",
+    "",
+    ""
+   ],
+   [
+    "Beam caps",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Stop *1 foot* from a wall in a dark room. Which light is the widest?",
+  "safe": [
+   "Point the lights at the wall, not at eyes."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Glow caps",
+   "fitted": "night_bus_glow",
+   "parts": [
+    [
+     "Glow cap",
+     "glow_cap_1",
+     2
+    ]
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      0.75,
+      -1,
+      0.4
+     ]
+    },
+    "focus": [
+     "hood",
+     "headlamp_ring_right",
+     "headlamp_ring_left",
+     "front_axle_right"
+    ],
+    "add": [
+     {
+      "body": "headlamp_ring_right",
+      "from": [
+       0,
+       -1.1,
+       0
+      ]
+     },
+     {
+      "body": "headlamp_ring_left",
+      "from": [
+       0,
+       -1.1,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Hold a white light. Pull its ring off.",
+    "Push a glow cap on until it *stops*.",
+    "Do the other front light too."
+   ]
+  },
+  {
+   "name": "Beam caps",
+   "fitted": "night_bus_beam",
+   "parts": [
+    [
+     "Beam cap",
+     "beam_cap_1",
+     2
+    ]
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      0.75,
+      -1,
+      0.4
+     ]
+    },
+    "focus": [
+     "hood",
+     "headlamp_ring_right",
+     "headlamp_ring_left",
+     "front_axle_right"
+    ],
+    "add": [
+     {
+      "body": "headlamp_ring_right",
+      "from": [
+       0,
+       -1.1,
+       0
+      ]
+     },
+     {
+      "body": "headlamp_ring_left",
+      "from": [
+       0,
+       -1.1,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Hold the light. Pull the glow cap off.",
+    "Push a beam cap on until it *stops*.",
+    "Do the other front light too."
+   ]
+  }
+ ],
+ "swapByColor": true
 }

@@ -1,0 +1,13 @@
+partdown 3
+assembly "Swap parts for the sail car" {
+  // Optional extras for experiments. They are not part of the kit
+  use small_sail = part("sail_small.part")
+  use sail_with_holes = part("sail_holes.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_sail_spot = place(origin: [-2.4 inch, 0.9 inch, -2.88 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame sail_with_holes_spot = place(origin: [2.4 inch, 0.9 inch, -2.88 inch], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint small_sail_fix = fixed(small_sail_spot, small_sail.seat, same_way: true)
+  joint sail_with_holes_fix = fixed(sail_with_holes_spot, sail_with_holes.seat, same_way: true)
+}

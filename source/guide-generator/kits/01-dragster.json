@@ -1655,16 +1655,6 @@
     "A stiffer band stores more energy, but it can spin the tires"
    ],
    [
-    "Other back wheels",
-    "A second pair, printed smaller or larger. A larger one needs a check that it clears the wing",
-    "Gearing: big wheels go farther for each turn, but start slower"
-   ],
-   [
-    "Smooth tires",
-    "A pair printed with no tread, or in PLA",
-    "How grip changes the start"
-   ],
-   [
     "Plain axle",
     "A 3 mm rod with no white tubes would wobble in the 4.3 mm holes. It needs new sides with smaller holes",
     "What the bushings do"
@@ -1737,6 +1727,140 @@
   ],
   "picture": {
    "pad": 0.13
+  },
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Small wheels",
+    "Pull off both big wheels, with their tires. Push on the small ones until they stop",
+    "Distance after 4 turns, and time over the first 3 ft",
+    "Each turn of the axle rolls the car about 7 in, not 9-1/2 in, so 4 turns should push for a shorter way. The push at the floor is stronger, so it may start faster, or spin"
+   ],
+   [
+    "Smooth tires",
+    "Pull off the bumpy tires. Stretch the smooth ones on. Both are 3 in across",
+    "Distance after 4 turns, on tile and then on carpet",
+    "On a clean hard floor, more rubber touches, so there may be little change. On carpet the bumps should help"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Wheels, gears and pulleys grip with a tight push. After many swaps they can work loose. Print a new one when that happens."
+  ]
+ },
+ "swapCard": {
+  "title": "Swap parts: Dragster",
+  "lead": "Run your dragster first. Then change *one* thing and test again.",
+  "head": [
+   "Back wheels",
+   "My guess",
+   "How far it went"
+  ],
+  "rows": [
+   [
+    "Kit wheels",
+    "",
+    ""
+   ],
+   [
+    "Small wheels",
+    "",
+    ""
+   ],
+   [
+    "Smooth tires",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Use *4 turns* each time. Which one went the farthest?",
+  "safe": [
+   "Keep your face away from the band. Never wind it more than 5 turns."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Small wheels",
+   "fitted": "dragster_small",
+   "parts": [
+    [
+     "Small wheel",
+     "small_rim_1",
+     2
+    ],
+    [
+     "Small tire",
+     "small_tire_1",
+     2
+    ]
+   ],
+   "picture": {
+    "add": [
+     {
+      "body": [
+       "rear_axle_right",
+       "rear_axle_tire_right"
+      ],
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     },
+     {
+      "body": [
+       "rear_axle_left",
+       "rear_axle_tire_left"
+      ],
+      "from": [
+       -1.5,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Unhook the band. Pull off both big wheels.",
+    "Stretch a small tire onto each small wheel.",
+    "Push one on each end until it *stops*."
+   ]
+  },
+  {
+   "name": "Smooth tires",
+   "fitted": "dragster_smooth",
+   "parts": [
+    [
+     "Smooth tire",
+     "smooth_tire_1",
+     2
+    ]
+   ],
+   "picture": {
+    "add": [
+     {
+      "body": "rear_axle_tire_right",
+      "from": [
+       1.6,
+       0,
+       0
+      ]
+     },
+     {
+      "body": "rear_axle_tire_left",
+      "from": [
+       -1.6,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Put the big wheels back on.",
+    "Pull off both bumpy tires.",
+    "Stretch the smooth tires on. Make them sit flat."
+   ]
   }
- }
+ ]
 }

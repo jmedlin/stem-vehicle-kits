@@ -1776,11 +1776,6 @@
   "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
   "extra": [
    [
-    "Both arms locked",
-    "One more short pin, ring and screw, for the arm that swings",
-    "What the swinging arm does for climbing"
-   ],
-   [
     "Other tires",
     "TPU tires printed smooth, or with deeper ridges",
     "How tread changes grip"
@@ -1856,6 +1851,150 @@
    "Build one kit yourself. Nobody has built or tested this design yet.",
    "Have someone qualified check the design before children use it.",
    "Screws, pins, rings and caps are small parts. They are choking hazards for children under 3."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Lock plug",
+    "Push it through the empty hole in the big arm that swings, into the small hole in the body. Pull it out by its knob",
+    "Most books it climbs, and how many wheels touch",
+    "The arms can no longer share a bump, so a wheel should lift off and the body should lean more"
+   ],
+   [
+    "Tall tires",
+    "Take the plug out first. Trade all six tires",
+    "Most books it climbs",
+    "The wheels are 1.8 in tall, not 1.5 in, so their middles sit higher. It should climb a taller step. Each push also has to turn heavier wheels"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Use all six tall tires or none, so the rover sits level.",
+   "The plug is a small part, about 1/2 in across. Count it back in after class.",
+   "Put the kit parts back after the test, and count the swap parts in."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Moon rover",
+  "lead": "Climb with the kit rover first. Then try each swap *alone*.",
+  "head": [
+   "Rover",
+   "My guess",
+   "Most books it climbed"
+  ],
+  "rows": [
+   [
+    "Kit rover",
+    "",
+    ""
+   ],
+   [
+    "Arm locked",
+    "",
+    ""
+   ],
+   [
+    "Tall tires",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Watch from the side. When do all six wheels touch?",
+  "safe": [
+   "Keep fingers away from the arms when they swing."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Lock plug",
+   "fitted": "moon_rover_locked",
+   "parts": [
+    [
+     "Lock plug",
+     "lock_plug",
+     1
+    ]
+   ],
+   "picture": {
+    "focus": [
+     "side_right",
+     "rocker_right",
+     "bogie_right",
+     "deck",
+     "middle_wheel_right"
+    ],
+    "add": [
+     {
+      "body": "lock_plug",
+      "from": [
+       1.7,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Find the big arm that *swings*. It has an empty hole.",
+    "Line that hole up with the small hole behind it.",
+    "Push the plug in *hard*. Now the arm is stuck."
+   ]
+  },
+  {
+   "name": "Tall tires",
+   "fitted": "moon_rover_tall",
+   "parts": [
+    [
+     "Tall tire",
+     "tall_tire_1",
+     6
+    ]
+   ],
+   "picture": {
+    "add": [
+     {
+      "body": "front_tire_right",
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     },
+     {
+      "body": "middle_tire_right",
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     },
+     {
+      "body": "back_tire_right",
+      "from": [
+       1.5,
+       0,
+       0
+      ]
+     },
+     {
+      "body": "front_tire_left",
+      "arrow": false
+     },
+     {
+      "body": "middle_tire_left",
+      "arrow": false
+     },
+     {
+      "body": "back_tire_left",
+      "arrow": false
+     }
+    ]
+   },
+   "say": [
+    "Pull the plug out. Pull off all six tires.",
+    "Stretch a tall tire onto each wheel.",
+    "Push until it sits flat all the way around."
+   ]
+  }
+ ]
 }

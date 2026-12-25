@@ -1653,11 +1653,6 @@
     "How much a train can pull"
    ],
    [
-    "Short cranks",
-    "Wheels with the small hole nearer the middle, and the same bars",
-    "A smaller circle, and a harder push"
-   ],
-   [
     "Other bars",
     "Bars cut from thick card or clear plastic",
     "Why a linkage has to be stiff"
@@ -1727,6 +1722,115 @@
    "Have someone qualified check the design before children use it.",
    "Screws, sleeves, caps, tubes and the driver are small parts. They are choking hazards for children under 3.",
    "Keep fingers away from the side bars while the train rolls."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Short-crank wheels",
+    "Take off both side bars, then all six wheels. Push on the yellow wheels, line up the small holes as in steps 11 to 14, and put the bars back",
+    "How far the bar moves up and down, and how hard the train is to turn by pushing on one bar",
+    "The small hole is 1/4 in from the middle, not 7/16 in. The bar should rise and fall about 1/2 in, not 7/8 in. Turning the wheels by the bar should take a harder push, like a short wrench"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "*All six or none:* never mix yellow and white wheels. The bars would lock up.",
+   "Wheels, gears and pulleys grip with a tight push. After many swaps they can work loose. Print a new one when that happens."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Train",
+  "lead": "The small hole is *closer to the middle* on these wheels.",
+  "head": [
+   "Wheels",
+   "My guess",
+   "How high the bar goes up and down"
+  ],
+  "rows": [
+   [
+    "Kit wheels",
+    "",
+    ""
+   ],
+   [
+    "Yellow wheels",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Hold a ruler by the bar. Roll the train slowly. Which bar moves more?",
+  "safe": [
+   "Keep fingers and hair away from the moving bars."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Yellow wheels",
+   "fitted": "locomotive_short",
+   "parts": [
+    [
+     "Yellow wheel",
+     "short_wheel_1",
+     6
+    ]
+   ],
+   "picture": {
+    "add": [
+     {
+      "body": [
+       "axle_1_right"
+      ],
+      "from": [
+       1.3,
+       0,
+       0
+      ]
+     },
+     {
+      "body": [
+       "axle_2_right"
+      ],
+      "from": [
+       1.3,
+       0,
+       0
+      ]
+     },
+     {
+      "body": [
+       "axle_3_right"
+      ],
+      "from": [
+       1.3,
+       0,
+       0
+      ]
+     },
+     {
+      "body": [
+       "screw_1",
+       "screw_2",
+       "screw_3",
+       "sleeve_right_1",
+       "sleeve_right_2",
+       "sleeve_right_3",
+       "rod_right"
+      ],
+      "arrow": false,
+      "from": [
+       2.7,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Take out the bar screws. Pull off all six wheels.",
+    "Push on the yellow wheels until they *stop*.",
+    "On one side, turn every small hole to the *top*.",
+    "On the other side, point them *back*. Add the bars."
+   ]
+  }
+ ]
 }

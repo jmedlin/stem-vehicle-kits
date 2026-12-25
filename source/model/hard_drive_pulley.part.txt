@@ -1,0 +1,20 @@
+partdown 3
+part "Hard motor pulley" {
+  material "PLA"
+  color "#f3ecdc"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Hard PLA, the same size as the soft pulley
+  sketch half on xy { section = polygon([[-0.27 inch, 0.05 inch], [0.18 inch, 0.05 inch], [0.18 inch, 0.56 inch], [0.13 inch, 0.56 inch], [0.04 inch, 0.4 inch], [-0.04 inch, 0.4 inch], [-0.13 inch, 0.56 inch], [-0.18 inch, 0.56 inch], [-0.18 inch, 0.28 inch], [-0.27 inch, 0.28 inch]]) }
+  pulley = revolve(half, axis: x)
+  // why: the hole has two flat sides, like the motor shaft, so it can not slip round
+  sketch bore_plan on yz { round_bore = circle(d: 5.7 mm)
+    flats = rect(3.95 mm, 8 mm)
+    // why: hard plastic would crack in a tight hole, so four thin ribs crush a little and grip the shaft
+    ribs = repeat(circle(d: 0.8 mm), at: [[2.18 mm, 1.2 mm], [2.18 mm, -1.2 mm], [-2.18 mm, 1.2 mm], [-2.18 mm, -1.2 mm]])
+    room = round_bore & flats
+    bore = room - ribs }
+  bore = cut(bore_plan)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0.18 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

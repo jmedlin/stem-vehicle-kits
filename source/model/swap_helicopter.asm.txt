@@ -1,0 +1,13 @@
+partdown 3
+assembly "Swap parts for the gear helicopter" {
+  // Optional extras for experiments. They are not part of the kit
+  use big_gear = part("heli_big_gear.part")
+  use small_gear = part("heli_small_gear.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame big_gear_spot = place(origin: [-0.7 inch, 0, 0.5 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_gear_spot = place(origin: [0.7 inch, 0, -0.32 inch], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint big_gear_fix = fixed(big_gear_spot, big_gear.hub, same_way: true)
+  joint small_gear_fix = fixed(small_gear_spot, small_gear.hub, same_way: true)
+}

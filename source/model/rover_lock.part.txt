@@ -1,0 +1,12 @@
+partdown 3
+part "Lock plug" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#f7b81c"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: locks the arm that swings, with no more screws. It goes in from outside, and the soft tip pops through the small hole in the body
+  sketch half on xy { section = polygon([[0.15 inch, 0], [0.15 inch, 0.2 inch], [0.11 inch, 0.24 inch], [0, 0.24 inch], [0, 0.154 inch], [-0.243 inch, 0.154 inch], [-0.243 inch, 0.06 inch], [-0.382 inch, 0.06 inch], [-0.4 inch, 0.077 inch], [-0.44 inch, 0.077 inch], [-0.5 inch, 0.04 inch], [-0.5 inch, 0]]) }
+  plug = revolve(half, axis: x)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0.15 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

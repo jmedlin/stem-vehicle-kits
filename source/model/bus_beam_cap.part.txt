@@ -1,0 +1,12 @@
+partdown 3
+part "Beam cap" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#33363a"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // why: a long dark tube stops the light that goes sideways, so a small spot is left
+  sketch half on xy { section = polygon([[0, 0.095 inch], [0.1 inch, 0.095 inch], [0.13 inch, 0.12 inch], [0.9 inch, 0.12 inch], [0.9 inch, 0.19 inch], [0, 0.19 inch]]) }
+  cap = revolve(half, axis: x)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

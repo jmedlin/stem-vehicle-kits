@@ -1,0 +1,13 @@
+partdown 3
+assembly "Swap parts for the toy tank" {
+  // Optional extras for experiments. They are not part of the kit
+  use smooth_tread_1 = part("tank_smooth_tread.part")
+  use smooth_tread_2 = part("tank_smooth_tread.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame smooth_tread_1_spot = place(origin: [0, -0.65 inch, 0.25 inch], z: [0, 1, 0], x: [0, 0, 1])
+  frame smooth_tread_2_spot = place(origin: [0, -2.05 inch, 0.25 inch], z: [0, 1, 0], x: [0, 0, 1])
+
+  joint smooth_tread_1_fix = fixed(smooth_tread_1_spot, smooth_tread_1.seat, same_way: true)
+  joint smooth_tread_2_fix = fixed(smooth_tread_2_spot, smooth_tread_2.seat, same_way: true)
+}

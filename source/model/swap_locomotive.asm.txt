@@ -1,0 +1,25 @@
+partdown 3
+assembly "Swap parts for the side-rod locomotive" {
+  // Optional extras for experiments. They are not part of the kit
+  use short_wheel_1 = part("loco_short_wheel.part")
+  use short_wheel_2 = part("loco_short_wheel.part")
+  use short_wheel_3 = part("loco_short_wheel.part")
+  use short_wheel_4 = part("loco_short_wheel.part")
+  use short_wheel_5 = part("loco_short_wheel.part")
+  use short_wheel_6 = part("loco_short_wheel.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame short_wheel_1_spot = place(origin: [-1.8 inch, 0, 0.2638 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame short_wheel_2_spot = place(origin: [0, 0, 0.2638 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame short_wheel_3_spot = place(origin: [1.8 inch, 0, 0.2638 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame short_wheel_4_spot = place(origin: [-1.8 inch, -1.8 inch, 0.2638 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame short_wheel_5_spot = place(origin: [0, -1.8 inch, 0.2638 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame short_wheel_6_spot = place(origin: [1.8 inch, -1.8 inch, 0.2638 inch], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint short_wheel_1_fix = fixed(short_wheel_1_spot, short_wheel_1.hub, same_way: true)
+  joint short_wheel_2_fix = fixed(short_wheel_2_spot, short_wheel_2.hub, same_way: true)
+  joint short_wheel_3_fix = fixed(short_wheel_3_spot, short_wheel_3.hub, same_way: true)
+  joint short_wheel_4_fix = fixed(short_wheel_4_spot, short_wheel_4.hub, same_way: true)
+  joint short_wheel_5_fix = fixed(short_wheel_5_spot, short_wheel_5.hub, same_way: true)
+  joint short_wheel_6_fix = fixed(short_wheel_6_spot, short_wheel_6.hub, same_way: true)
+}

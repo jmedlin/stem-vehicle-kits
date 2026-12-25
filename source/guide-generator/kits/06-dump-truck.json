@@ -2625,6 +2625,139 @@
    "Screws, caps, pins and tubes are small parts. They are choking hazards for children under 3.",
    "Never use syringes that came with needles.",
    "Keep hands out from under the bed, and wipe up water right away."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Slick mat",
+    "Lay it in the bed. Its holes sit around the four screw heads, so it stays put when the bed tips",
+    "Mark on the plunger when a small wood block starts to slide. Push slowly",
+    "Smooth plastic should let go at a lower tilt than bare wood"
+   ],
+   [
+    "Grip mat",
+    "Trade it for the slick mat, ridges up",
+    "The same mark, with the same block",
+    "Soft ridges should hold on longer. The block may not slide at all, even with the bed all the way up. That is a good result too"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "Put the kit parts back after the test, and count the swap parts in."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Dump truck",
+  "lead": "These mats lie in the bed. Which one lets things slide?",
+  "head": [
+   "In the bed",
+   "My guess",
+   "Plunger mark when it slides"
+  ],
+  "rows": [
+   [
+    "Bare wood",
+    "",
+    ""
+   ],
+   [
+    "Slick mat",
+    "",
+    ""
+   ],
+   [
+    "Grip mat",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Use the same wood block each time. Which one had to tip the most?",
+  "safe": [
+   "Keep fingers out from under the bed."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Slick mat",
+   "fitted": "dump_truck_slick",
+   "parts": [
+    [
+     "Slick mat",
+     "slick_mat",
+     1
+    ]
+   ],
+   "partView": "top",
+   "hide": [
+    "cradle",
+    "hand_barrel",
+    "hand_plunger"
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      0.7,
+      0.8,
+      1.1
+     ]
+    },
+    "add": [
+     {
+      "body": "slick_mat",
+      "from": [
+       0,
+       0,
+       2.4
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Push the bed all the way *down*.",
+    "Lay the mat in, shiny side up.",
+    "Its holes go around the four screws."
+   ]
+  },
+  {
+   "name": "Grip mat",
+   "fitted": "dump_truck_grip",
+   "parts": [
+    [
+     "Grip mat",
+     "grip_mat",
+     1
+    ]
+   ],
+   "partView": "top",
+   "hide": [
+    "cradle",
+    "hand_barrel",
+    "hand_plunger"
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      0.7,
+      0.8,
+      1.1
+     ]
+    },
+    "add": [
+     {
+      "body": "grip_mat",
+      "from": [
+       0,
+       0,
+       2.4
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Lift the slick mat out.",
+    "Lay the grip mat in, *ridges up*.",
+    "Its holes go around the four screws."
+   ]
+  }
+ ]
 }

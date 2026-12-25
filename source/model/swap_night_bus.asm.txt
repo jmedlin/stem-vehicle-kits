@@ -1,0 +1,19 @@
+partdown 3
+assembly "Swap parts for the light-up night bus" {
+  // Optional extras for experiments. They are not part of the kit
+  use glow_cap_1 = part("bus_glow_cap.part")
+  use glow_cap_2 = part("bus_glow_cap.part")
+  use beam_cap_1 = part("bus_beam_cap.part")
+  use beam_cap_2 = part("bus_beam_cap.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame glow_cap_1_spot = place(origin: [-1.4 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame glow_cap_2_spot = place(origin: [-0.7 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame beam_cap_1_spot = place(origin: [0.7 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame beam_cap_2_spot = place(origin: [1.4 inch, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint glow_cap_1_fix = fixed(glow_cap_1_spot, glow_cap_1.hub, same_way: true)
+  joint glow_cap_2_fix = fixed(glow_cap_2_spot, glow_cap_2.hub, same_way: true)
+  joint beam_cap_1_fix = fixed(beam_cap_1_spot, beam_cap_1.hub, same_way: true)
+  joint beam_cap_2_fix = fixed(beam_cap_2_spot, beam_cap_2.hub, same_way: true)
+}

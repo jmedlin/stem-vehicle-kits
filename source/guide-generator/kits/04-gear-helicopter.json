@@ -1647,11 +1647,6 @@
   "extraNote": "The kit does not have these parts, and they are not in the design. They are ideas for you to choose from.",
   "extra": [
    [
-    "Speed-up gears",
-    "A bigger wheel gear and a smaller stick gear, with new sides to suit",
-    "Ratio: two blade turns for each wheel turn"
-   ],
-   [
     "Other blades",
     "Blades cut from card, or with 2 or 3 arms",
     "How weight and size change the spin"
@@ -1733,6 +1728,148 @@
    "Have someone qualified check the design before children use it.",
    "Screws, caps, tubes and the peg are small parts. They are choking hazards for children under 3.",
    "Keep faces away from the spinning blades, and hair and fingers away from the gears."
+  ],
+  "swapNote": "Optional extras, all printed or laser cut, with no new screws, rods or bought parts. The files are in swap-parts, next to this guide, with a card for the kids. Nobody has built or tested them yet, so the results below are what we expect, not what we measured.",
+  "swaps": [
+   [
+    "Speed-up gears",
+    "Undo steps 12 to 7 of the kid guide. The small yellow gear goes on the tall stick, and the big one on the wheel stick. Then build steps 7 to 12 again and push the wheel back on. Allow 10 minutes",
+    "Blade turns for 1, 2 and 4 turns of the wheels",
+    "24 teeth turn 12, so the blades should go around twice for each turn of the wheels. The blades are harder to start, so the tires may slip on a slick floor"
+   ]
+  ],
+  "swapCare": [
+   "Change one thing at a time, and run the kit part first. Do each test 3 times and use the middle result.",
+   "*Faster blades:* they turn twice as fast for the same push. Try it yourself first, keep a clear space around it, and have kids push at a slow walk.",
+   "Print the big gear with supports on, and pick them off its teeth. The 3MF plate already has them turned on.",
+   "The two yellow gears only work as a pair. A yellow gear does not fit a purple one.",
+   "Wheels, gears and pulleys grip with a tight push. After many swaps they can work loose. Print a new one when that happens."
   ]
- }
+ },
+ "swapCard": {
+  "title": "Swap parts: Helicopter",
+  "lead": "The big yellow gear has *24* teeth. The small one has *12*.",
+  "head": [
+   "Wheel turns",
+   "Blade turns: kit gears",
+   "Blade turns: yellow gears"
+  ],
+  "rows": [
+   [
+    "1",
+    "",
+    ""
+   ],
+   [
+    "2",
+    "",
+    ""
+   ],
+   [
+    "4",
+    "",
+    ""
+   ]
+  ],
+  "ask": "Put tape on one blade to count. What pattern do you see?",
+  "safe": [
+   "The blades go *faster* now. Keep faces and fingers away.",
+   "Push it slowly. Keep it on the floor."
+  ]
+ },
+ "swaps": [
+  {
+   "name": "Yellow gears",
+   "fitted": "helicopter_fast",
+   "parts": [
+    [
+     "Big gear",
+     "big_gear",
+     1
+    ],
+    [
+     "Small gear",
+     "small_gear",
+     1
+    ]
+   ],
+   "hide": [
+    "side_left",
+    "main_axle_left",
+    "main_axle_tire_left",
+    "main_axle_tube_1",
+    "nose",
+    "standoff",
+    "screw_1",
+    "screw_2",
+    "screw_3",
+    "screw_4",
+    "screw_5",
+    "screw_6",
+    "screw_7",
+    "screw_8",
+    "screw_9",
+    "screw_10",
+    "screw_11",
+    "screw_12"
+   ],
+   "picture": {
+    "view": {
+     "toward": [
+      -1,
+      -0.6,
+      0.08
+     ]
+    },
+    "pad": 0.03,
+    "focus": [
+     "drive_gear",
+     "shaft_gear",
+     "gear_plate_low",
+     "gear_plate_top",
+     "main_axle_tire_right"
+    ],
+    "add": [
+     {
+      "body": "drive_gear"
+     },
+     {
+      "body": "shaft_gear"
+     }
+    ],
+    "labels": [
+     {
+      "text": "Small gear",
+      "at": [
+       0,
+       0.6,
+       1.2
+      ],
+      "move": [
+       -210,
+       -70
+      ]
+     },
+     {
+      "text": "Big gear",
+      "at": [
+       0.2,
+       0.3,
+       0.7
+      ],
+      "move": [
+       -230,
+       10
+      ]
+     }
+    ]
+   },
+   "say": [
+    "Pull off a back wheel. Pull out its stick and gear.",
+    "Loosen the hub screw. Lift off the blades.",
+    "Slide the tall stick down and out. Trade the gears.",
+    "Do steps *7* to *12* again. Push the wheel on."
+   ]
+  }
+ ]
 }

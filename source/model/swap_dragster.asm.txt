@@ -1,0 +1,25 @@
+partdown 3
+assembly "Swap parts for the rubber-band dragster" {
+  // Optional extras for experiments. They are not part of the kit
+  use small_rim_1 = part("drag_small_rim.part")
+  use small_rim_2 = part("drag_small_rim.part")
+  use small_tire_1 = part("drag_small_tire.part")
+  use small_tire_2 = part("drag_small_tire.part")
+  use smooth_tire_1 = part("drag_smooth_tire.part")
+  use smooth_tire_2 = part("drag_smooth_tire.part")
+
+  frame set = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_rim_1_spot = place(origin: [-3.1 inch, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_rim_2_spot = place(origin: [-3.1 inch, -2 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_tire_1_spot = place(origin: [-0.95 inch, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame small_tire_2_spot = place(origin: [-0.95 inch, -2.3 inch, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame smooth_tire_1_spot = place(origin: [1.75 inch, 0, 0.25 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame smooth_tire_2_spot = place(origin: [1.75 inch, 0, 0.77 inch], z: [0, 0, 1], x: [1, 0, 0])
+
+  joint small_rim_1_fix = fixed(small_rim_1_spot, small_rim_1.hub, same_way: true)
+  joint small_rim_2_fix = fixed(small_rim_2_spot, small_rim_2.hub, same_way: true)
+  joint small_tire_1_fix = fixed(small_tire_1_spot, small_tire_1.hub, same_way: true)
+  joint small_tire_2_fix = fixed(small_tire_2_spot, small_tire_2.hub, same_way: true)
+  joint smooth_tire_1_fix = fixed(smooth_tire_1_spot, smooth_tire_1.hub, same_way: true)
+  joint smooth_tire_2_fix = fixed(smooth_tire_2_spot, smooth_tire_2.hub, same_way: true)
+}

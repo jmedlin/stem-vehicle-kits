@@ -1,0 +1,23 @@
+partdown 3
+part "Tall rover tire" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#454a52"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
+  // A flexible TPU tire that stretches over the rim and grips the floor
+  sketch side on yz(-0.25 inch) {
+    band = circle(d: 1.7 inch)
+    lugs = spin(rect(0.09 inch, 0.13 inch, center: [0.855 inch, 0]), count: 14)
+    bore = circle(d: 1.2 inch)
+    outline = band + lugs - bore
+  }
+  tire = extrude(side, 0.5 inch)
+  // This rib snaps into the groove in the rim, so the tire stays on with no glue
+  sketch rib_plan on yz(-0.06 inch) {
+    rib_outside = circle(d: 1.24 inch)
+    rib_inside = circle(d: 1.11 inch)
+    rib = rib_outside - rib_inside
+  }
+  rib = extrude(rib_plan, 0.12 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

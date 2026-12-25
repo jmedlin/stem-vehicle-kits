@@ -1,0 +1,34 @@
+partdown 3
+part "24-tooth axle gear" {
+  material "PLA"
+  color "#f7b81c"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // why: 24 teeth here turn 12 teeth on the shaft, so the blades go round twice for each turn of the wheels
+  sketch small on yz(0.16 inch) { teeth = gear(24, module: 0.02667 inch, pressure_angle: 25 deg, cone: 63.435 deg, backlash: 0.008 inch) }
+  sketch large on yz(0.25 inch) { teeth = gear(24, module: 0.04167 inch, pressure_angle: 25 deg, cone: 63.435 deg, backlash: 0.0125 inch) }
+  gear = loft([small, large])
+  // why: blunt tips, with no thin sharp edge
+  sketch trim_plan on yz {
+    around = circle(d: 3 inch)
+    keep = circle(d: 1.08 inch)
+    trim = around - keep
+  }
+  trim = cut(trim_plan)
+  // why: a wide foot to print on. It stays clear of the small gear, so the teeth still need a few supports
+  sketch foot_plan on xy { section = polygon([[0.2 inch, 0.03 inch], [0.2 inch, 0.28 inch], [0.5 inch, 0.28 inch], [0.5 inch, 0.03 inch]]) }
+  foot = revolve(foot_plan, axis: x)
+  // why: this sleeve fills the space between the two tubes, so the gear can't slide out of mesh
+  sketch hub_plan on yz(-0.492 inch) { boss = circle(d: 0.36 inch) }
+  hub_boss = extrude(hub_plan, 0.992 inch)
+  sketch bore_plan on yz { bore = circle(d: 0.13 inch) }
+  bore = cut(bore_plan)
+  // Three crush ribs, 2.9 mm across, grip the smooth 3 mm rod
+  sketch rib_plan on yz(0.34 inch) { ribs = spin(circle(d: 0.04 inch, center: [0.0771 inch, 0]), count: 3) }
+  ribs = extrude(rib_plan, 0.14 inch)
+  // The end of the tube sits in this shallow ring
+  sketch seat_plan on yz(0.51 inch) { seat_ring = circle(d: 0.19 inch) }
+  seat_ring = cut(seat_plan, depth: 0.028 inch)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0.5 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
