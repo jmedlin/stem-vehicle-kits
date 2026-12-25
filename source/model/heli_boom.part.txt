@@ -4,9 +4,9 @@ part "Tail boom" {
   color "#dfc194"
   made by laser
   or made by cnc_router
-  // Boom and fin in one piece. A tab locks it up into the deck
+  // Boom and fin in one piece, over 1 in deep where it leaves the clamp, so a push on the tail bends it less. A tab locks it up into the deck
   sketch plan on yz(-0.0625 inch) {
-    body = polygon([[0.95 inch, 2.06 inch], [2.4 inch, 2.06 inch], [4.6 inch, 2.45 inch], [5 inch, 3.6 inch], [4.5 inch, 3.6 inch], [4.05 inch, 3 inch], [2.6 inch, 2.75 inch], [0.95 inch, 2.75 inch]], corner: [0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0])
+    body = polygon([[0.95 inch, 2.06 inch], [2.4 inch, 2.06 inch], [4.6 inch, 2.45 inch], [5 inch, 3.6 inch], [4.5 inch, 3.6 inch], [4.12 inch, 3.12 inch], [1.72 inch, 3.12 inch], [1.72 inch, 2.75 inch], [0.95 inch, 2.75 inch]], corner: [0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.08 inch, 0.12 inch, 0.04 inch, 0])
     tab_1 = polygon([[1 inch, 2.7 inch], [1.4 inch, 2.7 inch], [1.4 inch, 2.875 inch], [1.365 inch, 2.915 inch], [1.4 inch, 3.005 inch], [1.37 inch, 3.075 inch], [1.03 inch, 3.075 inch], [1 inch, 3.005 inch], [1.035 inch, 2.915 inch], [1 inch, 2.875 inch]])
     opening_1 = circle(d: 0.134 inch, center: [4.55 inch, 2.95 inch])
     outline = (body + tab_1) - opening_1

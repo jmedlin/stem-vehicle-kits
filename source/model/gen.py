@@ -262,7 +262,7 @@ part('axle_cap','Axle end cap',tpu(CREAM),'''  // Closes a rod end that has no w
   sketch half on xy { section = %s }
   cap = revolve(half, axis: x)'''%poly([(0,FIT.ROD_IN_CAP/50.8),(.4853,FIT.ROD_IN_CAP/50.8),(.4853,0),(.5276,0),(.5276,.17),(.46,.24),(0,.24)]),(HUB,))
 part('dowel','Dowel',['material "Birch" (density: 670 kg/m3)','color "%s"'%DOWEL,'made by saw','or bought','designation "3/16 in birch dowel"','param length = 3 inch in 0.5..12 inch "Length"','param d = 0.1875 inch in 0.1..0.3 inch "Diameter"'],
-'''  // A round wooden rod for the mast and yards
+'''  // A round wooden rod for the yards
   sketch end on yz(-length / 2) { rod = circle(d: d) }
   rod = extrude(end, length)''',(HUB,))
 part('m3_screw','M3 screw',['material "304 stainless"','color "#b9bec4"','bought','designation "M3 x 12 mm button head screw, 2 mm hex"','// why: the user wants one screw for all ten kits, so every joint is sized for this length','param length = 12 mm in 6..30 mm "Length"'],

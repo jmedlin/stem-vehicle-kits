@@ -6,15 +6,15 @@ part "Yard clip" {
   or made by print(process: "SLS"), material "TPU 95A" (density: 1210 kg/m3)
   // Slides on the mast and grips the yard, so the sail can be set higher or lower
   sketch plan on xy(-0.2 inch) {
-    block = rect(0.5 inch, 0.56 inch, center: [0, -0.1 inch], corner: 0.08 inch)
-    mast = circle(d: 0.178 inch)
+    block = rect(0.5 inch, 0.62 inch, center: [0, -0.1 inch], corner: 0.08 inch)
+    mast = circle(d: 0.238 inch)
     outline = block - mast
   }
   clip = extrude(plan, 0.4 inch)
   // why: a flat-topped hole, so it prints without supports
   sketch yard_plan on yz {
-    round_hole = circle(d: 0.178 inch, center: [-0.22 inch, 0])
-    roof = polygon([[-0.22 inch, 0], [-0.2829 inch, 0.0629 inch], [-0.2569 inch, 0.089 inch], [-0.1831 inch, 0.089 inch], [-0.1571 inch, 0.0629 inch]])
+    round_hole = circle(d: 0.178 inch, center: [-0.25 inch, 0])
+    roof = polygon([[-0.25 inch, 0], [-0.3129 inch, 0.0629 inch], [-0.2869 inch, 0.089 inch], [-0.2131 inch, 0.089 inch], [-0.1871 inch, 0.0629 inch]])
     yard = round_hole + roof
   }
   yard = cut(yard_plan)

@@ -1306,8 +1306,8 @@
   },
   {
    "name": "Long mast",
-   "spec": "Wood dowel, 3/16 in, cut to 7.2 in",
-   "price": "18¢ for a 12 in dowel",
+   "spec": "Wood dowel, *1/4 in*, cut to 7.2 in",
+   "price": "$22.04 for 75, 12 in long (29¢ each)",
    "way": "Buy, then cut"
   },
   {
@@ -1323,7 +1323,7 @@
    "file": "sail-template.pdf"
   }
  ],
- "cost": "Bought parts come to about *$3.00* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, markers, and a fan with a guard.",
+ "cost": "Bought parts come to about *$3.10* for each kit. Prices are from web searches on December 24, 2026, before shipping. Check them before you order. The PTFE tube is not counted. Tools: a 2 mm hex screwdriver with a slim shaft, 40 mm or longer, markers, and a fan with a guard.",
  "grownups": {
   "ready": [
    "Print, cut and sort one kit first, and build it yourself. *Nobody has built this design yet.*",
@@ -1332,7 +1332,7 @@
    "Cut five 25 mm pieces of PTFE tube with the tube cutter in *tools/ptfe-cutting-jig*. Do this yourself. It uses a sharp blade.",
    "Start every screw hole for the kids: drive a screw into each block, the blue post and the cup, then take it out.",
    "Run the fit test in *tools/fit-test* first, and put your numbers in *source/model/sizes.py*. Every kit then uses them. Then try one wheel on a metal stick. It should be snug, but go on by hand.",
-   "Cut the dowels: one at 7.2 in and two at 5.28 in. Two 12 in dowels make one kit. Sand the ends smooth.",
+   "Cut the dowels. The mast is *1/4 in* wide and 7.2 in long. The two wood sticks are *3/16 in* wide and 5.28 in long. One 12 in dowel of each size makes one kit. Sand the ends smooth.",
    "Print page 2 of *sail-template.pdf* right onto the card at 100%, and cut it out. Then punch the four holes.",
    "Pack the parts in a bag, using the counts on page 2."
   ],

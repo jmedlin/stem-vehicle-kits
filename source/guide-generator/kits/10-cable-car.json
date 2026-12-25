@@ -3127,7 +3127,8 @@
      ]
     }
    ],
-   "pad": 0.05
+   "pad": 0.05,
+   "note": "The motor’s wires go through the window in the hanger."
   },
   {
    "need": [

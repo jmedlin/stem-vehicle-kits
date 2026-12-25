@@ -137,7 +137,8 @@ change the model and export again.
   STL should sit flat on the bed, and the 3MF should fit the plate.
 - Slice every 3MF with supports off, and look for warnings, support moves and long overhangs. On
   December 24, 2026 all 36 plates passed OrcaSlicer's strict check for a P1S with a 0.4 mm nozzle. The longest
-  overhang was 2.7 mm and the longest bridge 4.8 mm. No part has break-away supports.
+  overhang was 2.7 mm and the longest bridge 4.8 mm. The dragster, sail car, helicopter and cable car plates were
+  remade after that and sliced again with no support moves, but their overhangs weren't measured again. No part has break-away supports.
 - Look at every PDF page, and check that part names, counts and pictures match the model.
 - Keep the BOM, the README and this file in step with the model.
 
@@ -157,11 +158,15 @@ change the model and export again.
   - Cable car: the orange hook must hold 1.2 kg and open before 2.2 kg. The estimate is only good to about 40%,
     so staff hang-test every one.
   - Night bus and cable car: whether the fuse trips as its data sheet says, about 4 seconds in a short.
-- Below the 2x strength target, by hand sums: the dragster's rear rod (1.1x under a 50 N lean), the sail mast
-  (1.4x at 5 N), the helicopter's tail (about 1.4x) and the cable car's hanger (1.9x).
+- Strength target: 2x, by hand sums. Four weak parts were changed on December 24, 2026: the dragster's rear rod
+  (2.4x under a 50 N lean), the sail mast (3.3x at 5 N), the helicopter's tail (2.1x at 10 N) and the cable car's
+  hanger (4.2x under 20 N sideways). Still under it: the dragster's rear rod with 25 N on each side (1.85x).
+- The dragster's back wheels sit 4.4 mm from its sides, which keeps the rod short. Keep that gap under 5 mm, so a
+  fingertip shouldn't fit.
 - By our sums the rover climbs 3/8 in pushed low and 1/4 in pushed at the deck. The helicopter's swap gears slip
   unless a hand presses down over the back wheels.
-- Nothing stops a child overwinding the dragster. The guide says 6 turns at most, and safety glasses.
+- Nothing stops a child overwinding the dragster. The guide says 5 turns at most, and safety glasses.
+  At 6 turns, by our sums, the band could bend the rod.
 - One step says "Ask a grown-up": the cable car's clamps and cord. It is a neck and trip hazard.
 - Costs come from web search results on December 24, 2026, before shipping. The cable car ($9.90) and
   night bus ($9.00) are closest to the $10 limit.

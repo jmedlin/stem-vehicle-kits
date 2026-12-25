@@ -7,9 +7,9 @@ part "Mast top" {
   // why: too wide to go into an eye, soft, and held by a screw, so it can't be pulled off the mast
   sketch half on xz { half = path([0, 0], line([0.86 inch, 0]), line([0.9 inch, 0.04 inch]), line([0.9 inch, 0.08 inch]), arc([0, 0.8 inch], through: [0.5 inch, 0.6528 inch])) }
   dome = revolve(half, axis: y)
-  bore = hole(dome.bottom, at: [0, 0], d: 0.178 inch, depth: 0.58 inch)
+  bore = hole(dome.bottom, at: [0, 0], d: 0.238 inch, depth: 0.58 inch)
   // The screw goes in from the back. Its head sits deep in this pocket
-  sketch pocket_plan on xz(-0.55 inch) {
+  sketch pocket_plan on xz(-0.58 inch) {
     round_pocket = circle(d: 0.25 inch, center: [0, 0.29 inch])
     roof = polygon([[0, 0.29 inch], [-0.0884 inch, 0.3784 inch], [-0.0518 inch, 0.415 inch], [0.0518 inch, 0.415 inch], [0.0884 inch, 0.3784 inch]])
     pocket = round_pocket + roof

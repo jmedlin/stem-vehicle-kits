@@ -351,7 +351,7 @@
     {
      "body": "standoff_1",
      "from": [
-      -1.2,
+      -2.4,
       0,
       0
      ]
@@ -359,7 +359,7 @@
     {
      "body": "standoff_2",
      "from": [
-      -1.2,
+      -2.4,
       0,
       0
      ]
@@ -367,7 +367,7 @@
     {
      "body": "standoff_3",
      "from": [
-      -1.2,
+      -2.4,
       0,
       0
      ]
@@ -1355,7 +1355,7 @@
   "safe": [
    "*Stay safe:* The band can snap. Keep your glasses on.",
    "Keep your face, fingers and hair away from the band and wheels.",
-   "Never wind it more than *6 turns*."
+   "Never wind it more than *5 turns*."
   ]
  },
  "why": {
@@ -1380,12 +1380,12 @@
     ""
    ],
    [
-    "4",
+    "3",
     "",
     ""
    ],
    [
-    "6",
+    "4",
     "",
     ""
    ]
@@ -1455,7 +1455,7 @@
   ],
   "watch": [
    "*Small parts.* Screws, caps, tubes and the driver are choking hazards. Keep the kit away from children under 3.",
-   "*The rubber band.* It can snap. Everyone near it wears safety glasses. Check it for cracks. Four turns is plenty, and never more than 6. We found no simple stop that would not lock the wheels, so count out loud.",
+   "*The rubber band.* It can snap. Everyone near it wears safety glasses. Check it for cracks. Four turns is plenty, and never more than 5. At 6, by our sums, the band could bend the metal stick or break. We found no simple stop that would not lock the wheels, so count out loud.",
    "*Latex.* Most rubber bands contain it. Ask about allergies first.",
    "*Loose wheels.* Pull hard on every wheel before play. If one slides off, do not use it. Print it again, a little tighter.",
    "*Stick ends.* The wheels cover them. Until step 13, the ends are bare, so check them for burrs before you pack.",
@@ -1468,7 +1468,7 @@
    "*Grades:* 3 to 5 alone, 1 and 2 with a partner",
    "*Time:* plan 60 minutes. This is a guess until your first class",
    "*Groups:* one kit for each child or pair",
-   "*Room:* 25 ft of smooth, clear floor, like a hallway. 15 ft is enough for 2 and 4 turns"
+   "*Room:* 20 ft of smooth, clear floor, like a hallway"
   ],
   "idea": "Winding the wheels stretches the rubber band and stores energy in it. When the car is let go, the band pulls the hook, the hook turns the axle, and the tires push back on the floor. Stored energy becomes motion.",
   "goals": [
@@ -1534,7 +1534,7 @@
    [
     "15 min",
     "Test",
-    "Glasses on. Try 2, 4 and 6 turns. Mark each stop with tape, and measure."
+    "Glasses on. Try 2, 3 and 4 turns. Mark each stop with tape, and measure."
    ],
    [
     "10 min",
@@ -1568,7 +1568,7 @@
    "*Easier:* hand out the posts already screwed to one side, and the tires already on.",
    "*Easier:* only compare 2 turns with 4 turns.",
    "*Harder:* run each test three times, and find the middle result.",
-   "*Harder:* graph turns against distance. Predict 3 turns before trying it."
+   "*Harder:* graph turns against distance. Predict 5 turns before trying it."
   ],
   "fair": "Change one thing at a time. Use the same start line, the same floor and the same number of turns. Run each setup three times, since no two rolls match.",
   "labels": [
@@ -1624,9 +1624,9 @@
   "experiments": [
    [
     "Turns",
-    "Wind 2, 4, then 6 turns. Never more",
+    "Wind 2, 3, then 4 turns. Never more than 5",
     "Distance",
-    "More turns store more energy. Our sums say about 5, 11 and 20 to 25 ft, but nobody has measured it. At 6 turns the tires may spin"
+    "More turns store more energy. Our sums say about 5 ft for 2 turns and 11 ft for 4, but nobody has measured it. At 5 turns the tires may spin"
    ],
    [
     "Tires",
@@ -1776,7 +1776,7 @@
   ],
   "ask": "Use *4 turns* each time. Which one went the farthest?",
   "safe": [
-   "Wear your *safety glasses*. Never wind it more than 6 turns."
+   "Wear your *safety glasses*. Never wind it more than 5 turns."
   ]
  },
  "swaps": [

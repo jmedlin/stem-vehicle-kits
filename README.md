@@ -21,7 +21,7 @@ Stored energy · bought parts about $2.10
 <td width="50%" align="center">
 <a href="02-sail-car"><img src="images/02-sail-car.jpg" alt="Sail car" width="100%"></a><br>
 <b><a href="02-sail-car">Sail car</a></b><br>
-Wind force · bought parts about $3.00
+Wind force · bought parts about $3.10
 </td>
 </tr>
 <tr>
@@ -135,7 +135,7 @@ dark TPU.
 | Kit | Rods | Tubes | Screws | Other bought parts |
 |---|---|---|---|---|
 | Rubber-band dragster | 2 | 5 | 8 | 1 size 19 rubber band, 1 peg doll |
-| Sail car | 2 | 5 | 13 | two 12 in lengths of 3/16 in dowel, 1 sheet of 65 lb card, 1 peg doll |
+| Sail car | 2 | 5 | 13 | one 12 in length each of 1/4 in and 3/16 in dowel, 1 sheet of 65 lb card, 1 peg doll |
 | Side-rod locomotive | 3 | 9 | 15 | 1 peg doll |
 | Gear helicopter | 3 | 7 | 10 | none |
 | Light-up night bus | 2 | 6 | 9 | 2xAA box, 2 AA batteries, 4 LEDs prewired for 3 V, 2 five-hole wire clips, 1 two-hole wire clip, 1 resettable fuse, 2 peg dolls |

@@ -40,7 +40,7 @@ hard_sail('sail_holes','Sail with holes','the same outline as the small sail, bu
   sketch hole_plan on xz(3 inch) { wind_holes = repeat(circle(d: 0.5 inch), at: [%s]) }
   wind_holes = cut(hole_plan)'''%', '.join(P(x,z) for x in(-1.3,-.65,0,.65,1.3) for z in(3.6,4.23,4.86)))
 SWAPS['sail_car']=[('small_sail','sail_small',(-2.4,.9,-2.88),'seat'),('sail_with_holes','sail_holes',(2.4,.9,-2.88),'seat')]
-_hi=[('  frame high_%s_spot = place(origin: [%s, %s, %s]'%(a,x,y,I(8+E)),'  frame high_%s_spot = place(origin: [%s, %s, %s]'%(a,x,y,I(5.21+E))) for a,x,y in(('cap_right','2.3 inch','-0.82 inch'),('cap_left','-2.3 inch','-0.82 inch'),('clip','0','-0.6 inch'),('yard','0','-0.82 inch'))]
+_hi=[('  frame high_%s_spot = place(origin: [%s, %s, %s]'%(a,x,y,I(8+E)),'  frame high_%s_spot = place(origin: [%s, %s, %s]'%(a,x,y,I(5.21+E))) for a,x,y in(('cap_right','2.3 inch','-0.82 inch'),('cap_left','-2.3 inch','-0.82 inch'),('clip','0','-0.57 inch'),('yard','0','-0.82 inch'))]
 fitted('sail_car_small','sail_car',('sail.part','sail_small.part'),*_hi);fitted('sail_car_holes','sail_car',('sail.part','sail_holes.part'),*_hi)
 # ---- 3 locomotive
 rod_wheel('loco_short_wheel','Short-crank wheel',1.5,HUBL,YEL,5,pin=.25)

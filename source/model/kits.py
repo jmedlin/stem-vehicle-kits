@@ -12,11 +12,12 @@ def solid(f,title,color,half,prof,c=.1,extra='',frames=(SEAT,),head=None,fil=.08
   soft = chamfer(edges(body.start + body.end + body.side(profile.edge[%d]), body.sides), %s)
 %s'''%(I(-half),poly(prof,c),I(2*half),down,I(fil),extra),frames)
 # ================= 1 dragster
+DR=1.19  # why: the inside face of each rail. This wide, the wood holds the rear rod close to the wheels, so a hard lean bends it less than half as much. It also leaves a gap of 4.4 mm beside each wheel, under 5 mm, too thin for a fingertip
 k=Kit('dragster','Rubber-band dragster')
 ply('drag_rail','Dragster side rail','yz',0,[poly([(-3.9,.42),(-3.6,.38),(3.3,.95),(3.55,1.3),(3.55,3.2),(2.95,3.2),(2.3,2.1),(1.1,2.1),(.1,2),(-3.2,.9),(-3.9,.75)],.12),tab(3.25,3.325,3.1)],
  [*rod(-3.3,.625,.22,0),*rod(2.7,1.5,-.22,0),rc(-.7,1.49,-.3,1.615),rc(.1,1.49,.5,1.615),ci(-2.7,.66,SC),ci(1.7,1.87,SC),ci(3.25,2.3,SC),poly([(-2.2,.72),(-1.2,.82),(-1.2,1.15),(-2.2,.93)],.06)],why='Slots take the floor and the wing. Round holes take axles and screws')
-ply('drag_floor','Dragster floor','xy',1.49,[rc(-.55,-.9,.55,.6),rc(-.675,-.7,.675,-.3),rc(-.675,.1,.675,.5)],[ci(0,-.5,SC)],why='Tabs lock into both side rails')
-ply('drag_wing','Dragster wing','xy',3.2,[rc(-1.7,2.55,1.7,3.75,.25)],[rc(.55,3.05,.675,3.45),rc(-.675,3.05,-.55,3.45)],color=RED,why='The rails poke up through the two slots')
+ply('drag_floor','Dragster floor','xy',1.49,[rc(-DR,-.9,DR,.6),rc(-DR-.125,-.7,DR+.125,-.3),rc(-DR-.125,.1,DR+.125,.5)],[ci(0,-.5,SC)],why='Tabs lock into both side rails')
+ply('drag_wing','Dragster wing','xy',3.2,[rc(-1.7,2.55,1.7,3.75,.25)],[rc(DR,3.05,DR+.125,3.45),rc(-DR-.125,3.05,-DR,3.45)],color=RED,why='The rails poke up through the two slots')
 solid('drag_cockpit','Dragster cockpit',RED,.46,[(-.88,1.615),(.58,1.615),(.58,2.39),(.0,2.34),(-.3,2.17),(-.88,1.89)],.08,'''  // The peg doll drops in here
   sketch seat_plan on xy(2.59 inch) { seat_hole = circle(d: 0.65 inch, center: [0, 0.22 inch]) }
   seat_hole = cut(seat_plan, depth: 0.75 inch)
@@ -44,12 +45,12 @@ part('rubber_band','Rubber band',['material "Rubber" (density: 930 kg/m3)','colo
 rod_wheel('drag_front_wheel','Dragster front wheel',1.25,.3,CREAM,5)
 rod_wheel('drag_rear_wheel','Dragster rear rim',2.6,.5,CREAM,6,hub=.44,groove=.05)
 tyre('drag_tire','Dragster TPU tire',3.0,2.6,.5,30,.14)
-k.sides('drag_rail',.55,.55+T);k.fix('floor','drag_floor');k.fix('wing','drag_wing');k.fix('cockpit','drag_cockpit',at=up());k.fix('band','rubber_band')
+k.sides('drag_rail',DR,DR+T);k.fix('floor','drag_floor');k.fix('wing','drag_wing');k.fix('cockpit','drag_cockpit',at=up());k.fix('band','rubber_band')
 k.fix('driver','peg_doll',at=(0,.22,1.84+E))
-for i,(y,z) in enumerate([(-2.7,.66),(1.7,1.87),(3.25,2.3)]): k.spacer('standoff_%d'%(i+1),y,z,.55,.675,file='drag_post')
+for i,(y,z) in enumerate([(-2.7,.66),(1.7,1.87),(3.25,2.3)]): k.spacer('standoff_%d'%(i+1),y,z,DR,DR+T,file='drag_post')
 r=k.axle('rear_axle',2.7,1.5,middle=True);k.wheels('rear_axle','drag_rear_wheel',tyre='drag_tire');k.fix('hook','drag_spool',fr='hub',parent='rear_axle.hub')
 capfile('dragster',RED)
-for s_,o_ in((1,'right'),(-1,'left')): k.cap('side_'+o_,(s_*(.55+T/2),3.25,3.2+T))
+for s_,o_ in((1,'right'),(-1,'left')): k.cap('side_'+o_,(s_*(DR+T/2),3.25,3.2+T))
 k.axle('front_axle',-3.3,.625,lead=(r,2.4));k.wheels('front_axle','drag_front_wheel')
 k.screw((0,-.5,1.49),(0,0,-1),'cockpit',.3)
 k.n+=1;k.fix('screw_%d'%k.n,'m3_screw',parent='hook.hub',off=pl((0,-1,0),(1,0,0),(0,-.53,.36)));k.fit.append('  fit thread_%d = threaded(screw_%d, hook)'%(k.n,k.n));k.grip('rear_axle','screw_%d'%k.n,.3)
@@ -63,31 +64,33 @@ rod_wheel('sail_front_wheel','Sail car front roller',2,TUBE,CREAM,5,through=True
 part('mast_step','Mast step',pr(SKY),'''  // Holds the mast upright. Two screws through the deck
   sketch foot_plan on xy(1.475 inch) { foot = slot(from: [-0.35 inch, -0.6 inch], to: [0.35 inch, -0.6 inch], width: 0.6 inch) }
   foot = extrude(foot_plan, 0.39 inch)
-  sketch low on xy(1.6 inch) { low = circle(d: 0.56 inch, center: [0, -0.6 inch]) }
-  sketch high on xy(2.6 inch) { high = circle(d: 0.36 inch, center: [0, -0.6 inch]) }
+  sketch low on xy(1.6 inch) { low = circle(d: 0.52 inch, center: [0, -0.57 inch]) }
+  sketch high on xy(2.6 inch) { high = circle(d: 0.46 inch, center: [0, -0.57 inch]) }
   tower = loft([low, high])
-  bore = hole(tower.end, at: [0, -0.6 inch, 2.6 inch], d: 0.19 inch, depth: 1.02 inch)
+  bore = hole(tower.end, at: [0, -0.57 inch, 2.6 inch], d: 0.254 inch, depth: 1.02 inch)
   // why: one side screw bites the mast, so it needs no glue and lifts out for storage. It points to the right, where nothing blocks the driver
-  sketch boss_plan on xy(1.8 inch) { boss = rect(0.56 inch, 0.34 inch, center: [0.28 inch, -0.6 inch], corner: 0.04 inch) }
+  sketch boss_plan on xy(1.8 inch) { boss = rect(0.59 inch, 0.34 inch, center: [0.295 inch, -0.57 inch], corner: 0.04 inch) }
   boss = extrude(boss_plan, 0.4 inch)
-  bore_again = hole(xy(2.3 inch), at: [[0, -0.6 inch]], d: 0.19 inch, depth: 0.7 inch)
-  sketch lock_plan on yz(0.6 inch) { lock = circle(d: 2.6 mm, center: [-0.6 inch, 2.02 inch]) }
+  bore_again = hole(xy(2.3 inch), at: [[0, -0.57 inch]], d: 0.254 inch, depth: 0.7 inch)
+  sketch lock_plan on yz(0.6 inch) { lock = circle(d: 2.6 mm, center: [-0.57 inch, 2.02 inch]) }
   lock = cut(lock_plan, depth: 0.6 inch)
   mounts = hole(foot.bottom, at: [[-0.35 inch, -0.6 inch, 1.475 inch], [0.35 inch, -0.6 inch, 1.475 inch]], d: 2.6 mm, depth: 0.355 inch)''')
+files['mast_dowel.part']=files['dowel.part'].replace('part "Dowel"','part "Mast dowel"').replace('3/16 in birch dowel','1/4 in birch dowel').replace('0.1875 inch in 0.1..0.3 inch','0.25 inch in 0.1..0.3 inch').replace('// A round wooden rod for the yards','// why: thicker than the yards. A push at the top bends it, and 1/4 in is more than twice as strong as 3/16 in')
+assert files['mast_dowel.part'].count('1/4 in')==2 and '0.25 inch' in files['mast_dowel.part']
 part('yard_clip','Yard clip',tpu(SKY),'''  // Slides on the mast and grips the yard, so the sail can be set higher or lower
   sketch plan on xy(-0.2 inch) {
-    block = rect(0.5 inch, 0.56 inch, center: [0, -0.1 inch], corner: 0.08 inch)
-    mast = circle(d: 0.178 inch)
+    block = rect(0.5 inch, 0.62 inch, center: [0, -0.1 inch], corner: 0.08 inch)
+    mast = circle(d: 0.238 inch)
     outline = block - mast
   }
   clip = extrude(plan, 0.4 inch)
   // why: a flat-topped hole, so it prints without supports
   sketch yard_plan on yz {
-    round_hole = circle(d: 0.178 inch, center: [-0.22 inch, 0])
+    round_hole = circle(d: 0.178 inch, center: [-0.25 inch, 0])
     roof = %s
     yard = round_hole + roof
   }
-  yard = cut(yard_plan)'''%tear(-.22,0,.178,0,1),(SEAT,bed((0,-.1,-.2),(0,0,-1),(1,0,0))))
+  yard = cut(yard_plan)'''%tear(-.25,0,.178,0,1),(SEAT,bed((0,-.1,-.2),(0,0,-1),(1,0,0))))
 part('sail','Sail',['material "Cardstock" (density: 700 kg/m3)','color "%s"'%SKY,'made by papercraft','or bought','param width = 4.4 inch in 3..4.4 inch "Sail width"','param tall = 5.49 inch in 3..6 inch "Sail height"'],'''  // why: 0.25 mm is ordinary 65 lb card, so one sheet makes a sail with nothing glued
   // A card sail bowed forward by the wind. Kids cut their own shapes and race them
   sketch curve on xy(2.88 inch) {
@@ -107,9 +110,9 @@ part('soft_cap','Soft cap',tpu(SKY)+['param size = 0.7 inch in 0.3..1 inch "Ball
 part('mast_top','Mast top',tpu(SKY),'''  // why: too wide to go into an eye, soft, and held by a screw, so it can't be pulled off the mast
   sketch half on xz { half = path([0, 0], line([0.86 inch, 0]), line([0.9 inch, 0.04 inch]), line([0.9 inch, 0.08 inch]), arc([0, 0.8 inch], through: [0.5 inch, 0.6528 inch])) }
   dome = revolve(half, axis: y)
-  bore = hole(dome.bottom, at: [0, 0], d: 0.178 inch, depth: 0.58 inch)
+  bore = hole(dome.bottom, at: [0, 0], d: 0.238 inch, depth: 0.58 inch)
   // The screw goes in from the back. Its head sits deep in this pocket
-  sketch pocket_plan on xz(-0.55 inch) {
+  sketch pocket_plan on xz(-0.58 inch) {
     round_pocket = circle(d: 0.25 inch, center: [0, 0.29 inch])
     roof = %s
     pocket = round_pocket + roof
@@ -117,13 +120,13 @@ part('mast_top','Mast top',tpu(SKY),'''  // why: too wide to go into an eye, sof
   pocket = cut(pocket_plan, depth: 0.5 inch)
   sketch lock_plan on xz { lock = circle(d: 2.6 mm, center: [0, 0.29 inch]) }
   lock = cut(lock_plan, depth: 0.6 inch)'''%tear(0,.29,.25,0,1),(SEAT,bed((0,0,0),(0,0,-1),(1,0,0))))
-k.fix('mast_cap','mast_top',at=(0,-.6,8.22+E))
+k.fix('mast_cap','mast_top',at=(0,-.57,8.22+E))
 for z_,n_ in ((3.25,'low'),(8.0,'high')):
     for s_,m_ in ((1,'right'),(-1,'left')): k.fix('%s_cap_%s'%(n_,m_),'soft_cap',at=(s_*2.3,-.82,z_+E),z=(s_,0,0),x=(0,1,0),size=.62)
 k.fix('deck','sail_deck');k.fix('mast_step','mast_step',at=up());k.fix('sail','sail',at=up())
-k.fix('mast','dowel',at=(0,-.6,5.2+E),z=(0,0,1),x=(1,0,0),fr='hub',length=7.2)
+k.fix('mast','mast_dowel',at=(0,-.57,5.2+E),z=(0,0,1),x=(1,0,0),fr='hub',length=7.2)
 for nm,z in (('low',3.25),('high',8.0)):
-    k.fix(nm+'_clip','yard_clip',at=(0,-.6,z+E));k.fix(nm+'_yard','dowel',at=(0,-.82,z+E),z=(1,0,0),x=(0,1,0),fr='hub',length=5.28)
+    k.fix(nm+'_clip','yard_clip',at=(0,-.57,z+E));k.fix(nm+'_yard','dowel',at=(0,-.82,z+E),z=(1,0,0),x=(0,1,0),fr='hub',length=5.28)
 r=k.axle('rear_axle',2,1);k.wheels('rear_axle','sail_wheel')
 k.axle('front_axle',-2.6,1,lead=(r,1),middle=True);k.fix('front_wheel','sail_front_wheel',fr='hub',parent='front_axle.hub')
 for s_,o_ in((1,'right'),(-1,'left')): k.fix('front_end_'+o_,'axle_cap',fr='hub',parent='front_axle.hub',off=pl((0,0,s_),(1,0,0),(0,0,s_*FACE)));k.grip('front_axle','front_end_'+o_,.2)
@@ -132,8 +135,8 @@ for nm,x,y in (('fr',1.1,-2.6),('fl',-1.1,-2.6),('rr',1.13,2),('rl',-1.13,2)):
     for d in (-.42,.42): k.screw((x,y+d,1.35+T),(0,0,1),'block_'+nm,.3)
 for x in (-.35,.35): k.screw((x,-.6,1.35),(0,0,-1),'mast_step',.25)
 k.doll('sailor',0,1.0,1.35+T)
-k.screw((.56,-.6,2.02+E),(1,0,0),'mast_step');k.grip('mast','screw_%d'%k.n,.3)
-k.screw((0,-.05,8.51+E),(0,1,0),'mast_cap');k.grip('mast','screw_%d'%k.n,.3);k.grip('mast','mast_cap',.2);k.grip('front_axle','front_wheel',.1)
+k.screw((.59,-.57,2.02+E),(1,0,0),'mast_step');k.grip('mast','screw_%d'%k.n,.3)
+k.screw((0,.01,8.51+E),(0,1,0),'mast_cap');k.grip('mast','screw_%d'%k.n,.3);k.grip('mast','mast_cap',.2);k.grip('front_axle','front_wheel',.1)
 for n_ in('low','high'):
     k.grip('mast',n_+'_clip',.2);k.grip(n_+'_yard',n_+'_clip',.2)
     for m_ in('right','left'): k.grip(n_+'_yard','%s_cap_%s'%(n_,m_),.2)
@@ -263,12 +266,12 @@ part('heli_rotor_hub','Rotor hub',pr(CREAM),'''  // A tall hub that hides the sh
   lock = cut(lock_plan, depth: 0.56 inch)'''%poly([(-2.173,.0886),(-1.66,.0886),(-1.66,.063),(-.036,.063),(-.036,0),(0,0),(0,.425),(-.38,.425),(-.8,.22),(-2.173,.2)]),(HUB,))
 ply('heli_rotor','Main rotor','yz',0,['spin(%s, count: 4)'%slot((0,0),(2.7,0),.65,.45),ci(0,0,1.1),'(%s - %s)'%(ci(0,0,5.62),ci(0,0,5.18))],[ci(.28,0,SC),ci(-.28,0,SC)],color=PURPLE,why='Four flat blades with a ring round them, all one piece, so no blade end can poke',frames=(HUB,))
 part('heli_tail_block','Tail clamp',pr(CREAM),'''  // Sits between the sides and grips the tail boom
-  sketch side on yz(-0.75 inch) { block = '''+octo(1.5,1.875,2.2,2.425,.05)+''' }
+  sketch side on yz(-0.75 inch) { block = '''+poly([(1.55,1.875),(2.15,1.875),(2.2,1.925),(2.2,2.5),(2.05,2.7),(1.55,2.7),(1.5,2.65),(1.5,1.925)])+''' }
   block = extrude(side, 1.5 inch)
   sketch groove_plan on xy(3 inch) { groove = rect('''+I(T+.005)+''', 1.8 inch, center: [0, 2.2 inch]) }
   groove = cut(groove_plan)
   mounts = hole(block.end, at: [1.9 inch, 2.15 inch], d: 2.6 mm)'''.replace('''  groove = cut(groove_plan)''','''  groove = cut(groove_plan, depth: 0.95 inch)'''))
-ply('heli_boom','Tail boom','yz',-T/2,[poly([(.95,2.06),(2.4,2.06),(4.6,2.45),(5,3.6),(4.5,3.6),(4.05,3.0),(2.6,2.75),(.95,2.75)],[.08,.08,.08,.08,.08,.08,.08,0]),tab(1.2,2.875,2.7)],[ci(4.55,2.95,SC)],color=PURPLE,why='Boom and fin in one piece. A tab locks it up into the deck')
+ply('heli_boom','Tail boom','yz',-T/2,[poly([(.95,2.06),(2.4,2.06),(4.6,2.45),(5,3.6),(4.5,3.6),(4.12,3.12),(1.72,3.12),(1.72,2.75),(.95,2.75)],[.08,.08,.08,.08,.08,.08,.12,.04,0]),tab(1.2,2.875,2.7)],[ci(4.55,2.95,SC)],color=PURPLE,why='Boom and fin in one piece, over 1 in deep where it leaves the clamp, so a push on the tail bends it less. A tab locks it up into the deck')
 part('heli_tail_rotor','Tail rotor',pr(CREAM),'''  // Spins loose on a screw
   sketch plan on yz { blades = spin(slot(from: [0, 0], to: [0.38 inch, 0], width: 0.2 inch, end_width: 0.26 inch), count: 3)
     middle = circle(d: 0.5 inch)

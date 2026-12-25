@@ -5,7 +5,7 @@ part "Tail clamp" {
   made by print(walls: 3, infill: 20, supports: false)
   or made by print(process: "SLS"), material "PA12"
   // Sits between the sides and grips the tail boom
-  sketch side on yz(-0.75 inch) { block = polygon([[1.55 inch, 1.875 inch], [2.15 inch, 1.875 inch], [2.2 inch, 1.925 inch], [2.2 inch, 2.375 inch], [2.15 inch, 2.425 inch], [1.55 inch, 2.425 inch], [1.5 inch, 2.375 inch], [1.5 inch, 1.925 inch]]) }
+  sketch side on yz(-0.75 inch) { block = polygon([[1.55 inch, 1.875 inch], [2.15 inch, 1.875 inch], [2.2 inch, 1.925 inch], [2.2 inch, 2.5 inch], [2.05 inch, 2.7 inch], [1.55 inch, 2.7 inch], [1.5 inch, 2.65 inch], [1.5 inch, 1.925 inch]]) }
   block = extrude(side, 1.5 inch)
   sketch groove_plan on xy(3 inch) { groove = rect(0.13 inch, 1.8 inch, center: [0, 2.2 inch]) }
   groove = cut(groove_plan, depth: 0.95 inch)
