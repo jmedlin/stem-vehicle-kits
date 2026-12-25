@@ -44,7 +44,8 @@ One folder per kit, directly under the repo root:
 | `print/` | 3MF with all the parts on the plate, for a Bambu Lab P1/X1 (256 x 256 mm) |
 | `swap-parts/` | Optional swap parts for experiments, and `swap-card.pdf`, a one-page card for kids |
 
-The repo stays **private**.
+The owner first asked for a private repo, then on December 24, 2026 asked for it to be **public**. Keep personal
+details, local file paths and private links' contents out of every file and commit.
 
 ## Kits
 
@@ -120,6 +121,9 @@ change the model and export again.
 - To remake one kit's swap parts, run `python3 swapdata.py` there, then
   `node make_kit.mjs kits/NN-name.json OUTDIR --swaps-only`, which leaves the basic kit's files alone.
   `fitted/` holds each kit with a swap in place. If a kit changes, update those and check them again.
+- `images/` holds the README's pictures. After a kit's look changes, redraw them from `source/renders/`:
+  `node meshes.mjs MESHDIR`, then for each kit, and for `all`,
+  `Blender --background --factory-startup --python render.py -- MESHDIR OUTDIR KIT 200 1400` (2400 for `all`).
 - `tools/fit-test/` is one PLA plate, one TPU plate and one plywood piece that settle the unknown fits.
   Its sizes are at the top of `source/pieces.py` in that folder.
 - `tools/ptfe-cutting-jig/` is the staff tool for cutting the PTFE tube. It uses an ordinary utility

@@ -1,5 +1,7 @@
 # STEM vehicle kits
 
+![All ten kits: a dragster, sail car, train, helicopter, bus, dump truck, tank, paddle boat, moon rover and cable car](images/collection.jpg)
+
 Ten transportation kits for 1st to 5th graders to put together with a screwdriver and no glue.
 Wooden parts are laser cut from 1/8 in plywood on 12 x 12 in sheets. Printed parts are PLA or 95A TPU.
 
@@ -9,18 +11,70 @@ children under 3.
 
 ## Kits
 
-| Folder | Kit | Main idea | Bought parts |
-|---|---|---|---|
-| [`01-rubber-band-dragster`](01-rubber-band-dragster) | Rubber-band dragster | Stored energy | about $2.10 |
-| [`02-sail-car`](02-sail-car) | Sail car | Wind force | about $3.00 |
-| [`03-side-rod-locomotive`](03-side-rod-locomotive) | Side-rod locomotive | Linkages | about $3.20 |
-| [`04-gear-helicopter`](04-gear-helicopter) | Gear helicopter | Gears | about $2.40 |
-| [`05-night-bus`](05-night-bus) | Light-up night bus | Simple circuits | about $9.00 |
-| [`06-syringe-dump-truck`](06-syringe-dump-truck) | Syringe dump truck | Hydraulics | about $5.10 |
-| [`07-toy-tank`](07-toy-tank) | Toy tank | Treads and traction | about $2.80 |
-| [`08-paddle-boat`](08-paddle-boat) | Paddle boat | Floating and paddle power | about $2.00 |
-| [`09-moon-rover`](09-moon-rover) | Moon rover | Suspension | about $1.60 |
-| [`10-cable-car`](10-cable-car) | Cable car | Motors and pulleys | about $9.90 |
+<table>
+<tr>
+<td width="50%" align="center">
+<a href="01-rubber-band-dragster"><img src="images/01-rubber-band-dragster.jpg" alt="Rubber-band dragster" width="100%"></a><br>
+<b><a href="01-rubber-band-dragster">Rubber-band dragster</a></b><br>
+Stored energy · bought parts about $2.10
+</td>
+<td width="50%" align="center">
+<a href="02-sail-car"><img src="images/02-sail-car.jpg" alt="Sail car" width="100%"></a><br>
+<b><a href="02-sail-car">Sail car</a></b><br>
+Wind force · bought parts about $3.00
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<a href="03-side-rod-locomotive"><img src="images/03-side-rod-locomotive.jpg" alt="Side-rod locomotive" width="100%"></a><br>
+<b><a href="03-side-rod-locomotive">Side-rod locomotive</a></b><br>
+Linkages · bought parts about $3.20
+</td>
+<td width="50%" align="center">
+<a href="04-gear-helicopter"><img src="images/04-gear-helicopter.jpg" alt="Gear helicopter" width="100%"></a><br>
+<b><a href="04-gear-helicopter">Gear helicopter</a></b><br>
+Gears · bought parts about $2.40
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<a href="05-night-bus"><img src="images/05-night-bus.jpg" alt="Light-up night bus" width="100%"></a><br>
+<b><a href="05-night-bus">Light-up night bus</a></b><br>
+Simple circuits · bought parts about $9.00
+</td>
+<td width="50%" align="center">
+<a href="06-syringe-dump-truck"><img src="images/06-syringe-dump-truck.jpg" alt="Syringe dump truck" width="100%"></a><br>
+<b><a href="06-syringe-dump-truck">Syringe dump truck</a></b><br>
+Hydraulics · bought parts about $5.10
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<a href="07-toy-tank"><img src="images/07-toy-tank.jpg" alt="Toy tank" width="100%"></a><br>
+<b><a href="07-toy-tank">Toy tank</a></b><br>
+Treads and traction · bought parts about $2.80
+</td>
+<td width="50%" align="center">
+<a href="08-paddle-boat"><img src="images/08-paddle-boat.jpg" alt="Paddle boat" width="100%"></a><br>
+<b><a href="08-paddle-boat">Paddle boat</a></b><br>
+Floating and paddle power · bought parts about $2.00
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<a href="09-moon-rover"><img src="images/09-moon-rover.jpg" alt="Moon rover" width="100%"></a><br>
+<b><a href="09-moon-rover">Moon rover</a></b><br>
+Suspension · bought parts about $1.60
+</td>
+<td width="50%" align="center">
+<a href="10-cable-car"><img src="images/10-cable-car.jpg" alt="Cable car" width="100%"></a><br>
+<b><a href="10-cable-car">Cable car</a></b><br>
+Motors and pulleys · bought parts about $9.90
+</td>
+</tr>
+</table>
+
+The pictures are computer renders of the designs, not photos.
 
 Costs are per kit, from web search results on December 24, 2026, before shipping. They leave out the
 PTFE tube. Check prices before you order.
